@@ -2,6 +2,8 @@ Database content in general is not meant to be translated. For instance, rather 
 
 We are currently working on enabling translations for content from the database. These translations work the same way as other translations, that is, they are entered using the translations module. File translations are triggered by xarML calls in the PHP code, or simply any text nodes in the templates. For database translations, we flag translatable content by designating dataproperties as translatable. The translations are then automatically called when the content of such properties is displayed through the property's showOutput method.
 
+The translations module has been updated to take into account dataobjects and their translatable properties.
+
 For installs after August 1, 2017 this feature is already included in the core.
 
 For older installs upgrading to the latest code, the following SQL needs to be executed in phpMyAdmin on your database:

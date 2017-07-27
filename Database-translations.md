@@ -4,10 +4,11 @@ We are currently working on enabling translations for content from the database.
 
 The translations module has been updated to take into account dataobjects and their translatable properties.
 
+Using database translations is currently recommended only for development sites.
+
 For installs after August 1, 2017 this feature is already included in the core.
 
 For older installs upgrading to the latest code, the following SQL needs to be executed in phpMyAdmin on your database:
 
     ALTER TABLE `xar_dynamic_properties` ADD `translatable` TINYINT UNSIGNED NOT NULL DEFAULT '0' AFTER `source` 
 
-    Note: This feature is not yet active!!

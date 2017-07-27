@@ -10,3 +10,8 @@ to
 
     $systemConfiguration['DB.Middleware'] = 'PDO';
 
+For older installs that are updated to the latest code, one of the above lines needs to be added to var/config.system.php
+
+PDO support is currently recommended only for development sites. 
+
+A current known bug is cases where dataobjects are serialized. This will fail, usually with a message that PDO objects cannot be serialized.

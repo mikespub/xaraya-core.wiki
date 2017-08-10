@@ -1,6 +1,6 @@
 2017.08.09
 
-First push of autoload function to the core. Autoload (for now) is enabled if variable caching (in the var/cache/config.caching.php file and dynamicdata caching (in the Dynamicdata backend) is enabled.
+First push of autoload function to the core. Autoload (for now) is enabled if variable caching (in the var/cache/config.caching.php file) and dynamicdata caching (in the Dynamicdata backend) is enabled.
 
 2017.08.10
 

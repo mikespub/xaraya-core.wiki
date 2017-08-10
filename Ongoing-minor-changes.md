@@ -11,4 +11,4 @@ Required database change:
 
 2017.08.10
 
-There is now support for flushing the cache_data table (used in dynamicdata caching) in the themes backend along with the other cache controls.
+There is now support for flushing the cache_data table (used in dynamicdata caching) in the Themes backend along with the other cache controls.

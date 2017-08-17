@@ -12,3 +12,7 @@ Required database change:
 2017.08.10
 
 There is now support for flushing the cache_data table (used in dynamicdata caching) in the Themes backend along with the other cache controls.
+
+2017.08.17
+
+The default behavior of Xaraya's mail module concerning images in emails is to embed them. There is now support in the mail module backend for turning this off, in which case the image source needs to be a valid URL.

@@ -16,3 +16,16 @@ There is now support for flushing the cache_data table (used in dynamicdata cach
 2017.08.17
 
 The default behavior of Xaraya's mail module concerning images in emails is to embed them. There is now support in the mail module backend for turning this off, in which case the image source needs to be a valid URL.
+
+2018.01.31
+
+PDO middleware should now be working throughout the core. You can change the middleware Xaraya uses to either "Creole" or "PDO" by editing config.system.php or through a dropdown in the base module backend page ModifyConfig -> Site Setup. For now, the PDO option is only implemented for MySQL databases.
+
+2018.02.20
+
+The Xaraya core and core modules have been updated to be compatible with new PHP versions up to and including PHP 7.2
+No guarantees for other modules, standalone properties and blocks for now.
+
+2018.03.15
+
+The PHP code for installing core modules has been replaced by XML files which are transformed to generate database-specific SQL to create the database tables at installation. Longer term, the idea is to refactor the "tableddl" functionality to run with XML files and PDO.

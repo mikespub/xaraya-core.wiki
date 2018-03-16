@@ -23,7 +23,7 @@ PDO middleware should now be working throughout the core. You can change the mid
 
 2018.02.20
 
-The Xaraya core and core modules have been updated to be compatible with new PHP versions up to and including PHP 7.2
+The Xaraya core and core modules have been updated to be compatible with new PHP versions up to and including PHP 7.2.
 No guarantees for other modules, standalone properties and blocks for now.
 
 2018.03.15

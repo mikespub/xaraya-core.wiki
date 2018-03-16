@@ -33,6 +33,7 @@ The PHP code for installing core modules has been replaced by XML files which ar
 2018.03.15
 
 Minor database changes to be run to be compatible with the latest version:
+
     INSERT INTO `xar_module_vars`(`name`, `value`) VALUES ('Site.BL.ExceptionDisplay','i:0;');
     INSERT INTO `xar_module_vars`(`name`, `value`) VALUES ('Site.BL.ShowQueries','b:0;');
     INSERT INTO `xar_module_vars`(`module_id`, `name`, `value`) VALUES (8,'templcachepath','var/cache/templates');

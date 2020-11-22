@@ -139,12 +139,14 @@ Although Xaraya did support some of the API's like RSS/Atom via themes or XMLRPC
 
 See [graphql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/class/graphql.php)
 
+Example: <https://owncloud.mikespub.net/bermuda/gql.php> - use the GraphiQL browser extension to explore
+
 ## Deferred Properties
 
 See [deferitem.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/deferitem.php) and
 [defermany.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/defermany.php)
 
-Example: <https://owncloud.mikespub.net/bermuda/index.php?object=api_people>
+Example: <https://owncloud.mikespub.net/bermuda/index.php?object=api_people> - follow some links to see the many-to-many relationships
 
 ## Use case: Star Wars API with Xaraya (SWAPI)
 

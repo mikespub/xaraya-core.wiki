@@ -2,11 +2,11 @@
 - [Introduction](#introduction)
 - [Partial Core Load](#partial-core-load)
 - [Composer Autoload](#composer-autoload)
-- [OOP: Replacing core functions & constants with class methods & constants](#oop--replacing-core-functions--constants-with-class-methods--constants)
+- [OOP: Replacing core functions & constants with class methods & constants](#oop-replacing-core-functions--constants-with-class-methods--constants)
 - [Clean-up of non-core Xaraya modules](#clean-up-of-non-core-xaraya-modules)
 - [GraphQL Query Capability](#graphql-query-capability)
 - [Deferred Properties](#deferred-properties)
-- [Use case: Star Wars API with Xaraya (SWAPI)](#use-case--star-wars-api-with-xaraya--swapi)
+- [Use case: Star Wars API with Xaraya (SWAPI)](#use-case-star-wars-api-with-xaraya-swapi)
 - [Anything else?](#anything-else)
 - [What about the future?](#what-about-the-future)
 

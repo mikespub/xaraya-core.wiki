@@ -135,7 +135,7 @@ There is a [bermuda clean-up](https://github.com/xaraya/core/blob/com.xaraya.cor
 
 Coming back to the core, one of the continuing trends over the past years is the more prominent use of API's to support mobile apps and integration.
 
-Although Xaraya did support some of the API's like RSS/Atom via themes or XMLRPC/JSONRPC/SOAP/WEBDAV/REMOTING/REST via the [ws.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/ws.php) web service endpoint + dedicated modules, it didn't really keep up with more modern API's like GraphQL.
+Although Xaraya did support some of the API's like RSS/Atom via themes or XMLRPC, JSONRPC, SOAP, WEBDAV, REMOTING, REST via the [ws.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/ws.php) web service endpoint + dedicated modules, it didn't really keep up with more modern API's like GraphQL.
 
 See [graphql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/class/graphql.php)
 
@@ -143,6 +143,8 @@ See [graphql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/ht
 
 See [deferitem.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/deferitem.php) and
 [defermany.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/defermany.php)
+
+Example: <https://owncloud.mikespub.net/bermuda/index.php?object=api_people>
 
 ## Use case: Star Wars API with Xaraya (SWAPI)
 

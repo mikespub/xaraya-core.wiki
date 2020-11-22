@@ -1,1 +1,1 @@
-Welcome to the xaraya-core wiki!
+Welcome to the core wiki!

@@ -2,13 +2,13 @@
 - [Introduction](#introduction)
 - [Partial Core Load](#partial-core-load)
 - [Composer Autoload](#composer-autoload)
-- [OOP: Replacing core functions & constants with class methods & constants](#oop--replacing-core-functions---constants-with-class-methods---constants)
+- [OOP: Replacing core functions & constants with class methods & constants](#oop-replacing-core-functions--constants-with-class-methods--constants)
 - [Clean-up of non-core Xaraya modules](#clean-up-of-non-core-xaraya-modules)
 - [GraphQL Query Capability](#graphql-query-capability)
 - [Deferred Properties](#deferred-properties)
-- [Use case: Star Wars API with Xaraya (SWAPI)](#use-case--star-wars-api-with-xaraya--swapi-)
-- [Anything else?](#anything-else-)
-- [What about the future?](#what-about-the-future-)
+- [Use case: Star Wars API with Xaraya (SWAPI)](#use-case-star-wars-api-with-xaraya-swapi)
+- [Anything else?](#anything-else)
+- [What about the future?](#what-about-the-future)
 
 ## Introduction
 
@@ -135,14 +135,18 @@ There is a [bermuda clean-up](https://github.com/xaraya/core/blob/com.xaraya.cor
 
 Coming back to the core, one of the continuing trends over the past years is the more prominent use of API's to support mobile apps and integration.
 
-Although Xaraya did support some of the API's like RSS/Atom via themes or XMLRPC/JSONRPC/SOAP/WEBDAV/REMOTING/REST via the [ws.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/ws.php) web service endpoint + dedicated modules, it didn't really keep up with more modern API's like GraphQL.
+Although Xaraya did support some of the API's like RSS/Atom via themes or XMLRPC, JSONRPC, SOAP, WEBDAV, REMOTING, REST via the [ws.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/ws.php) web service endpoint + dedicated modules, it didn't really keep up with more modern API's like GraphQL.
 
 See [graphql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/class/graphql.php)
+
+Example: <https://owncloud.mikespub.net/bermuda/gql.php> - use the GraphiQL browser extension to explore
 
 ## Deferred Properties
 
 See [deferitem.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/deferitem.php) and
 [defermany.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/defermany.php)
+
+Example: <https://owncloud.mikespub.net/bermuda/index.php?object=api_people> - follow some links to see the many-to-many relationships
 
 ## Use case: Star Wars API with Xaraya (SWAPI)
 

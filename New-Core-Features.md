@@ -6,7 +6,9 @@
 - [Clean-up of non-core Xaraya modules](#clean-up-of-non-core-xaraya-modules)
 - [GraphQL Query Capability](#graphql-query-capability)
 - [Deferred Properties](#deferred-properties)
-- [Use case: Star Wars API with Xaraya (SWAPI)](#use-case-star-wars-api-with-xaraya-swapi)
+- [Use case: Star Wars API (SWAPI) with Xaraya](#use-case-star-wars-api-swapi-with-xaraya)
+- [REST APIs Revisited](#rest-apis-revisited)
+- [Use case: Headless CMS with Xaraya](#use-case-headless-cms-with-xaraya)
 - [Anything else?](#anything-else)
 - [What about the future?](#what-about-the-future)
 
@@ -93,7 +95,7 @@ $ composer update  # if you want to update the dev libraries too
 ```
 These will create or update the vendor/autoload.php and vendor/composer/* files (including vendor/composer/autoload_classmap.php) that you'll need to copy in production.
 
-**Note: this functionality is not used or needed with any of the standard endpoints or modules today** - except [gql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/gql.php)
+**Note: this functionality is not used or needed with any of the standard endpoints or modules today** - except the new [gql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/gql.php) and [rst.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/rst.php) endpoints
 
 For new developments, this will allow you to get rid of all these numerous sys::import() and custom autoload.php files and simply start your endpoint with the following require line. As a bonus, this will also allow you to make use of any of the composer packages from <https://packagist.org/>
 ```
@@ -137,22 +139,45 @@ Coming back to the core, one of the continuing trends over the past years is the
 
 Although Xaraya did support some of the API's like RSS/Atom via themes or XMLRPC, JSONRPC, SOAP, WEBDAV, REMOTING, REST via the [ws.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/ws.php) web service endpoint + dedicated modules, it didn't really keep up with more modern API's like GraphQL.
 
-See [graphql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/class/graphql.php)
+_What if_ we could provide GraphQL Query capability for dynamic data objects out of the box?
 
-Example: <https://owncloud.mikespub.net/bermuda/gql.php> - use the GraphiQL browser extension to explore
+See [gql.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/gql.php)
+
+Example: <https://owncloud.mikespub.net/bermuda/gql.php> - use the [GraphQL Playground](https://owncloud.mikespub.net/bermuda/code/modules/dynamicdata/xartests/playground.html) or GraphiQL browser extension to explore
 
 ## Deferred Properties
 
-See [deferitem.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/deferitem.php) and
+One of the key concerns for performance with GraphQL queries is how to solve the so-called N+1 problem, where querying 1 parent item triggers querying N child items (which in turn triggers M related queries and so on). The [GraphQL Query](https://github.com/webonyx/graphql-php) library we use in Xaraya solves this nicely by buffering execution of
+child queries with Deferred fields.
+
+_What if_ we could provide similar deferred properties for Dynamic Data Objects in web views and displays?
+
+See [deferitem.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/deferitem.php), [deferlist.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/deferlist.php) and
 [defermany.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/code/modules/dynamicdata/xarproperties/defermany.php)
 
-Example: <https://owncloud.mikespub.net/bermuda/index.php?object=api_people> - follow some links to see the many-to-many relationships
+Example: <https://owncloud.mikespub.net/bermuda/index.php?object=api_people&method=display&itemid=1> - follow some links to see the many-to-many relationships
 
-## Use case: Star Wars API with Xaraya (SWAPI)
+## Use case: Star Wars API (SWAPI) with Xaraya
 
 See <https://github.com/mikespub/xaraya-modules/tree/master/apischemas>
 
 Source: <https://github.com/Juriy/swapi> and <https://github.com/graphql/swapi-graphql>
+
+## REST APIs Revisited
+
+_What if_ we could provide REST APIs to access Dynamic Data Objects and optional module APIs out of the box?
+
+See [rst.php](https://github.com/xaraya/core/blob/com.xaraya.core.bermuda/html/rst.php)
+
+Example: <https://owncloud.mikespub.net/bermuda/rst.php> - use the [Swagger UI](https://owncloud.mikespub.net/bermuda/code/modules/dynamicdata/xartests/swagger-ui.html) to explore, or use in front-end web pages like [DataTables](https://owncloud.mikespub.net/bermuda/code/modules/dynamicdata/xartests/datatables.html)
+
+## Use case: Headless CMS with Xaraya
+
+Xaraya has always been positioned as a web application framework rather than a content management system, but all this talk of APIs leads us to the next question.
+
+_What if_ we could use Xaraya as framework for a decoupled or headless CMS?
+
+The presentation layer, user functions and api functions have always been separated from the start. But with the use of GraphQL or REST APIs it becomes much easier to re-use many of the capabilities of Xaraya in combination with any front-end technology.
 
 ## Anything else?
 

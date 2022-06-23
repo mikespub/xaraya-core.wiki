@@ -1,5 +1,3 @@
-# Xaraya RFC Library
-
 The following is a list of all existing Xaraya RFCs. Superseded or withdrawn RFCs are shown without a link to the respective document.
 
 <ul>

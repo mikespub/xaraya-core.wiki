@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Xaraya Coding standards</title><link rel="stylesheet" href="rfc2629.css" title="Xaraya styled RFC" type="text/css"><link rel="Contents" href="#rfc.toc"><link rel="Author" href="#rfc.authors"><link rel="Copyright" href="#rfc.copyright"><link rel="Chapter" title="1 Introduction" href="#rfc.section.1"><link rel="Chapter" title="2 BlockLayout Templating" href="#rfc.section.2"><link rel="Chapter" title="3 Headers" href="#rfc.section.3"><link rel="Chapter" title="4 Xaraya coding style" href="#rfc.section.4"><link rel="Chapter" title="5 Helper docs" href="#rfc.section.5"><link rel="Chapter" title="6 Version numbers" href="#rfc.section.6"><link rel="Chapter" title="7 Database" href="#rfc.section.7"><link rel="Chapter" title="8 To be included" href="#rfc.section.8"><link rel="Chapter" title="9 Revision history" href="#rfc.section.9"><link rel="Alternate" title="Authorative ASCII version" href="http://www.ietf.org/rfc/rfc0044.txt"><meta name="generator" content="http://greenbytes.de/tech/webdav/rfc2629.xslt, Revision 1.234, 2006/01/01 18:50:18, XSLT vendor: libxslt http://xmlsoft.org/XSLT/"><meta name="keywords" content="coding, standard"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.Creator" content="van der Boom, M.R."><meta name="DC.Creator" content="Besler, F.B."><meta name="DC.Identifier" content="urn:ietf:rfc:0044"><meta name="DC.Date.Issued" scheme="ISO8601" content="2003-03"><meta name="DC.Description.Abstract" content="This RFC lists all the coding standards applicable for the Xaraya project."></head><body><table summary="header information" class="header" border="0" cellpadding="1" cellspacing="1"><tr><td class="header-l">Xaraya </td><td class="header-r">M.R. van der Boom </td></tr><tr><td class="header-l">Request for Comments: 0044 </td><td class="header-r">F.B. Besler </td></tr><tr><td class="header-l">Category: Best Current Practice </td><td class="header-r">Xaraya Development Group </td></tr><tr><td class="header-l"> </td><td class="header-r">March 2003 </td></tr></table><p class="title">
+    RFC-0044: Xaraya Coding standards</p><h1><a name="rfc.status" href="#rfc.status">Status of this Memo</a></h1><p>This document specifies a Xaraya Best Current Practices for the Xaraya Community, and requests discussion and suggestions for improvements. Distribution of this memo is unlimited.</p><h1><a name="rfc.copyrightnotice" href="#rfc.copyrightnotice">Copyright Notice</a></h1><p>Copyright © The Digital Development Foundation (2003). All Rights Reserved.</p><h1 id="rfc.abstract"><a href="#rfc.abstract">Abstract</a></h1> <p><sup class="editingmark"><span>1</span> </sup>This RFC lists all the coding standards applicable for the Xaraya project.</p> <hr class="noprint"><h1 class="np" id="rfc.toc"><a href="#rfc.toc">Table of Contents</a></h1><ul class="toc"><li class="tocline0">1.   <a href="#rfc.section.1">Introduction</a></li><li class="tocline0">2.   <a href="#rfc.section.2">BlockLayout Templating</a></li><li class="tocline0">3.   <a href="#rfc.section.3">Headers</a></li><li class="tocline0">4.   <a href="#rfc.section.4">Xaraya coding style</a><ul class="toc"><li class="tocline1">4.1   <a href="#rfc.section.4.1">General</a></li><li class="tocline1">4.2   <a href="#rfc.section.4.2">Functions</a></li><li class="tocline1">4.3   <a href="#rfc.section.4.3">Classes</a></li><li class="tocline1">4.4   <a href="#rfc.section.4.4">Variables</a></li><li class="tocline1">4.5   <a href="#rfc.section.4.5">Control Structures</a></li></ul></li><li class="tocline0">5.   <a href="#rfc.section.5">Helper docs</a><ul class="toc"><li class="tocline1">5.1   <a href="#rfc.section.5.1">Scenario status report</a></li><li class="tocline1">5.2   <a href="#rfc.section.5.2">Scenario assignment</a></li></ul></li><li class="tocline0">6.   <a href="#rfc.section.6">Version numbers</a><ul class="toc"><li class="tocline1">6.1   <a href="#rfc.section.6.1">Format</a></li><li class="tocline1">6.2   <a href="#rfc.section.6.2">Version Number Changes</a></li><li class="tocline1">6.3   <a href="#rfc.section.6.3">Version Terminology</a></li></ul></li><li class="tocline0">7.   <a href="#rfc.section.7">Database</a></li><li class="tocline0">8.   <a href="#rfc.section.8">To be included</a></li><li class="tocline0">9.   <a href="#rfc.section.9">Revision history</a></li></ul><hr class="noprint"><h1 id="rfc.section.1" class="np"><a href="#rfc.section.1">1.</a> Introduction</h1><p id="rfc.section.1.p.1"><sup class="editingmark"><span>2</span> </sup>In this RFC we pull together the general <a href="http://pear.php.net/manual/en/standards.php">PEAR coding standard</a> and the specific Xaraya standards into one document.</p><p id="rfc.section.1.p.2"><sup class="editingmark"><span>3</span> </sup>The RFC does not only contain coding standards as perceived in the normal way, but does also touch on standards for creating templates, themes, modules and general rules of engagement etc., which are not perceived as coding activities by some people. We think that any activity which touches the repository or influences the use of Xaraya needs to be considered as a coding activity.</p><hr class="noprint"><h1 id="rfc.section.2" class="np"><a href="#rfc.section.2">2.</a> BlockLayout Templating</h1><p id="rfc.section.2.p.1"><sup class="editingmark"><span>4</span> </sup>See the BlockLayout Specification (<a href="http://www.xaraya.com/documentation/rfcs/rfc0010.html">RFC 10</a>) for detailed information.</p><p id="rfc.section.2.p.2"><sup class="editingmark"><span>5</span> </sup>This section focussed on general rules to follow when writing templates for the blocklayout engine for use in Xaraya.</p><p id="rfc.section.2.p.3"><sup class="editingmark"><span>6</span> </sup><em>No output generation in code</em>  <p id="rfc.section.2.p.1"><sup class="editingmark"><span>7</span> </sup>Any output generated, whether this is HTML, XML or any other output format used to render a page, block or other part of the output, goes through a template. Embedded output in code prevents overriding the output in a theme and is as such 'hard-coded'. For some areas of Xaraya it is difficult to comply with this at the moment (hooks, exceptions, xmlrpc), but eventually this will all go through a template.</p>  <p id="rfc.section.2.p.2"><sup class="editingmark"><span>8</span> </sup>For certain parts the obligation for output to go through templates generates additional complexity in code and to Xaraya in general. This is the price to be paid for a completely templated system. The additional flexibility during the deployment at (potentially lots of) user sites warrants this.</p> </p><p id="rfc.section.2.p.4"><sup class="editingmark"><span>9</span> </sup><em>Minimize duplication</em>  <p id="rfc.section.2.p.1"><sup class="editingmark"><span>10</span> </sup>Try to use the &lt;xar:template /&gt; tag to organize the templates you are working on. If some "common" part of the output exists (like headers, footers, forms and menus for example), isolate those templates in a separate file and use &lt;xar:template /&gt; to pull them into the templates where the output is needed.</p> </p><p id="rfc.section.2.p.5"><sup class="editingmark"><span>11</span> </sup><em>Minimize PHP usage</em>  <p id="rfc.section.2.p.1"><sup class="editingmark"><span>12</span> </sup>While possible, PHP usage in templates is highly discouraged and can often be solved in a templatable way. If a solution cannot be found, we will first look whether the problem can be genaralized, so we can adapt blocklayout to cater for the general problem and solve it like that. It is our expectation that we can catch 95% of the situations this way.</p>  <p id="rfc.section.2.p.2"><sup class="editingmark"><span>13</span> </sup>Keep in mind that PHP usage in blocklayout templates might be dissallowed in the future, as it leads to all kinds of problems (security related mostly) which are not easy to solve if PHP usage is allowed. There is enough knowledge in our group to help out on solving the issues which involve the use of PHP in templates.</p>  <p id="rfc.section.2.p.3"><sup class="editingmark"><span>14</span> </sup>Note: the PHP usage in certain blocklayout attributes is another matter. These are inheritly built into blocklayout (for example the condition attribute in the logic tags). The fact that these attributes are PHP expressions is merely an easy way to have expressions available, using the language used to write Xaraya. (We could have used another language in those attributes to express the conditions).</p> </p><p id="rfc.section.2.p.6"><sup class="editingmark"><span>15</span> </sup><em>Templates must be self-containable.</em>  <p id="rfc.section.2.p.1"><sup class="editingmark"><span>16</span> </sup> <pre>
+            Wrong:
+              &lt;tr&gt;
+                &lt;td&gt;DATA&lt;/td&gt;
+              &lt;/tr&gt;
+              
+            </pre> </p>  <p id="rfc.section.2.p.2"><sup class="editingmark"><span>17</span> </sup> <pre>
+            Better:
+              &lt;table&gt;
+                &lt;tr&gt;
+                  &lt;td&gt;DATA&lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;/table&gt;
+              
+            </pre> </p>  <p id="rfc.section.2.p.3"><sup class="editingmark"><span>18</span> </sup>This rule is 'fuzzy' at least. The 'right' example is also not completely containable. (can't appear inside 'head' for example) The actual rule is dependent on the output format (for clear text, there is no such thing at all) and how that output format defines it's context rules. A more loose definition could be: "Maximize the scope of containability". The first example can <em>only</em> be embedded inside a template with a &lt;table&gt; tag surrounding it at its ancestor level, while the second example can be contained in any place where a block level element is valid.</p>  <p id="rfc.section.2.p.4"><sup class="editingmark"><span>19</span> </sup>Another way of saying the above would be: "Try to minimize the requirements on the container template within the context of the output domain".</p>  <p id="rfc.section.2.p.5"><sup class="editingmark"><span>20</span> </sup>Yet another way of saying it is: "Use common sense" (which is by the way the overall rule which applies to everything said in this RFC )</p> </p><hr class="noprint"><h1 id="rfc.section.3" class="np"><a href="#rfc.section.3">3.</a> Headers</h1><p id="rfc.section.3.p.1"><sup class="editingmark"><span>21</span> </sup>This section contains the standard headers we use</p><p id="rfc.section.3.p.2"><sup class="editingmark"><span>22</span> </sup><em>Template Header Recommendation</em>  <p id="rfc.section.3.p.1"><sup class="editingmark"><span>23</span> </sup>All Templates should include the name of the license and a link to it so as to avoid legal ambiguity. You may also wish to add the author's name as well.</p>  <p id="rfc.section.3.p.2"><sup class="editingmark"><span>24</span> </sup> <pre>
+            &lt;xar:comment&gt;License: GPL http://www.gnu.org/copyleft/gpl.html&lt;/xar:comment&gt;
+          </pre> </p>  <p id="rfc.section.3.p.3"><sup class="editingmark"><span>25</span> </sup> <em>Note:</em> Use the &lt;xar:comment&gt; &lt;/xar:comment&gt; form over the &lt;!-- --&gt; (or deprecated &lt;!--- ---&gt;) form so that it isn't added to the output stream (BL will not output it)</p> </p><p id="rfc.section.3.p.3"><sup class="editingmark"><span>26</span> </sup><em>File header</em>  <p id="rfc.section.3.p.1"><sup class="editingmark"><span>27</span> </sup>This header is for all php files in the codebases. The package name and copyright year (or a list of years) should be updated as necessary. <pre>
+/**
+* Short description of purpose of file
+*
+* @package unassigned
+* @copyright (C) 2002-2005 by The Digital Development Foundation
+* @license GPL {@link http://www.gnu.org/licenses/gpl.html}
+* @link http://www.xaraya.com
+*
+* @subpackage module name
+* @link  link to information for the subpackage
+* @author author name &lt;author@email&gt; (responsible person)
+*/
+          </pre> </p>  <p id="rfc.section.3.p.2"><sup class="editingmark"><span>28</span> </sup>Make sure that the fileheader is immediately followed by another docblock, otherwise you'll get errors and the docblock is interpreted as the documentation for the first php code encountered in the file.</p> </p><p id="rfc.section.3.p.4"><sup class="editingmark"><span>29</span> </sup><em>Function and class method header</em>  <p id="rfc.section.3.p.1"><sup class="editingmark"><span>30</span> </sup>The header below is used for all functions in the codebase including methods in class defintions:</p>  <p id="rfc.section.3.p.2"><sup class="editingmark"><span>31</span> </sup> <pre>
+/**
+* Short description of the function
+*
+* A somewhat longer description of the function which may be
+* multiple lines, can contain examples.
+*
+* @author  Author Name &lt;author@email&gt;
+* @deprec  date since deprecated &lt;(only if function is deprecated)&gt;
+* @access  public / private / protected
+* @param   type param1 Description of parameter 1
+* @param   type param2 Description of parameter 2
+* @return  type to return description
+* @throws  list of exception identifiers which can be thrown
+* @todo    &lt;devname&gt; &lt;#&gt; todolist for module (RFC, wish or otherwise)
+*/
+          </pre> </p> </p><p id="rfc.section.3.p.5"><sup class="editingmark"><span>32</span> </sup><em>Class header</em>  <p id="rfc.section.3.p.1"><sup class="editingmark"><span>33</span> </sup>The header below is used for all classes in the Xaraya codebase</p>  <p id="rfc.section.3.p.2"><sup class="editingmark"><span>34</span> </sup> <pre>
+/**
+* Short class description
+*
+* A somewhat longer description of the class which
+* may be on multiple lines and can contain examples
+*
+* @package unassigned - replace with packagename
+* @author Author Name &lt;author@email&gt;
+* @deprec date since deprecated &lt;insert if class is deprecated&gt;
+* @todo  todo-item, specify each with new tag
+*/
+          </pre> </p> </p><hr class="noprint"><h1 id="rfc.section.4" class="np"><a href="#rfc.section.4">4.</a> Xaraya coding style</h1><p id="rfc.section.4.p.1"><sup class="editingmark"><span>35</span> </sup>This section deals with standards for coding php files in Xaraya</p><h2 id="rfc.section.4.1"><a href="#rfc.section.4.1">4.1</a> General</h2><p id="rfc.section.4.1.p.1"><sup class="editingmark"><span>36</span> </sup><em>Use &lt;?php ... ?&gt; instead of &lt;? ... ?&gt;</em>  <p id="rfc.section.4.1.p.1"><sup class="editingmark"><span>37</span> </sup>Use the long form of identifying the start of a php section in a file. We follow the PEAR standard in this; it is also the most portable way to include PHP code on differing operating systems and setups.</p>  <p id="rfc.section.4.1.p.2"><sup class="editingmark"><span>38</span> </sup><em>Note:</em>  <p id="rfc.section.4.1.p.1"><sup class="editingmark"><span>39</span> </sup>Short tags will also cause php to choke on &lt;?xml ?&gt; tags if the short notation is allowed in the php setup.</p> </p> </p><p id="rfc.section.4.1.p.2"><sup class="editingmark"><span>40</span> </sup><em>Indenting</em>  <p id="rfc.section.4.1.p.1"><sup class="editingmark"><span>41</span> </sup>Use an indent of 4 spaces. Do not use the tab character for indentation. Most editors will have a configuration option for this.</p>  <p id="rfc.section.4.1.p.2"><sup class="editingmark"><span>42</span> </sup>Indentation is intended to convey structural meaning, not just to line up items on adjacent lines. Structural indentation should take priority over visual layout indentation. For example, this indentation style is just visual; the indentation happens to reflect the length of a function names, and nothing of the structure:</p>  <pre>
+            list($p1,
+                 $p2) = xarVarCleanFromInput('name',
+                                             'module');
+          </pre>  <p id="rfc.section.4.1.p.3"><sup class="editingmark"><span>43</span> </sup>A better style would convey more meaning of the structure. Examples could include the following, depending on the numbers and sizes of the tokens. Note that braces and brackets are closed either on the same indentation level they are opened, or on the same line they are opened:</p>  <pre>
+            list($p1, $p2) = xarVarCleanFromInput('name', 'module');
+
+            list($p1, $p2) =
+                xarVarCleanFromInput('name', 'module');
+
+            list(
+                $p1, $p2, $p3, $p4
+            ) = xarVarCleanFromInput(
+                'name',
+                'module',
+                'a_really_long_token_indeed',
+                'something_shorter'
+            );
+          </pre> </p><p id="rfc.section.4.1.p.3"><sup class="editingmark"><span>44</span> </sup><em>File and line endings</em>  <p id="rfc.section.4.1.p.1"><sup class="editingmark"><span>45</span> </sup>Use unix file and line endings, not dos/windows ones. Most editors and IDEs on Windows will provide a choice to save a file as unix file. To some extent Monotone will provide the necessary conversions if necessary.</p> </p><p id="rfc.section.4.1.p.4"><sup class="editingmark"><span>46</span> </sup><em>Comments</em>  <p id="rfc.section.4.1.p.1"><sup class="editingmark"><span>47</span> </sup>Inline documentation for classes should follow the PHPDoc convention, similar to Javadoc. More information about PHPDoc can be found here: http://www.phpdoc.de/</p>  <p id="rfc.section.4.1.p.2"><sup class="editingmark"><span>48</span> </sup>Non-documentation comments are strongly encouraged. A general rule of thumb is that if you look at a section of code and think "Wow, I don't want to try and describe that", you need to comment it before you forget how it works.</p>  <p id="rfc.section.4.1.p.3"><sup class="editingmark"><span>49</span> </sup>C style comments (/* */) and standard C++ comments (//) are both fine. Use of Perl/shell style comments (#) is discouraged.</p>  <p id="rfc.section.4.1.p.4"><sup class="editingmark"><span>50</span> </sup>In order to maintain consistency across the code base all comments should be in English where possible - feel free to ask for help with translating if you need it.</p> </p><p id="rfc.section.4.1.p.5"><sup class="editingmark"><span>51</span> </sup><em>Including Code</em>  <p id="rfc.section.4.1.p.1"><sup class="editingmark"><span>52</span> </sup>The inclusion of files should in most cases be done with the API function: <pre>
+              xarInclude($filename, $flags);
+            </pre> </p>  <p id="rfc.section.4.1.p.2"><sup class="editingmark"><span>53</span> </sup>This function is part of the Xaraya API and tries hard to safely include certain files. For "normal includes" this function should be used.</p>  <p id="rfc.section.4.1.p.3"><sup class="editingmark"><span>54</span> </sup>If you cannot use xarInclude() for some reason, the normal php functions can also be used, but you are responsible for handling the exceptions or any other errors caused by the direct inclusion.</p>  <p id="rfc.section.4.1.p.4"><sup class="editingmark"><span>55</span> </sup>Anywhere you are unconditionally including a class file, use <em>require_once()</em>. Anywhere you are conditionally including a class file (for example, factory methods), use <em>include_once()</em>. Either of these will ensure that class files are included only once. They share the same file list, so you don't need to worry about mixing them - a file included with <em>require_once()</em> will not be included again by <em>include_once()</em>.</p>  <p id="rfc.section.4.1.p.5"><sup class="editingmark"><span>56</span> </sup> <em>Note: include_once()</em> and <em>require_once()</em> are statements, not functions. You don't need parentheses around the filename to be included.</p> </p><h2 id="rfc.section.4.2"><a href="#rfc.section.4.2">4.2</a> Functions</h2><p id="rfc.section.4.2.p.1"><sup class="editingmark"><span>57</span> </sup><em>Calling</em>  <p id="rfc.section.4.2.p.1"><sup class="editingmark"><span>58</span> </sup>Functions should be called with no spaces between the function name, the opening parenthesis, and the first parameter; spaces between commas and each parameter, and no space between the last parameter, the closing parenthesis, and the semicolon. Here's an example: <pre>
+            &lt;?php
+              $var = foo($bar, $baz, $quux);
+            ?&gt;
+            </pre> </p>  <p id="rfc.section.4.2.p.2"><sup class="editingmark"><span>59</span> </sup>As displayed above, there should be one space on either side of an equals sign used to assign the return value of a function to a variable. In the case of a block of related assignments, more space may be inserted to promote readability: <pre>
+            &lt;?php
+              $short         = foo($bar);
+              $long_variable = foo($baz);
+            ?&gt;
+            </pre> </p> </p><p id="rfc.section.4.2.p.2"><sup class="editingmark"><span>60</span> </sup><em>Declarations</em>  <p id="rfc.section.4.2.p.1"><sup class="editingmark"><span>61</span> </sup>Function declarations follow the "one true brace" convention: <pre>
+            &lt;?php
+            function fooFunction($arg1, $arg2 = '')
+            {
+                if (condition) {
+                    statement;
+                }
+                return $val;
+            }
+            ?&gt;
+            </pre> </p> </p><p id="rfc.section.4.2.p.3"><sup class="editingmark"><span>62</span> </sup><em>Arguments</em>  <p id="rfc.section.4.2.p.1"><sup class="editingmark"><span>63</span> </sup>Arguments with default values go at the end of the argument list. Always attempt to return a meaningful value from a function if one is appropriate. Here is a slightly longer example: <pre>
+            &lt;?php
+            function connect(&amp;$dsn, $persistent = false)
+            {
+                if (is_array($dsn)) {
+                    $dsninfo = &amp;$dsn;
+                } else {
+                    $dsninfo = DB::parseDSN($dsn);
+                }
+            
+                if (!$dsninfo || !$dsninfo['phptype']) {
+                    return $this-&gt;raiseError();
+                }
+                return true;
+            }
+            ?&gt;
+            </pre> </p> </p><p id="rfc.section.4.2.p.4"><sup class="editingmark"><span>64</span> </sup><em>Naming</em>  <p id="rfc.section.4.2.p.1"><sup class="editingmark"><span>65</span> </sup>The following naming conventions are used in general. The module functions are required to have certain specific names if they are used in API parts or interface parts of that function. The specific rules for these are described in the "Xaraya Module Developers Guide" (need to have a permalink for this) </p><ol><li>public functions start with "xar"</li><li>protected functions start with "xarFoo_" (one underscore)</li><li>private functions start with "xarFoo__" (two underscores)</li></ol>  <p id="rfc.section.4.2.p.2"><sup class="editingmark"><span>69</span> </sup>Functions should have English based names where at all possible to maintain consistency across the code base.</p>  <p id="rfc.section.4.2.p.3"><sup class="editingmark"><span>70</span> </sup>Note that php (version 4 or lower) has no notion of 'public', 'protected', 'private' or 'abstract' access specifiers, i.e. php will NOT enforce that a private function is not called from a callee outside the 'private' scope.</p> </p><h2 id="rfc.section.4.3"><a href="#rfc.section.4.3">4.3</a> Classes</h2><p id="rfc.section.4.3.p.1"><sup class="editingmark"><span>71</span> </sup><em>Declarations</em>  <p id="rfc.section.4.3.p.1"><sup class="editingmark"><span>72</span> </sup>Class declarations follow the "one true brace" convention: <pre>
+            &lt;?php
+            class fooClass extends barClass
+            {
+                function fooClass()
+                {
+                    statements;
+                }
+            }
+            ?&gt;
+            </pre> </p> </p><h2 id="rfc.section.4.4"><a href="#rfc.section.4.4">4.4</a> Variables</h2><p id="rfc.section.4.4.p.1"><sup class="editingmark"><span>73</span> </sup>Consistant variable naming eases the readability of code. We recommend (fill in the blank)</p><p id="rfc.section.4.4.p.2"><sup class="editingmark"><span>74</span> </sup>Variables should have English based names where at all possible to maintain consistency across the code base.</p><p id="rfc.section.4.4.p.3"><sup class="editingmark"><span>75</span> </sup>Example:</p><p id="rfc.section.4.4.p.4"><sup class="editingmark"><span>76</span> </sup><pre>
+            Example array key and variable usage
+          </pre></p><h2 id="rfc.section.4.5"><a href="#rfc.section.4.5">4.5</a> Control Structures</h2><p id="rfc.section.4.5.p.1"><sup class="editingmark"><span>77</span> </sup>These include if, for, while, switch, etc. Here is an example if statement, since it is the most complicated of them: <pre>
+            &lt;?php
+            if ((condition1) || (condition2)) {
+                action1;
+            } elseif ((condition3) &amp;&amp; (condition4)) {
+                action2;
+            } else {
+                defaultaction;
+            }
+            ?&gt;
+          </pre> </p><p id="rfc.section.4.5.p.2"><sup class="editingmark"><span>78</span> </sup>Control statements should have one space between the control keyword and opening parenthesis, to distinguish them from function calls.</p><p id="rfc.section.4.5.p.3"><sup class="editingmark"><span>79</span> </sup>You are strongly encouraged to always use curly braces even in situations where they are technically optional. Having them increases readability and decreases the likelihood of logic errors being introduced when new lines are added. For switch statements: <pre>
+            &lt;?php
+            switch (condition) {
+                case 1:
+                    action1;
+                    break;
+                case 2:
+                    action2;
+                    break;
+                default:
+                    defaultaction;
+            }
+            ?&gt;
+          </pre> </p><hr class="noprint"><h1 id="rfc.section.5" class="np"><a href="#rfc.section.5">5.</a> Helper docs</h1><h2 id="rfc.section.5.1"><a href="#rfc.section.5.1">5.1</a> Scenario status report</h2><p id="rfc.section.5.1.p.1"><sup class="editingmark"><span>80</span> </sup>When working in a scenario it is necessary to give some status back to the group every now and then. A biweekly or monthly status report is the suggested schedule. Use the template below for submitting status reports. <pre>
+Scenario status report
+======================
+
+1. Scenario
+-----------
+&lt;Try to use the name as in roadmap&gt;
+
+2. Developers change
+--------------------
+2.1 Developer name (both Real name and irc nick)
+2.2 Developer emailaddress
+2.3 Added/Removed/Away till:__/__/____/
+
+3. Status changes
+-----------------
+Date of effect:
+Percentage complete:
+Duration:
+Dependency:
+
+4. Remarks
+---------- 
+&lt;Anything missed above &gt;
+
+Mail this template:
+- to: xaraya_pmc@xaraya.com
+- cc: xaraya_committers@xaraya.com
+You will get notification when the roadmap has been 
+updated with the info, so you can check if we've 
+done it right.
+          </pre> </p><h2 id="rfc.section.5.2"><a href="#rfc.section.5.2">5.2</a> Scenario assignment</h2><p id="rfc.section.5.2.p.1"><sup class="editingmark"><span>81</span> </sup>When starting a new scenario (locally, in a group) you can use the template below to register it. This will trigger the following actions: </p><ol><li>check in bugzilla if the appropriate components are available</li><li>allocate a repository area on the server, if applicable</li><li>creating the right accounts, if necessary</li><li>...</li></ol><p><sup class="editingmark"><span>81</span> </sup>  <pre>
+Scenario assigment template
+===========================
+
+1. Scenario
+-----------
+&lt;This name will be used in the roadmap&gt;
+
+2. Names of developers working in the scenario
+----------------------------------------------
+2.1 Developer name (both Real name and irc nick)
+2.2 Developer emailaddress
+&lt;only team lead is necessary, rest is optional&gt;
+
+3. Scenario data
+----------------
+3.1 Description
+&lt;Give a short paragraph on the what and why&gt;
+3.2 start date
+3.3 estimated amount of time needed in total
+3.4 percentage complete
+3.5 dependencies 
+(as in: which scenarios do you need to be completed 
+first before you can finish)
+
+4. Infrastructure
+-----------------
+4.1 Server scenario needed: yes/no
+4.2 Web interface needed: yes/no
+4.3 Triggers needed: yes/no
+&gt;Specify if you have special wishes&gt;
+
+5. Remarks
+---------- 
+&lt;Anything missed above &gt;
+
+Mail this template to: xaraya_pmc@xaraya.com
+You will get notification whether we can include the scenario and 
+where the updated roadmap is available.
+          </pre> </p><hr class="noprint"><h1 id="rfc.section.6" class="np"><a href="#rfc.section.6">6.</a> Version numbers</h1><p id="rfc.section.6.p.1"><sup class="editingmark"><span>86</span> </sup>Typically in software development, you deal a lot with version numbers. Below are the rules for any version number used in Xaraya.</p><h2 id="rfc.section.6.1"><a href="#rfc.section.6.1">6.1</a> Format</h2><p id="rfc.section.6.1.p.1"><sup class="editingmark"><span>87</span> </sup> </p><ol><li>All version numbers have exactly 3 positions. (1.2.3)</li><li>Each position is numeric</li><li>First position denotes major revision: Very significant additions/changes in design, architecture, or functionality, up to and including complete rewrite from the previous major version. For new works, a Major digit of 0 is suggested until the work reaches a feature-complete state as envisioned by the author(s).</li><li>Second position denotes minor revision: A new feature is added, a dependency is added/changed/removed, or a change to database structure is implemented. Regardless of how small the difference may be between successive versions, if dependencies or database structure change, a change in the minor digit is required. When the criteria for a Minor digit increase overlap (ie, a new feature includes a database change) the overlapping criteria are counted as a single change for the purposes of version number change.</li><li>Third position denotes bugfixes: A single bug is fixed, even if the bug is previously unknown. In that case, the bug should still be documented in the appropriate tracker, even posthumously.</li><li>No leading zero's are used (i.e. 1.01.04 is invalid, this should be 1.1.4)</li><li>Version numbering in one position does not overflow and is not limited to single digits; 345.300.14 is a valid version number, as is 1.10.11</li><li>The first two positions are 'active' positions. This means that based on the change of any of the first or second position an action could be triggered. Typically in modules this involves a forced upgrade or a reinitialisation. The third position is a 'passive' location, i.e. Xaraya just registers the version number and may perhaps do an automatic upgrade. The responsible developer should make sure that his object, module, theme or otherwise deals with this correctly.</li><li>Version suffixes (ie, RC2, b1, etc) are not significant to the numbering scheme and should be ignored by code that handles version numbers (except for display purposes). They may be used to indicate milestones of stability and/or feature completion while approaching a Major (x.0.0) version. If used, these indicators should be used in the following order: a[1-9] (alpha), b[1-9] (beta), RC[1-9] (release candidate). Version suffixes should be separated from the last numeric positon by a hyphen. Version suffixes should not affect the numeric digits in any way, or vice versa. The use of version suffixes is left to each author's preference, and is neither encouraged nor discouraged.</li></ol><h2 id="rfc.section.6.2"><a href="#rfc.section.6.2">6.2</a> Version Number Changes</h2><p id="rfc.section.6.2.p.1"><sup class="editingmark"><span>97</span> </sup>As development continues, version numbers change to reflect progress. Using the rules below, two version numbers can indicate at a glance the amount of change between the two versions.</p><p id="rfc.section.6.2.p.2"><sup class="editingmark"><span>98</span> </sup> </p><ol><li>Version numbers never decrease.</li><li>When multiple features or bugfixes are contained in a single revision, the corresponding posiiton is increased accordingly (ie, 1.0.0 + 2 bugfixes = 1.0.2)</li><li>When a position changes, all lower positions are reset to 0 (ie, 1.2.7 + new feature = 1.3.0, or 1.2.7 + major functionality = 2.0.0).</li><li>When a revision would affect more than one position, only the leftmost posiiton is changed, and the lower ones are reset to 0. For example, 1.2.7 + 2 new features and 3 bugfixes = 1.4.0.</li><li>At any time, an author may arbitrarily decide that the number of bugfixes since a minor version constitutes another minor version. For example, 1.3.15 may become 1.4 without any code changes. It is strongly suggested that this only be done if the number of bugfixes since the previous minor version equals or exceeds 10, however this suggestion should not be interpreted as "10 bugfixes equals a minor version": the significance and severity of the bugs should be considered, not just the quantity.</li></ol><h2 id="rfc.section.6.3"><a href="#rfc.section.6.3">6.3</a> Version Terminology</h2><p id="rfc.section.6.3.p.1"><sup class="editingmark"><span>104</span> </sup>In practice documentation also can have a version number. The same rules apply as well. We recommend using the term 'editions' when refering to documentation and 'revisions' when refering to code.</p><hr class="noprint"><h1 id="rfc.section.7" class="np"><a href="#rfc.section.7">7.</a> Database</h1><p id="rfc.section.7.p.1"><sup class="editingmark"><span>105</span> </sup>The following rules are used in database related things: </p><ol><li>indexes are added on primary keys</li><li>indexes are added on foreign keys</li><li>indexes are added of fields which have explicit sorting clauses</li></ol><hr class="noprint"><h1 id="rfc.section.8" class="np"><a href="#rfc.section.8">8.</a> To be included</h1><p id="rfc.section.8.p.1"><sup class="editingmark"><span>109</span> </sup> </p><dl><dd style="margin-top: .5em">Exception to direct output generation are some parts of the core (notably logger and exception subsystem)</dd><dd style="margin-top: .5em">Describe hook templates very clearly, as they are the one which always get contained in another template</dd></dl><hr class="noprint"><h1 id="rfc.section.9" class="np"><a href="#rfc.section.9">9.</a> Revision history</h1><p id="rfc.section.9.p.1"><sup class="editingmark"><span>112</span> </sup>2007-12-14: Dracos - Broke section "Version Numbers" into subsections; added subsection "Version Number Changes"</p><p id="rfc.section.9.p.2"><sup class="editingmark"><span>113</span> </sup>2005-10-08: jojodee - updated header section, some small updates</p><p id="rfc.section.9.p.3"><sup class="editingmark"><span>114</span> </sup>2004-01-15: MrB - added class section</p><p id="rfc.section.9.p.4"><sup class="editingmark"><span>115</span> </sup>2003-10-13: MrB - reorganized a bit, added some verbosity.</p><p id="rfc.section.9.p.5"><sup class="editingmark"><span>116</span> </sup>2003-04-23: FB - added PEAR coding standard</p><p id="rfc.section.9.p.6"><sup class="editingmark"><span>117</span> </sup>2003-03-27: MrB - created</p></body></html>

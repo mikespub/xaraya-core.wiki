@@ -1,0 +1,699 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Query Abstraction</title><link rel="stylesheet" href="rfc2629.css" title="Xaraya styled RFC" type="text/css"><link rel="Contents" href="#rfc.toc"><link rel="Author" href="#rfc.authors"><link rel="Copyright" href="#rfc.copyright"><link rel="Chapter" title="1 Introduction" href="#rfc.section.1"><link rel="Chapter" title="2 Pros" href="#rfc.section.2"><link rel="Chapter" title="3 Requirements List" href="#rfc.section.3"><link rel="Chapter" title="4 Sugestions List" href="#rfc.section.4"><link rel="Chapter" title="5 Possible Implementations Reasearch" href="#rfc.section.5"><link rel="Chapter" title="6 Implementation Idea" href="#rfc.section.6"><link rel="Chapter" title="7 Concept of how the query abstraction would be used" href="#rfc.section.7"><link rel="Chapter" title="8 Concept sketch of the proposed code" href="#rfc.section.8"><link rel="Chapter" title="9 Example Implementation Idea" href="#rfc.section.9"><link rel="Chapter" href="#rfc.section.10" title="10 Relevant References"><link rel="Appendix" title="A Example appendix" href="#rfc.section.A"><link rel="Alternate" title="Authorative ASCII version" href="http://www.ietf.org/rfc/rfc0035.txt"><meta name="generator" content="http://greenbytes.de/tech/webdav/rfc2629.xslt, Revision 1.234, 2006/01/01 18:50:18, XSLT vendor: libxslt http://xmlsoft.org/XSLT/"><meta name="keywords" content="SQL, database, query, abstraction"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.Creator" content="Botelho, F.B."><meta name="DC.Identifier" content="urn:ietf:rfc:0035"><meta name="DC.Date.Issued" scheme="ISO8601" content="2003-01"><meta name="DC.Description.Abstract" content="This RFC presents a proposal for Query Abstraction inside Xaraya Architeture."></head><body><table summary="header information" class="header" border="0" cellpadding="1" cellspacing="1"><tr><td class="header-l">Xaraya </td><td class="header-r">F.B. Botelho </td></tr><tr><td class="header-l">Request for Comments: 0035 </td><td class="header-r">Xaraya Development Group </td></tr><tr><td class="header-l">Category: Standards Track </td><td class="header-r">January 2003 </td></tr></table><p class="title">
+    RFC-0035: Query Abstraction</p><h1><a name="rfc.status" href="#rfc.status">Status of this Memo</a></h1><p>This document specifies an Xaraya standards track protocol for the Xaraya community, and requests discussion and suggestions for improvements. Please refer to the current edition of the “Xaraya Official Standards” (STD 1) for the standardization state and status of this protocol. Distribution of this memo is unlimited.</p><h1><a name="rfc.copyrightnotice" href="#rfc.copyrightnotice">Copyright Notice</a></h1><p>Copyright © The Digital Development Foundation (2003). All Rights Reserved.</p><h1 id="rfc.abstract"><a href="#rfc.abstract">Abstract</a></h1> <p>This RFC presents a proposal for Query Abstraction inside Xaraya Architeture.</p> <hr class="noprint"><h1 class="np" id="rfc.toc"><a href="#rfc.toc">Table of Contents</a></h1><ul class="toc"><li class="tocline0">1.   <a href="#rfc.section.1">Introduction</a></li><li class="tocline0">2.   <a href="#rfc.section.2">Pros</a></li><li class="tocline0">3.   <a href="#rfc.section.3">Requirements List</a></li><li class="tocline0">4.   <a href="#rfc.section.4">Sugestions List</a></li><li class="tocline0">5.   <a href="#rfc.section.5">Possible Implementations Reasearch</a></li><li class="tocline0">6.   <a href="#rfc.section.6">Implementation Idea</a></li><li class="tocline0">7.   <a href="#rfc.section.7">Concept of how the query abstraction would be used</a></li><li class="tocline0">8.   <a href="#rfc.section.8">Concept sketch of the proposed code</a></li><li class="tocline0">9.   <a href="#rfc.section.9">Example Implementation Idea</a><ul class="toc"><li class="tocline1">9.1   <a href="#rfc.section.9.1">Description</a></li><li class="tocline1">9.2   <a href="#rfc.section.9.2">API</a></li><li class="tocline1">9.3   <a href="#rfc.section.9.3">Examples</a></li></ul></li><li class="tocline0">10.   <a href="#rfc.references">Relevant References</a></li><li class="tocline0"><a href="#rfc.authors">Author's Address</a></li><li class="tocline0">A.   <a href="#rfc.section.A">Example appendix</a></li><li class="tocline0"><a href="#rfc.ipr">Intellectual Property and Copyright Statements</a></li></ul><hr class="noprint"><h1 id="rfc.section.1" class="np"><a href="#rfc.section.1">1.</a> Introduction</h1><p id="rfc.section.1.p.1">Query Abastraction has been made necessary to give us the hability to generate efficient SQL queries which are portable across all our Database Pool. It will provide us a way to create queries without any preocupations about the underlying storage system.</p><hr class="noprint"><h1 id="rfc.section.2" class="np"><a href="#rfc.section.2">2.</a> Pros</h1><p id="rfc.section.2.p.1">"Allows for the creation of queries in a persistent storage neutral manner. Expressed as objects, queries remain consistent across multiple persistent storage solutions. Should the database change from RDB to an OODB " or even to XML Based Query Languages (A lot of research is being done in the field - References [3,4]), "no part of the application will need to be modified." - Reference [2]</p><hr class="noprint"><h1 id="rfc.section.3" class="np"><a href="#rfc.section.3">3.</a> Requirements List</h1><p id="rfc.section.3.p.1">The following is list of requirements about the implementation of the Query Abstraction. Please add your own.</p><p id="rfc.section.3.p.2"> </p><ol><li>Turn Xaraya completely database agnostic. [Main reason to be implementing this]</li><li>As we already have a DB Abstraction Library (ADODB), this should be an extension of it. [Gary]</li><li>Devs should be able to keep using their known SQL for simple queries, where portability is not a problem. [LadyofDragons]</li><li>The query structure should be able to be passed around the program and receive input from many different modules. [Nuncanada]</li></ol><hr class="noprint"><h1 id="rfc.section.4" class="np"><a href="#rfc.section.4">4.</a> Sugestions List</h1><p id="rfc.section.4.p.1">The following is list of sugestions made for the RFC. Please add your own.</p><p id="rfc.section.4.p.2"> </p><ol><li>Make the methods name closer to their meaning in english than as the names being close to their sql equivalent [???]</li><li>Make a interface thru a meta-language, that will be easier to read and understand than the nested methods [Jason Judge]</li><li>Abstract INSERT/UPDATE queries too [Marcinmilan]</li></ol><hr class="noprint"><h1 id="rfc.section.5" class="np"><a href="#rfc.section.5">5.</a> Possible Implementations Reasearch</h1><p id="rfc.section.5.p.1">There just a few query abstraction packages for PHP, 2 found in the PEAR archives. Both have serious shortcomings to our needs (DB_DataObjects and DB_QueryTool). Both were made without taking in account the necessity to handle multiple DBs.</p><p id="rfc.section.5.p.2">Research done in other languages for inspiration has shown that most query abstractor out there have too simplistic approaches, mainly: </p><ol><li>Simplistic - They simply support the most basic features of the SELECT query, where the own SQL language is already the basic abstraction.</li><li>Placeholders - They simply store 'common' queries with wildcards showing where the input values should be added. Clearly this doesnt produce DB independent SQL.</li><li>Stored queries - They store the DB-specific query in files to be called, would be a similar system to that of using our MLS system to translate SQL queries to a specific DB dialect. This requires you to know how to implement the query in every DB, and although it is able to support more complex queries than the simplitic approach. It is not able to translate dynamic queries.</li></ol><p> So there are two possible implementaions: </p><ol><li>Stored queries - It's not able to translate dynamic queries. And it will probably create bigger problems than translations themselves (as i think it is easier to find a translator than a DB specialist). Requiring that the Mod Dev himself creates the translation to all possible DBs doesnt seem like a good idea.</li><li>OO Query Abstraction - The good part is that it can implement all our requirements and could be a link towards future storage systems. Still it will obligate Mod Devs to learn it (for more complex queries) instead of using the well known SQL.</li></ol><hr class="noprint"><h1 id="rfc.section.6" class="np"><a href="#rfc.section.6">6.</a> Implementation Idea</h1><p id="rfc.section.6.p.1">The following is where the proposed implementation itself is shown</p><p id="rfc.section.6.p.2">There should be two separate concepts, that of the query structure which preferebly would be a class used only to hold the devs wishes, and drivers to take this annotated wish list and transform it into a proper query.</p><p id="rfc.section.6.p.3">The basic idea is a simple one, you will have a class (our query abstraction class) which will *hold* (with pointers, creating a rigid structure of relations) what the developer is trying to achieve. Then when he thinks he already has everything he wants in the 'shopping list', this structured list will be passed over to a specific DB driver which will translate the given structure in the best possible query for the developer.</p><hr class="noprint"><h1 id="rfc.section.7" class="np"><a href="#rfc.section.7">7.</a> Concept of how the query abstraction would be used</h1><p id="rfc.section.7.p.1">How would it work: <pre>
+    This would work if there was data present in the xartables.php informing us what are the tables,
+    their fields, their foreign keys with the nature of the relationship (1-1, 1-Many, Many-Many,
+    what to do with missing values on one side and/or the other?)
+
+    $query =&amp; new sql_select;
+    $query-&gt;select('name','description','left','right');
+    $result =&amp; $query-&gt;run();
+
+    Assuming there is a 1-1 relationship between users and their groups, in two separated tables
+    and that this is properly set in the xartables.php
+    $query =&amp; new sql_select;
+    $query-&gt;select('username','groupname');
+    $result =&amp; $query-&gt;run();
+
+    {Now on omitting $query =&amp; new sql_select; }
+
+    You would be able to do any query including joins that easily unless there were conflicting field names
+    then you would have to set their respective tables:
+
+    Suppose there is an alias field in the user table and a alias in the groups table
+    This way the bulder wont know which alias to choose
+
+    $query-&gt;select('username','groupname','alias');
+
+
+    Right now i am thinking about this:
+
+    $field =&amp; $query-&gt;create('field','alias');
+    $field-&gt;table('groups');
+    $query-&gt;select('username','groupname', $field);
+
+    But can be changed to other syntaxes:  (After writing, i think this one seems better)
+
+    $field =&amp; $query-&gt;field('alias', 'groups');
+    $query-&gt;select('username','groupname', $field);
+
+    Or:
+    $field =&amp; $query-&gt;field('alias');
+    $field-&gt;table('groups');
+    $query-&gt;select('username','groupname', $field);
+
+    Which one is the best? Please comment!!!!
+
+    Now the part where i havent found a better way of doing the syntax:
+    It is simple, but a lot of nested code...
+
+    $query-&gt;where($query-&gt;condition('userid','&gt;','1000'));
+
+    So, something like this:
+    "SELECT
+            COUNT(P2.".$categoriescolumn['cid'].") AS indent,
+            P1.".$categoriescolumn['cid'].",
+            P1.".$categoriescolumn['name'].",
+            P1.".$categoriescolumn['description'].",
+            P1.".$categoriescolumn['image'].",
+            P1.".$categoriescolumn['parent'].",
+            P1.".$categoriescolumn['left'].",
+            P1.".$categoriescolumn['right']."
+       FROM $categoriestable AS P1,
+            $categoriestable AS P2
+      WHERE P1.".$categoriescolumn['left']."
+            &gt;= P2.".$categoriescolumn['left']."
+        AND P1.".$categoriescolumn['left']."
+            &lt;= P2.".$categoriescolumn['right'];"
+
+    Would be something like:
+
+    $P1 = $query-&gt;table('categories','P1');
+    $P2 = $query-&gt;table('categories','P2');
+    $query-&gt;select(
+        $query-&gt;function('COUNT',$query-&gt;field('cid',$P2),'indent'),
+        $query-&gt;field('cid',$P1),
+        $query-&gt;field('name',$P1),
+        $query-&gt;field('description',$P1),
+        $query-&gt;field('image',$P1),
+        $query-&gt;field('parent',$P1),
+        $query-&gt;field('left',$P1),
+        $query-&gt;field('right',$P1));
+
+    $query-&gt;where(
+        $query-&gt;condition(
+            $query-&gt;condition($query-&gt;field('left',$P1),'&gt;=',$query-&gt;field('left',$P2)),
+            'AND',
+            $query-&gt;condition($query-&gt;field('right',$P1),'&lt;=',$query-&gt;field('right',$P2))));
+
+
+    Comment!
+
+        </pre> </p><hr class="noprint"><h1 id="rfc.section.8" class="np"><a href="#rfc.section.8">8.</a> Concept sketch of the proposed code</h1><p id="rfc.section.8.p.1">Sketch of the proposed code: <pre>
+/* 5 basic SQL structure types: alias, table, field, function, condition
+ * Special structures: CASE, USER_VARIABLE???
+ */
+
+
+// 3 very simple equal (if werent for the hierarchy) classes...
+// Leaving like this for now, as it helps understand what is the idea.
+// get_class($object) == 'sql_alias'
+
+
+class sql_alias {
+    var $alias;
+    //Constructor
+    function sql_alias ($alias) {$this-&gt;alias = $alias;}
+    function get_alias () {return $this-&gt;alias;}
+}
+
+class sql_table extends sql_alias {
+    var $table;
+    //Constructor
+    function sql_table ($table, $alias = NULL) {
+        $this-&gt;table = $table;
+        if ($alias !== null) {
+            $this-&gt;sql_alias($alias);
+        }
+    }
+}
+
+class sql_field extends sql_table {
+    var $field;
+    //Constructor
+    function sql_field ($field, $table = NULL, $alias = NULL) {
+        $this-&gt;field = $field;
+        if ($table !== null) {
+            $this-&gt;sql_table($table);
+        }
+        if ($alias !== null) {
+            $this-&gt;sql_alias($alias);
+        }
+    }
+    function get_field () {return $this-&gt;field;}
+}
+
+class sql_function extends sql_alias{
+    //Functions: SUM, AVG, COUNT, MIN, MAX, LIKE, NOT, any other??
+    var $function;
+    //Points to a sql structure (field, function or condition)
+    var $pointer;
+    function sql_function ($function, $pointer, $alias = NULL) {
+        $this-&gt;function = $function;
+        $this-&gt;pointer = $pointer;
+        if ($alias !== null) {
+            $this-&gt;sql_alias($alias);
+        }
+
+    }
+    function get_function () {
+        return Array('function' =&gt; $this-&gt;function, 'pointer' =&gt; $this-&gt;pointer);
+    }
+}
+
+class sql_condition
+{
+    //Points to a sql structure (field, function or another condition))
+    var $pointer1, $pointer2;
+    //Connectives: +, -, /, *, =, &gt;, &lt;, &lt;=, &gt;=, any other??
+    var $connective;
+    function sql_condition ($pointer1, $connective, $pointer2) {
+        $this-&gt;pointer1 = $pointer1;
+        $this-&gt;pointer2 = $pointer2;
+        $this-&gt;connective = $connective;
+    }
+    function get_condition () {
+        return Array('pointer1' =&gt; $this-&gt;pointer1, 'pointer2' =&gt; $this-&gt;pointer2, 'connective'=&gt;$this-&gt;connective);
+    }
+}
+
+    // Should CASE (or DECODE or iff) be considered a function? No! It is a special case
+    // I think it maybe the case for having a special function (as i think ADODB will have
+    // such a function sooner or later)
+    //Use Example : SELECT a.ManagerName, SUM(CASE WHEN b.Approval='Y' THEN 1 ELSE 0 END) as Y,
+class sql_case
+{
+    var $case = Array ();
+    function add_case ($when, $then, $else) {
+        $case[] = Array ('when' =&gt; $when, 'then' =&gt; $then, 'else' =&gt; $else);
+    }
+}
+
+
+// sql_connective or sql_operator?
+// class sql_connective {}
+//  Dont think it is necessary... They are considered strings...
+
+/**
+ * Helper Class to mount a SQL Select Query
+ * Its a little more than a struct, keeping the different 'areas' from
+ * the Select Query separated. So tables, fields and join statements can be
+ * easily exchanged between different parts of the code.
+ */
+class SQL_SELECT
+{
+    var $areas = Array ('select'  =&gt; Array(),
+                        'from'    =&gt; Array(),
+                        'join'    =&gt; Array(),
+                        'where'   =&gt; NULL,
+                        'groupby' =&gt; Array(),
+                        'having'  =&gt; NULL,
+                        'orderby' =&gt; Array(),
+                        'limit'   =&gt; Array('nrows'=&gt;null,'offset'=&gt;null),
+                        'options' =&gt; Array());
+
+    function checkNotTable (&amp;$input) {
+        // check('field') needs to be the first, as fields are the standard input
+        if (!$this-&gt;check('field',$input)     &amp;&amp;
+            !$this-&gt;check('function',$input)  &amp;&amp;
+            !$this-&gt;check('condition',$input) &amp;&amp;
+            !$this-&gt;check('case',$input)) {
+            return false; //Error
+        }
+        return true;
+    }
+
+    function &amp;condition ($pointer1, $connective, $pointer2) {
+        if ($this-&gt;checkNotTable($pointer1)) {
+            die ('Pointer1 is not a field, function or condition');
+            return; //Error
+        }
+
+        if ($this-&gt;checkNotTable($pointer2)) {
+            die ('Pointer2 is not a field, function or condition');
+            return; //Error
+        }
+
+        $obj =&amp; new sql_condition ($pointer1, $connective, $pointer2);
+
+        return $obj;
+    }
+
+    function &amp;function ($function, $pointer) {
+        if ($this-&gt;checkNotTable($pointer)) {
+            die ('Pointer is not a field, function or condition');
+            return; //Error
+        }
+
+        $obj =&amp; new sql_function ($function, $pointer);
+
+        return $obj;
+
+    }
+
+    function &amp;case ()
+        if ((func_num_args()%3)!=0) {die('Case can only be assigned in triples : WHEN THEN ELSE');}
+        $args = func_get_args();
+
+        $obj =&amp; new sql_case ();
+
+        for ($i=0;$i+=3;$i&lt;func_num_args()) {
+            $obj-&gt;add_case($args[$i], $args[$i+1], $args[$i+2]);
+        }
+
+        return $obj;
+    }
+
+    /**
+    * Adds to the SELECT structure
+    *
+    * @param string Where in the structure you want to add it? (select, from, join, where, groupby, having, orderby)
+    *               SELECT ... FROM ... JOIN ... WHERE ... GROUPBY ... HABING ... ORDERBY
+    *               This was made this way to make it easier to understand how to use it
+    * @params mixed The rest of the parameters depend on the chosen place of structure youre adding to:
+    *               SELECT  -&gt; any number of fields
+    *               FROM    -&gt; any number of tables
+    *               JOIN    -&gt; $table, $on, $jointype
+    *               WHERE   -&gt; 1 condition
+    *               GROUPBY -&gt; any number of fields
+    *               HAVING  -&gt; 1 condition
+    *               ORDERBY -&gt; any number of fields
+    *
+    * @author Nuncanada
+    * @access public
+    */
+/*
+ *
+ * Can be done both ways :
+    As $query-&gt;add('select'....)
+    Or $query-&gt;select(...);
+    The 2nd seems more natural for us SQL zombies
+    function add () {
+        $args = func_get_args();
+        if (func_num_args()&gt;0) {
+
+            $case = strtolower(array_shift($args));
+
+            switch($case) {
+                case 'select':
+                    foreach ($args as $arg) {
+                        if ($this-&gt;checkNotTable($arg)) {
+                            return; //Error
+                        }
+                    }
+
+                    $this-&gt;areas[$case] = array_merge($this-&gt;areas[$case], $args);
+                    break;
+
+
+                case 'groupby':
+                case 'orderby':
+                    foreach ($args as $arg) {
+                        if (!$this-&gt;check('field',$arg)) {
+                            return; //Error
+                        }
+                    }
+
+                    $this-&gt;areas[$case] = array_merge($this-&gt;areas[$case], $args);
+                    break;
+
+                case 'from':
+                    foreach ($args as $arg) {
+                        if ($this-&gt;check ('table',$arg)) {return;};
+                    }
+
+                    $this-&gt;areas[$case] = array_merge($this-&gt;areas[$case], $args);
+                    break;
+
+                case 'join':
+                    if (count($args)!= 3) {die('Wrong parameter count. Where and Having can only have 1 condition parameter');}
+                    if (!$this-&gt;check ('table', $args[0])) {return;}
+                    if (!$this-&gt;check ('condition', $args[1]) {return;}
+
+                    $this-&gt;areas['join'][] = Array('table' =&gt; $args[0],
+                                                   'condition' =&gt; $args[1],
+                                                   'joinType' =&gt; $args[2]);
+
+                    break;
+
+                case 'where':
+                case 'having':
+                    if (count($args)!=1) {die('Wrong parameter count. Where and Having can only have 1 condition parameter');}
+                    if (!$this-&gt;check('condition', $args[0]) {return;} //Error
+
+                    $this-&gt;areas[$case] = $args[0];
+                    break;
+
+                default:
+                    die('Unknown Area in the query'); //Error
+                    break;
+            }
+        } else {
+            die('Nothing to add');
+        }
+    }
+  */
+    var $select = Array();
+    function select () {
+        $args = func_get_args();
+        foreach ($args as $arg) {
+            if ($this-&gt;checkNotTable($arg)) {
+                return; //Error
+            }
+        }
+        $this-&gt;select = array_merge($this-&gt;select, $args);
+    }
+
+    var $groupby;
+    function groupby () {
+        $args = func_get_args();
+        foreach ($args as $arg) {
+            if (!$this-&gt;check('field',$arg)) {
+                return; //Error
+            }
+        }
+        $this-&gt;groupby = array_merge($this-&gt;groupby, $args);
+    }
+
+    var $orderby = Array();
+    function orderby () {
+        $args = func_get_args();
+        foreach ($args as $arg) {
+            if (!$this-&gt;check('field',$arg)) {
+                return; //Error
+            }
+        }
+        $this-&gt;orderby = array_merge($this-&gt;orderby, $args);
+    }
+
+    var $from = Array();
+    function from () {
+        $args = func_get_args();
+        foreach ($args as $arg) {
+            if (!$this-&gt;check('table',$arg)) {
+                return; //Error
+            }
+        }
+        $this-&gt;from = array_merge($this-&gt;from, $args);
+    }
+
+    var $join = Array();
+    function join ($table, $condition, $joinType = '') {
+        if (!$this-&gt;check ('table', $table)) {return;}
+        if (!$this-&gt;check ('condition', $condition) {return;}
+        $this-&gt;join[] = Array('table' =&gt; $table, 'condition' =&gt; $condition, 'joinType' =&gt; $joinType);
+    }
+
+    var $where = NULL;
+    function where ($condition) {
+        if ($this-&gt;where != NULL) {
+            die('Where condition already set');
+        }
+        if (!$this-&gt;check('condition', $condition) {return;} //Error
+        $this-&gt;where = $condition
+    }
+
+    var $having = NULL;
+    function having ($condition) {
+        if ($this-&gt;having != NULL) {
+            die('Where condition already set');
+        }
+        if (!$this-&gt;check('condition', $condition) {return;} //Error
+        $this-&gt;having = $condition
+    }
+
+    /**
+    *   Adds one option to the SELECT syntax. ie DISTINCT
+    *
+    * @param string Select Option
+    * @author Nuncanada
+    * @access public
+    */
+    function addOption($option)
+    {
+        // Examples: DISTINCT, etc etc
+        $this-&gt;areas['options'] = $option;
+    }
+
+    /**
+    * Sets a Limit to the SELECT
+    *
+    * @param integer Number of rows
+    * @param integer Starting Number
+    * @author Nuncanada
+    * @access public
+    */
+    function limit($nrows, $offset)
+    {
+        $this-&gt;areas['limit'] = array('nrows'=&gt;$nrows,'offset'=&gt;$offset);
+    }
+
+    /**
+    * Check if an input is of the desired structure
+    * If it is a string/int, then turn it into one object that represents the desired structure.
+    *
+    * @param string SQL structure
+    * @param mixed User input - String or object
+    * @author Nuncanada
+    * @access private
+    */
+    function check ($structure, &amp;$input) {
+        if (!is_object($input)) { //String or int
+
+            //As this is a private function, this is just a reminder for myself while prototyping/testing
+            if ($structure == 'condition' || $structure == 'function') {
+                die ('Conditional or Functional statements cannot be input as strings.
+                      They need their proper encapsulation'); // Error - Call Exceptions
+                return;
+            } else {
+                $input = &amp;$this-&gt;create($structure, $input);
+            }
+        } elseif (get_class($structure) != 'sql_'.$structure) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+    * Creates the desired structure, return it as an object
+    *
+    * @param string $structure sql structure: 'alias', 'table', 'field', 'function'
+    * @return mixed a newly created SQL structure object, or NULL
+    * @author Chuck Hagenbuch
+    * @access private
+    */
+    function &amp;create ($structure, $input) {
+        $classname = "sql_${structure}";
+
+        if (!class_exists($classname)) {
+            return;            //Call Exception
+        }
+
+        $obj =&amp; new $classname ($input);
+
+        return $obj;
+    }
+
+    /**
+    * Get the strings present in a given place in the SQL structure
+    * Will be used only by the DB drivers
+    *
+    * @param string Place in the SQL structure (from, join, where, groupby, having, orderby)
+    * @author Nuncanada
+    * $access private
+    */
+    function get ($area)
+    {
+        return $this-&gt;areas[$area];
+    }
+}
+
+
+class SQL_SELECT_MYSQL extends SQL_SELECT
+{
+    var $intro = Array ('select'  =&gt; 'SELECT ',
+                        'from'    =&gt; ' FROM ',
+                        'join'    =&gt; ' ',
+                        'where'   =&gt; ' WHERE ',
+                        'groupby' =&gt; ' GROUP BY ',
+                        'having'  =&gt; ' HAVING ',
+                        'orderby' =&gt; ' ORDER BY ',
+                        'limit'   =&gt; ' LIMIT ');
+
+
+    function buildQuery ()
+    {
+        $query = '';
+/*  To be done
+        foreach ($this-&gt;areas as $area =&gt; $array)
+        {
+            if (count($array)&gt;0)
+            {
+                $string = '';
+
+                switch ($area)
+                {
+                    case 'select':
+                    case 'from':
+                    case 'groupby':
+                    case 'orderby':
+                        $string = implode(', ', $array);
+                        break;
+                    case 'join':
+                        $string = implode(' ', $array);
+                        break;
+                    case 'where':
+                    case 'having':
+                        $string = implode(' AND ', $array);
+                        break;
+                    default:
+                        $string = 'Unknown Area in the query';
+                        break;
+                }
+                $query .= $this-&gt;intro[$area] . $string;
+            }
+        }
+*/
+        return $query;
+    }
+}
+
+        </pre> </p><hr class="noprint"><h1 id="rfc.section.9" class="np"><a href="#rfc.section.9">9.</a> Example Implementation Idea</h1><h2 id="rfc.section.9.1"><a href="#rfc.section.9.1">9.1</a> Description</h2><p id="rfc.section.9.1.p.1">The following describes an implmentation of a subst of the query abstraction described in this document. This implementation does SELECTS, INSERTS, UPDATES and DELETES. Further extensions can bee added.</p><p id="rfc.section.9.1.p.2">The exposee is divided into 2 parts: a short description of the API and a number of examples. Further xamples of how this code works can be found in the roles and ledger modules.</p><p id="rfc.section.9.1.p.3">By way of a general description the query abstraction consists of a single class xarQuery, of which a given instance can contain and manage a single SQL statement. The class represents a standardized layer between the code and adodb. The different class methods can be used to: </p><ul><li>Accept whole SQL statements.or in parts in different imput syntax.</li><li>Assemble and hold the SQL statement and its parts.</li><li>Execute the statement.</li><li>Produce the output.</li></ul><p id="rfc.section.9.1.p.4">Some of the benefits of this approach are: </p><ul><li>Assemble SQL statements dynamically, i.e. when needed.</li><li>Reuse statements by modifying them.</li><li>Reduce and standardize the code by incorporating some common features of queries into the class, e.g. number of rows sought for pager output, qstr() etc.</li></ul><p id="rfc.section.9.1.p.5">Input of tables and fields to the class can be as strings, lists of strings or arrays. This makes it possible to keep the syntax reasonably simple for simple queries.</p><p id="rfc.section.9.1.p.6">The xarQuery class can coexist with the adodb syntax. For special cases or simple queries the adodb syntax may be a bit easier.</p><h2 id="rfc.section.9.2"><a href="#rfc.section.9.2">9.2</a> API</h2><p id="rfc.section.9.2.p.1">Example: Recalling a user's data from the database. The data of the user with the uname $this-&gt;uname is returned as an array.</p><pre>
+        $q = new xarQuery('SELECT',$this-&gt;rolestable);
+        $q-&gt;eq('xar_uname',$this-&gt;uname);
+        if (!$q-&gt;run()) return;
+        $foo = $q-&gt;output();      
+      </pre><p id="rfc.section.9.2.p.2">The syntax of the class call is</p><pre>
+        $q = new xarQuery('SELECT'|'INSERT'|'UPDATE'|'DELETE',
+                          {array of query tables},
+                          {array of fields}
+        );
+      </pre><p id="rfc.section.9.2.p.3">The class methods (to be completed):</p><p id="rfc.section.9.2.p.4">Tables and Fields: </p><ul><li> <em>addfields($fields):</em> add an array of fields to the query.</li><li> <em>addtables($tables):</em> add an array of tables to thte query.</li><li> <em>getfield($myfield):</em> return a field from the statement.</li><li> <em>removefield($myfield):</em> remove a field from the statement.</li><li> <em>join($field1,$field2):</em> join 2 tables via their respective fields..</li></ul><p id="rfc.section.9.2.p.5">Conditions: </p><ul><li> <em>getcondition($mycondition):</em> return a condition from the statement.</li><li> <em>removecondition($mycondition):</em> remove a condition from the statement.</li><li> <em>eq($field1,$field2):</em> add a EQ condition to the query.</li><li> <em>gt($field1,$field2):</em> add a GT condition to the query.</li><li> <em>ge($field1,$field2):</em> add a GE condition to the query.</li><li> <em>le($field1,$field2):</em> add a LE condition to the query.</li><li> <em>lt($field1,$field2):</em> add a LT condition to the query.</li><li> <em>like($field1,$field2):</em> add a LIKE condition to the query.</li></ul><p id="rfc.section.9.2.p.6">Query output: </p><ul><li> <em>run($statement='', $flag=1):</em> assemble and execute an SQL statement. If a string with a statement is given it is directly executed. If $flag is 1 then the method output() contains the resultset. If $flag is 0 then the public variable $result contains the adodb resultset.</li><li> <em>output():</em> return the query output as a 2 dimensional array where the keys of row elements corespond to the field names in the datatbase.</li><li> <em>row($row=0):</em> return a single output row as a 1 dimensional array.</li></ul><p id="rfc.section.9.2.p.7">Database Connection: </p><ul><li> <em>open():</em> Open the default db connection.</li><li> <em>close():</em> Close the default db connection.</li><li> <em>openconnection($connction):</em> open a db connection.</li></ul><p id="rfc.section.9.2.p.8">Miscellaneous: </p><ul><li> <em>gettype():</em> return the typ of the query, e.g. SELECT.</li><li> <em>getstartat():</em> return the record to start the query at.</li><li> <em>getto():</em> return the records to end the query at.</li><li> <em>getpagerows():</em> return the number of records to be displayed on a page.</li><li> <em>getrows():</em> return the total number of reecords the query found</li><li> <em>addorder($x = '', $y = 'ASC'):</em> add an ordering to the query results</li><li> <em>setorder($x = '',$y = 'ASC'):</em> set the ordering of the query results</li><li> <em>setstartat($x = 0):</em> set the record number to begin the query at.</li><li> <em>setrowstodo($x = 0):</em> set the number of records to b returned.</li><li> <em>uselimits():</em> turn on the limit filters, i.e. the query will start at a given record and return a certain number of records, depending on the setstartat() and setrowstodo() methods respectively.</li><li> <em>nolimits():</em> turn off the limit filters, i.e the query will return all the records found.</li><li> <em>setstatement($x = ''):</em> create a string representation of the SQL query. If $x is empty the query statement is assembled from the data in the query object.</li><li> <em>getstatement():</em> return a string representation of the SQL query.</li></ul><h2 id="rfc.section.9.3"><a href="#rfc.section.9.3">9.3</a> Examples</h2><p id="rfc.section.9.3.p.1">The following are equivalent:</p><pre>
+        $dbconn = xarDBGetConn();
+        $query = "SELECT * FROM $this-&gt;rolestable WHERE xar_name = '$this-&gt;name'";
+        if(!$dbconn-&gt;Execute($query)) return;
+        
+        AND
+        
+        $q = new xarQuery('SELECT',$this-&gt;rolestable);
+        $q-&gt;eq('xar_name',$this-&gt;name);
+        if (!$q-&gt;run()) return;
+        
+        AND
+        
+        $q = new xarQuery();
+        if (!$q-&gt;run("SELECT * FROM $this-&gt;rolestable WHERE xar_name = '$this-&gt;name'")) return;        
+        </pre><p id="rfc.section.9.3.p.2">The following are equivalent:</p><pre>
+        if (!$q-&gt;run($query)) return;
+        $invoices = array();
+        foreach ($q-&gt;output() as $out)
+            $invoices[] = array_pop($out);
+        return $invoices;
+        
+        AND
+        
+        $result = $dbconn-&gt;Execute($query);
+        if (!$result) return;
+        $invoices = array();
+        while(!$result-&gt;EOF) {
+            list($this-&gt;id) = $result-&gt;fields;
+            $invoices[] = $this-&gt;id;
+            $result-&gt;MoveNext();
+        }
+        return $invoices;
+        </pre><p id="rfc.section.9.3.p.3">Check if a role already exists:</p><pre>
+        Old code:
+         
+        $this-&gt;dbconn = xarDBGetConn();
+        // Confirm that this group or user does not already exist
+        if ($this-&gt;type == 1) {
+            $query = "SELECT COUNT(*) FROM $this-&gt;rolestable
+                  WHERE xar_name = '$this-&gt;name'";
+        } else {
+            $query = "SELECT COUNT(*) FROM $this-&gt;rolestable
+                  WHERE xar_uname = '$this-&gt;uname'";
+        }
+
+        $result = $this-&gt;dbconn-&gt;Execute($query);
+        if (!$result) return;
+
+        list($count) = $result-&gt;fields;
+
+        if ($count == 1) {//error message}
+        
+        
+        New code: Note only the WHERE clause changes dpending on the role type
+         
+        // Confirm that this group or user does not already exist
+        $q = new xarQuery('SELECT',$this-&gt;rolestable);
+        if ($this-&gt;type == 1) {
+            $q-&gt;eq('xar_name',$this-&gt;name);
+        } else {
+            $q-&gt;eq('xar_uname',$this-&gt;uname);
+        }
+
+        if (!$q-&gt;run()) return;
+
+        if ($q-&gt;getrows() == 1) {//error message}
+        </pre><p id="rfc.section.9.3.p.4">Adding a group or user to the roles table</p><pre>
+        Old code:
+         
+        $this-&gt;dbconn = xarDBGetConn();
+        $nextId = $this-&gt;dbconn-&gt;genID($this-&gt;rolestable);
+        $createdate = mktime();
+
+        if ($this-&gt;type == 1) {
+            $query = "INSERT INTO $this-&gt;rolestable
+                        (xar_uid, xar_name, xar_type, xar_uname, xar_valcode, xar_date_reg)
+                      VALUES (?, ?, ?, ?, ?, ?)";
+            $bindvars = array(
+                $nextId, 
+                $this-&gt;name, 
+                $this-&gt;type, 
+                $this-&gt;uname, 
+                $this-&gt;val_code,
+                $createdate,
+            );
+        } else {
+            $query = "INSERT INTO $this-&gt;rolestable
+                        (xar_uid, xar_name, xar_type, xar_uname, xar_email, xar_pass,
+                        xar_date_reg, xar_state, xar_valcode, xar_auth_module)
+                      VALUES (?,?,?,?,?,?,?,?,?,?)";
+            $bindvars = array(
+                $nextId,
+                $this-&gt;name,
+                $this-&gt;type,
+                $this-&gt;uname,
+                $this-&gt;email,
+                md5($this-&gt;pass),
+                $createdate,
+                $this-&gt;state,
+                $this-&gt;val_code,
+                $this-&gt;auth_module,
+            );
+        }
+        // Execute the query, bail if an exception was thrown
+        if (!$this-&gt;dbconn-&gt;Execute($query, $bindvars)) return;
+        
+        New code: Note the query is assembled incrementally
+         
+        $nextId = $this-&gt;dbconn-&gt;genID($this-&gt;rolestable);
+
+        $tablefields = array(
+            array('name' =&gt; 'xar_uid',      'value' =&gt; $nextId),
+            array('name' =&gt; 'xar_name',     'value' =&gt; $this-&gt;name),
+            array('name' =&gt; 'xar_uname',    'value' =&gt; $this-&gt;uname),
+            array('name' =&gt; 'xar_date_reg', 'value' =&gt; mktime()),
+            array('name' =&gt; 'xar_valcode',  'value' =&gt; $this-&gt;val_code)
+        );
+        $q = new xarQuery('INSERT',$this-&gt;rolestable);
+        $q-&gt;addfields($tablefields);
+        if ($this-&gt;type == 1) {
+            $groupfields = array(
+                array('name' =&gt; 'xar_type', 'value' =&gt; 1)
+            );
+            $q-&gt;addfields($groupfields);
+        } else {
+            $userfields = array(
+                array('name' =&gt; 'xar_type',       'value' =&gt; 0),
+                array('name' =&gt; 'xar_email',      'value' =&gt; $this-&gt;email),
+                array('name' =&gt; 'xar_pass',       'value' =&gt; md5($this-&gt;pass)),
+                array('name' =&gt; 'xar_state',      'value' =&gt; $this-&gt;state),
+                array('name' =&gt; 'xar_auth_module','value' =&gt; $this-&gt;auth_module)
+            );
+            $q-&gt;addfields($userfields);
+        }
+        // Execute the query, bail if an exception was thrown
+        if (!$q-&gt;run()) return;
+        </pre><h1 class="np" id="rfc.references"><a name="rfc.references"></a><a href="#rfc.section.10">10.</a> Relevant References</h1><table summary="Relevant References" border="0" cellpadding="2"> <tr><td class="topnowrap"><b><a name="refs.0">[1]</a></b></td><td class="top">Jurish, B, “<a href="http://www.ling.uni-potsdam.de/~moocow/projects/diplom/html-plain/node1.html">relational query feature structures</a>”, 2001.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.1">[2]</a></b></td><td class="top">ObjectWave, “<a href="http://www.objectwave.com/pdf/tools/JGrinder.pdf">ObjectWave JGrinder</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.2">[3]</a></b></td><td class="top">Chu, W., Chen, Q., and M. Merzbacher, “<a href="http://cobase-www.cs.ucla.edu/tech-docs/cqa.ps">CoBase: A Cooperative Database System</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.3">[4]</a></b></td><td class="top">Cohen, S, Kanza, Y, Kogan, Y, Werner, W, Serebrenik, A, and Y Sagiv, “<a href="http://arxiv.org/abs/cs.db/0110044">EquiX--A Search and Query Language for XML</a>”, 2003.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.4">[5]</a></b></td><td class="top">Wang, D and J Xie, “<a href="http://www.cs.duke.edu/~junyi/cps216/report.pdf">An Approach Towards Web Caching and Prefetching for Database Management Systems</a>”, 2003.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.5">[6]</a></b></td><td class="top">National Lab. of Software Development Enviroment, Beihang University, “<a href="http://arxiv.org/ftp/cs/papers/0301/0301009.pdf">A Script Language for Data Integration in Database</a>”, 2003.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.6">[7]</a></b></td><td class="top">PHP Devs, “<a href="http://marc.theaimsgroup.com/?l=php-dev&amp;m=101753543913458&amp;w=2">Relevant discussion about query abstraction</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.7">[8]</a></b></td><td class="top">PHP Devs, “<a href="http://marc.theaimsgroup.com/?l=php-dev&amp;m=101752997709709&amp;w=2">Relevant discussion about query abstraction</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.8">[9]</a></b></td><td class="top">PHP Devs, “<a href="http://marc.theaimsgroup.com/?l=php-dev&amp;m=101740330610221&amp;w=2">Relevant discussion about query abstraction</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.9">[10]</a></b></td><td class="top">PHP Devs, “<a href="http://marc.theaimsgroup.com/?l=php-db&amp;m=100635358202596&amp;w=2">PHP dev stating that a SQL parser should be the solution</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.10">[11]</a></b></td><td class="top">“<a href="http://pear.php.net/package-info.php?pacid=80&amp;release=0.13&amp;PHPSESSID=18e4b1d53db182aceeeb2c1e0b92e399">PEAR Package Data Object (for query abstraction)</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.11">[12]</a></b></td><td class="top">“<a href="http://px.sklar.com/code.html?id=239">SubSelect Emulation for Mysql</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.12">[13]</a></b></td><td class="top">“<a href="http://www.oreilly.com/news/sqlnut_1200.html">Article showing difference between db queries</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.13">[14]</a></b></td><td class="top">“<a href="http://www.javaworld.com/javaworld/jw-03-2002/jw-0301-dao-p2.html">DAO Pattern implentation in Java</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.14">[15]</a></b></td><td class="top">“<a href="http://ccm.redhat.com/bboard-archive/acs_design/000818.html">Discussion about Query Abstraction in another CMS</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.15">[16]</a></b></td><td class="top">“<a href="http://www.joeyoder.com/papers/patterns/Reports/">Ideas on how to abstract SQL queries from 1997</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.16">[17]</a></b></td><td class="top">“<a href="http://db.apache.org/ojb/">Apache Object Relational Mapper</a>”, 2002.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.17">[18]</a></b></td><td class="top">“<a href="http://www.lap.ttu.ee/erki/failid/konspekt/bakalaureusetoo/thesis.pdf">Thesis on Object Relational Mapping</a>”, 2002.</td></tr> </table><hr class="noprint"><h1 id="rfc.authors" class="np">Author's Address</h1><address class="vcard"><span class="vcardline"><span class="fn">Flavio Borges Botelho</span><span class="n" style="display: none"><span class="family-name">Botelho</span><span class="given-name">Flavio Borges</span></span></span><span class="org vcardline">Xaraya Development Group</span><span class="vcardline">EMail: <a href="mailto:nuncanada@xaraya.com"><span class="email">nuncanada@xaraya.com</span></a></span><span class="vcardline">URI: <a href="http://www.xaraya.com" class="url">http://www.xaraya.com</a></span></address><hr class="noprint"><h1 id="rfc.section.A" class="np"><a href="#rfc.section.A">A.</a> Example appendix</h1><p id="rfc.section.A.p.1">Any section which is present after the references will become an appendix</p><hr class="noprint"><h1 class="np"><a name="rfc.ipr" href="#rfc.ipr">Intellectual Property Statement</a></h1><p>The DDF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the DDF's procedures with respect to rights in standards-track and standards-related documentation can be found in RFC-0.</p><p>The DDF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights which may cover technology that may be required to practice this standard. Please address the information to the DDF Board of Directors.</p><h1>Acknowledgement</h1><p>Funding for the RFC Editor function is provided by the DDF</p></body></html>

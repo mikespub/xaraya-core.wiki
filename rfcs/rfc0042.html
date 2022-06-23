@@ -1,0 +1,436 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Module hooks system</title><link rel="stylesheet" href="rfc2629.css" title="Xaraya styled RFC" type="text/css"><link rel="Contents" href="#rfc.toc"><link rel="Author" href="#rfc.authors"><link rel="Copyright" href="#rfc.copyright"><link rel="Chapter" title="1 Introduction" href="#rfc.section.1"><link rel="Chapter" title="2 Types of hooks" href="#rfc.section.2"><link rel="Chapter" title="3 Enabling or disabling hooks" href="#rfc.section.3"><link rel="Chapter" title="4 Designing your module to make use of hooks" href="#rfc.section.4"><link rel="Chapter" title="5 Providing hook functions in your module" href="#rfc.section.5"><link rel="Chapter" title="6 Hints on using different item types in your modules" href="#rfc.section.6"><link rel="Chapter" title="7 Notes on the roles module" href="#rfc.section.7"><link rel="Chapter" title="8 When (not) to use hooks" href="#rfc.section.8"><link rel="Chapter" title="9 Implementation Details" href="#rfc.section.9"><link rel="Chapter" title="10 Future Evolution" href="#rfc.section.10"><link rel="Chapter" title="11 Revision history" href="#rfc.section.11"><link rel="Alternate" title="Authorative ASCII version" href="http://www.ietf.org/rfc/rfc0042.txt"><meta name="generator" content="http://greenbytes.de/tech/webdav/rfc2629.xslt, Revision 1.234, 2006/01/01 18:50:18, XSLT vendor: libxslt http://xmlsoft.org/XSLT/"><meta name="keywords" content="rfc, template"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.Creator" content="van der Boom, M.R."><meta name="DC.Identifier" content="urn:ietf:rfc:0042"><meta name="DC.Date.Issued" scheme="ISO8601" content="2003-WRONG SYNTAX FOR MONTH"><meta name="DC.Description.Abstract" content="This RFC documents the hooks system for Xaraya. We have a hooks system in place, but undocumented. This RFC should resolve that by at least documenting what we have now."></head><body><table summary="header information" class="header" border="0" cellpadding="1" cellspacing="1"><tr><td class="header-l">Xaraya </td><td class="header-r">M.R. van der Boom </td></tr><tr><td class="header-l">Request for Comments: 0042 </td><td class="header-r">Xaraya Development Group </td></tr><tr><td class="header-l">Category: Best Current Practice </td><td class="header-r">Februari 2003 </td></tr></table><p class="title">
+    RFC-0042: Module hooks system</p><h1><a name="rfc.status" href="#rfc.status">Status of this Memo</a></h1><p>This document specifies a Xaraya Best Current Practices for the Xaraya Community, and requests discussion and suggestions for improvements. Distribution of this memo is unlimited.</p><h1><a name="rfc.copyrightnotice" href="#rfc.copyrightnotice">Copyright Notice</a></h1><p>Copyright © The Digital Development Foundation (2003). All Rights Reserved.</p><h1 id="rfc.abstract"><a href="#rfc.abstract">Abstract</a></h1> <p><sup class="editingmark"><span>1</span> </sup>This RFC documents the hooks system for Xaraya. We have a hooks system in place, but undocumented. This RFC should resolve that by at least documenting what we have now.</p> <hr class="noprint"><h1 class="np" id="rfc.toc"><a href="#rfc.toc">Table of Contents</a></h1><ul class="toc"><li class="tocline0">1.   <a href="#rfc.section.1">Introduction</a></li><li class="tocline0">2.   <a href="#rfc.section.2">Types of hooks</a><ul class="toc"><li class="tocline1">2.1   <a href="#rfc.section.2.1">Item Transform Hooks (API)</a></li><li class="tocline1">2.2   <a href="#rfc.section.2.2">Item Display Hooks (GUI)</a></li><li class="tocline1">2.3   <a href="#rfc.section.2.3">Item Create/Update/Delete Hooks (API)</a></li><li class="tocline1">2.4   <a href="#rfc.section.2.4">Item New/Modify Hooks (GUI)</a></li><li class="tocline1">2.5   <a href="#rfc.section.2.5">Module Configuration Hooks (GUI/API)</a></li><li class="tocline1">2.6   <a href="#rfc.section.2.6">Special-Purpose Hooks : Search, UserMenu, WaitingContent, ...</a></li></ul></li><li class="tocline0">3.   <a href="#rfc.section.3">Enabling or disabling hooks</a></li><li class="tocline0">4.   <a href="#rfc.section.4">Designing your module to make use of hooks</a><ul class="toc"><li class="tocline1">4.1   <a href="#rfc.section.4.1">Calling Item Transform Hooks (API)</a></li><li class="tocline1">4.2   <a href="#rfc.section.4.2">Calling Item Display Hooks (GUI)</a></li><li class="tocline1">4.3   <a href="#rfc.section.4.3">Calling Item Create/Update/Delete Hooks (API)</a></li><li class="tocline1">4.4   <a href="#rfc.section.4.4">Calling Item New/Modify Hooks (GUI)</a></li><li class="tocline1">4.5   <a href="#rfc.section.4.5">Calling Module Configuration Hooks (GUI/API)</a></li><li class="tocline1">4.6   <a href="#rfc.section.4.6">Providing Special-Purpose Hooks : Search, UserMenu, WaitingContent, ...</a></li><li class="tocline1">4.7   <a href="#rfc.section.4.7">Other hook-related functions</a></li></ul></li><li class="tocline0">5.   <a href="#rfc.section.5">Providing hook functions in your module</a><ul class="toc"><li class="tocline1">5.1   <a href="#rfc.section.5.1">Writing an API hook function</a></li><li class="tocline1">5.2   <a href="#rfc.section.5.2">Writing a GUI hook function</a></li><li class="tocline1">5.3   <a href="#rfc.section.5.3">Registering hook functions</a></li><li class="tocline1">5.4   <a href="#rfc.section.5.4">Creating a Search hook function (GUI)</a></li><li class="tocline1">5.5   <a href="#rfc.section.5.5">Creating a User Menu hook function (GUI)</a></li><li class="tocline1">5.6   <a href="#rfc.section.5.6">Creating a Module Remove hook function (API)</a></li></ul></li><li class="tocline0">6.   <a href="#rfc.section.6">Hints on using different item types in your modules</a><ul class="toc"><li class="tocline1">6.1   <a href="#rfc.section.6.1">Identify your item types</a></li><li class="tocline1">6.2   <a href="#rfc.section.6.2">Make them known to Xaraya</a></li><li class="tocline1">6.3   <a href="#rfc.section.6.3">Call the right hooks with the right arguments</a></li><li class="tocline1">6.4   <a href="#rfc.section.6.4">Sit back and relax :-)</a></li><li class="tocline1">6.5   <a href="#rfc.section.6.5">Provide links to your items in top hits, top ratings, categories etc.</a></li><li class="tocline1">6.6   <a href="#rfc.section.6.6">Working with categories</a></li></ul></li><li class="tocline0">7.   <a href="#rfc.section.7">Notes on the roles module</a></li><li class="tocline0">8.   <a href="#rfc.section.8">When (not) to use hooks</a></li><li class="tocline0">9.   <a href="#rfc.section.9">Implementation Details</a></li><li class="tocline0">10.   <a href="#rfc.section.10">Future Evolution</a></li><li class="tocline0">11.   <a href="#rfc.section.11">Revision history</a></li><li class="tocline0"><a href="#rfc.authors">Author's Address</a></li><li class="tocline0"><a href="#rfc.ipr">Intellectual Property and Copyright Statements</a></li></ul><hr class="noprint"><h1 id="rfc.section.1" class="np"><a href="#rfc.section.1">1.</a> Introduction</h1><p id="rfc.section.1.p.1"><sup class="editingmark"><span>2</span> </sup>The hook system allows site administrators to extend the functionality of modules - with common features like comments, hitcounts, ratings, support for BBCode or Wiki etc.</p><p id="rfc.section.1.p.2"><sup class="editingmark"><span>3</span> </sup>Those features are provided by so-called hook modules : utility modules that offer a number of hook functions, that will be called automatically when the corresponding hooks are enabled.</p><p id="rfc.section.1.p.3"><sup class="editingmark"><span>4</span> </sup>The main difference between hook calls and regular API calls is that hook calls to a particular hook function (e.g. to display comments) are not hard-coded in the module itself, but you can turn them on and off again via the administration.</p><p id="rfc.section.1.p.4"><sup class="editingmark"><span>5</span> </sup>This gives you a much greater flexibility, both as a site administrator and as a module developer, in terms of the optional features that you want to provide in different parts of your site or in your module.</p><hr class="noprint"><h1 id="rfc.section.2" class="np"><a href="#rfc.section.2">2.</a> Types of hooks</h1><p id="rfc.section.2.p.1"><sup class="editingmark"><span>6</span> </sup>There are 5 main types of hooks that are currently used to extend module functionality, plus some special-purpose hooks. Some hooks will provide part of the graphical user interface (GUI) to the user, while others will only operate on the API level.</p><h2 id="rfc.section.2.1"><a href="#rfc.section.2.1">2.1</a> Item Transform Hooks (API)</h2><p id="rfc.section.2.1.p.1"><sup class="editingmark"><span>7</span> </sup>This type of hook allows you to transform some pieces of text of your module items (e.g. the summary and body of articles, or the description of a project, ...) in different ways, depending on the hook modules that are enabled for it. Hook modules that provide this type of hooks are for instance bbcode, autolinks, wiki, ...</p><h2 id="rfc.section.2.2"><a href="#rfc.section.2.2">2.2</a> Item Display Hooks (GUI)</h2><p id="rfc.section.2.2.p.1"><sup class="editingmark"><span>8</span> </sup>This type of hook shows some additional information that relates to a particular module item when that item is being displayed. Typical examples include comments, hitcount, ratings, ...</p><h2 id="rfc.section.2.3"><a href="#rfc.section.2.3">2.3</a> Item Create/Update/Delete Hooks (API)</h2><p id="rfc.section.2.3.p.1"><sup class="editingmark"><span>9</span> </sup>Some hook modules follow the whole life cycle of module items, from the moment the item is created, through any updates it may have, and up to the point where the item is deleted again.</p><p id="rfc.section.2.3.p.2"><sup class="editingmark"><span>10</span> </sup>In some cases, like the hitcount or ratings module, those hooks are only used to keep track of some internal value for each module item. In other cases, like for categories and dynamicdata, the hook module will also provide a graphical interface - see next type of hook.</p><h2 id="rfc.section.2.4"><a href="#rfc.section.2.4">2.4</a> Item New/Modify Hooks (GUI)</h2><p id="rfc.section.2.4.p.1"><sup class="editingmark"><span>11</span> </sup>This type of hook extends the previous one by showing some additional input fields in forms where module items are added or modified. This allows you to e.g. assign a module item to a particular category, or to fill in some dynamic properties for that item, etc.</p><p id="rfc.section.2.4.p.2"><sup class="editingmark"><span>12</span> </sup>The corresponding values will then be saved or updated when the item is created/updated.</p><h2 id="rfc.section.2.5"><a href="#rfc.section.2.5">2.5</a> Module Configuration Hooks (GUI/API)</h2><p id="rfc.section.2.5.p.1"><sup class="editingmark"><span>13</span> </sup>Some hook modules, like categories and dynamicdata, also offer specific configuration options for each module that is hooked to them. This type of hook will automatically insert those options within the rest of the module configuration screen, and update them when the module configuration itself is being updated.</p><h2 id="rfc.section.2.6"><a href="#rfc.section.2.6">2.6</a> Special-Purpose Hooks : Search, UserMenu, WaitingContent, ...</h2><p id="rfc.section.2.6.p.1"><sup class="editingmark"><span>14</span> </sup>All the hook types described above provide some common add-on features that can be used to extend different modules. So a utility module like autolinks, that provides an Item Transform hook, can be used by any module that calls the standard Item Transform hooks, e.g. in articles, xproject, xarbb, ...</p><p id="rfc.section.2.6.p.2"><sup class="editingmark"><span>15</span> </sup>There is another type of hooks that works the other way around : those hooks are only called in one particular place, by one particular module, and other modules that provide this hook function will only extend this particular functionality.</p><p id="rfc.section.2.6.p.3"><sup class="editingmark"><span>16</span> </sup>One example of this is the Item Search hook, which is used by the search module to call any hook function (from any module) that provides a search interface. So the articles module may provide a search hook function, and the xarbb module may provide one, and the roles module as well, and it's up to the site administrator to decide which search functions he wants to allow by enabling the corresponding hooks.</p><p id="rfc.section.2.6.p.4"><sup class="editingmark"><span>17</span> </sup>Another example is the UserMenu hook, which is used by the roles module to call any hook function that provides a user menu, for integration in "Your Account". So the articles module may provide a user menu function, and the xarbb module may provide one, and the roles module as well, and it's up to the site administrator to decide which user menu functions he wants to allow by enabling the corresponding hooks.</p><p id="rfc.section.2.6.p.5"><sup class="editingmark"><span>18</span> </sup>The WaitingContent hook is another example, which is used by the adminpanels module to call any hook function that provides a list of waiting content, for use in the waitingcontent block. So the articles module may provide a list of waiting content, and the xarbb module may provide one, and the polls module as well, and it's up to the site administrator to decide which waiting content he wants to see by enabling the corresponding hooks.</p><p id="rfc.section.2.6.p.6"><sup class="editingmark"><span>19</span> </sup>The Module Remove hook functions are called by Xaraya when a particular module is being removed, so that hook modules can perform some clean-up of their own table(s) if necessary.</p><hr class="noprint"><h1 id="rfc.section.3" class="np"><a href="#rfc.section.3">3.</a> Enabling or disabling hooks</h1><p id="rfc.section.3.p.1"><sup class="editingmark"><span>20</span> </sup>Site administrators can enable hooks via the Modules administration : </p><ul><li>if you want to enable some hooks for a particular module (e.g. articles), you can do that via Modules -&gt; View All -&gt; extend that particular module</li><li>if on the other hand, you want to enable/disable a particular hook (e.g. comments) for several modules at once (e.g. articles, example, polls, ...), you should do that via Modules -&gt; Configure hooks -&gt; choose that particular hook module</li></ul><p id="rfc.section.3.p.2"><sup class="editingmark"><span>23</span> </sup>If you want to enable or disable hooks via code, see also below.</p><p id="rfc.section.3.p.3"><sup class="editingmark"><span>24</span> </sup>Note : some modules handle more than one type of items (e.g. articles has different publication types), and you may want to enable hooks for one particular item type in that module. You can do this in the Modules administration as well.</p><hr class="noprint"><h1 id="rfc.section.4" class="np"><a href="#rfc.section.4">4.</a> Designing your module to make use of hooks</h1><p id="rfc.section.4.p.1"><sup class="editingmark"><span>25</span> </sup>Insert xarModCallHooks() in all the right places - cfr. example module. // TODO: improve the parameters</p><p id="rfc.section.4.p.2"><sup class="editingmark"><span>26</span> </sup>The syntax of the xarModCallHooks() function is as follows : <pre>
+$outputarray = xarModCallHooks('&lt;hookobject&gt;', '&lt;hookaction&gt;', $objectid, $extrainfo);
+           </pre></p><p id="rfc.section.4.p.3"><sup class="editingmark"><span>27</span> </sup>In general, API hooks expect an associative array containing the current item information as $extrainfo, and return that array with extended or transformed information. GUI hooks expect the same item information as $extrainfo, and return an associative array of hookmodule =&gt; hookoutput pairs</p><p id="rfc.section.4.p.4"><sup class="editingmark"><span>28</span> </sup>By default, hooks are always called for the current "main module". If you need to call the hooks for another module, e.g. in a block or API function, you can specify the caller module in $extrainfo['module']. If your module deals with different item types, you should pass on the currently relevant item type via $extrainfo['itemtype'].</p><h2 id="rfc.section.4.1"><a href="#rfc.section.4.1">4.1</a> Calling Item Transform Hooks (API)</h2><pre>
+Module code in xaruser.php :
+
+function &lt;module&gt;_user_display($args)
+{
+    ...
+    // get the item information
+    $item = xarModAPIFunc('&lt;module&gt;', 'user', 'get',
+                          array('someid' =&gt; $itemid, ...));
+    ...
+    // add some arguments for hooks
+    $item['module'] = '&lt;module&gt;';
+    $item['itemtype'] = $itemtype;
+    ...
+/* old-style transform hooks
+    list($item['some'],
+         $item['pieces'],
+         $item['of'],
+         $item['text']) = xarModCallHooks('item', 'transform', $itemid,
+                                          // the pieces of text you want to transform here
+                                          array($item['some'],
+                                                $item['pieces'],
+                                                $item['of'],
+                                                $item['text']));
+*/
+    // the fields (array keys) corresponding to the pieces of text you want to transform here
+    $item['transform'] = array('some', 'pieces', 'of', 'text');
+
+    // transform item
+    $item = xarModCallHooks('item', 'transform', $itemid, $item);
+    ...
+}
+                    </pre><h2 id="rfc.section.4.2"><a href="#rfc.section.4.2">4.2</a> Calling Item Display Hooks (GUI)</h2><pre>
+Module code in xaruser.php :
+
+function &lt;module&gt;_user_display($args)
+{
+    ...
+    // get the item information
+    $item = xarModAPIFunc('&lt;module&gt;', 'user', 'get',
+                          array('someid' =&gt; $itemid, ...));
+    ...
+    // add some arguments for hooks
+    $item['module'] = '&lt;module&gt;';
+    $item['itemtype'] = $itemtype;
+    ...
+/* old-style display hooks
+    $hookoutput = xarModCallHooks('item', 'display', $itemid,
+                                  // the URL to return to e.g. after rating the item, or commenting on it, or ...
+                                  xarModURL('&lt;module&gt;', 'user', 'display',
+                                            array('someid' =&gt; $itemid, ...))
+                                 );
+*/
+    // the URL to return to e.g. after rating the item, or commenting on it, or ...
+    $item['returnurl'] = xarModURL('&lt;module&gt;', 'user', 'display',
+                                   array('someid' =&gt; $itemid, ...));
+    // get display hook output
+    $hookoutput = xarModCallHooks('item', 'display', $itemid, $item);
+
+    if (empty($hookoutput)) {
+       $data['hooks'] = '';
+    } elseif (is_array($hookoutput)) {
+        // $hookoutput['comments'] contains the hook output for comments,
+        // $hookoutput['hitcount'] contains the hook output for the hitcount,
+        // $hookoutput['ratings'] contains the hook output for ratings, and so on...
+
+        // you can use them individually in the template, or join everything together
+        $data['hooks'] = join('',$hookoutput);
+    } else {
+        // this will no longer be relevant
+        $data['hooks'] = $hookoutput;
+    }
+    ...
+}
+                    </pre><h2 id="rfc.section.4.3"><a href="#rfc.section.4.3">4.3</a> Calling Item Create/Update/Delete Hooks (API)</h2><pre>
+Module code in xaradminapi.php :
+
+function &lt;module&gt;_adminapi_create($args)
+{
+    ...
+    // create the item first
+    ...
+    // then add some arguments for hooks, including the newly created itemid
+    $args['module'] = '&lt;module&gt;';
+    // adapt if you're dealing with several types of items in your module
+    $args['itemtype'] = 0;
+    $args['itemid'] = $itemid;
+    // then call the create hooks
+    $result = xarModCallHooks('item', 'create', $itemid, $args);
+    ...
+}
+
+function &lt;module&gt;_adminapi_update($args)
+{
+    ...
+    // update the item first
+    ...
+    // then add some arguments for hooks
+    $args['module'] = '&lt;module&gt;';
+    // adapt if you're dealing with several types of items in your module
+    $args['itemtype'] = 0;
+    $args['itemid'] = $itemid;
+    // then call the update hooks
+    $result = xarModCallHooks('item', 'update', $itemid, $args);
+    ...
+}
+
+function &lt;module&gt;_adminapi_delete($args)
+{
+    ...
+    // add some arguments for hooks
+    $args['module'] = '&lt;module&gt;';
+    // adapt if you're dealing with several types of items in your module
+    $args['itemtype'] = 0;
+    $args['itemid'] = $itemid;
+    // then call the delete hooks
+    $result = xarModCallHooks('item', 'delete', $itemid, $args);
+    ...
+    // then delete the item itself at last
+    ...
+}
+                    </pre><p id="rfc.section.4.3.p.1"><sup class="editingmark"><span>29</span> </sup>Note: in some cases, you may want to call update hooks even when you're only updating part of a module item (e.g. the status of several articles, or the password of a user). In that case, you should signal the hook modules that they should not update any hooked values because they won't be available :</p><pre>
+xarVarSetCached('Hooks.all','noupdate',1);
+                    </pre><h2 id="rfc.section.4.4"><a href="#rfc.section.4.4">4.4</a> Calling Item New/Modify Hooks (GUI)</h2><pre>
+Module code in xaradmin.php :
+
+function &lt;module&gt;_admin_new($args)
+{
+    ...
+    // we have no item information here yet
+    $item = array();
+    // we don't have an item id yet either
+    $itemid = '';
+    ...
+    $item['module'] = '&lt;module&gt;';
+    // adapt if you're dealing with several types of items in your module
+    $item['itemtype'] = 0;
+    $item['itemid'] = $itemid;
+
+    $hookoutput = xarModCallHooks('item', 'new', $itemid, $item);
+    if (empty($hookoutput)) {
+        $data['hooks'] = '';
+    } elseif (is_array($hookoutput)) {
+        // $hookoutput['categories'] contains the hook output for categories,
+        // $hookoutput['dynamicdata'] contains the hook output for dynamicdata, and so on...
+
+        // you can use them individually in the template, or join everything together
+        $data['hooks'] = join('',$hookoutput);
+    } else {
+        // this will no longer be relevant
+        $data['hooks'] = $hookoutput;
+    }
+    ...
+}
+
+function &lt;module&gt;_admin_modify($args)
+{
+    ...
+    // get the item information
+    $item = xarModAPIFunc('&lt;module&gt;', 'user', 'get',
+                          array('someid' =&gt; $itemid, ...));
+    ...
+    $item['module'] = '&lt;module&gt;';
+    // adapt if you're dealing with several types of items in your module
+    $item['itemtype'] = 0;
+    $item['itemid'] = $itemid;
+
+    $hookoutput = xarModCallHooks('item', 'modify', $itemid, $item);
+    if (empty($hookoutput)) {
+        $data['hooks'] = '';
+    } elseif (is_array($hookoutput)) {
+        // $hookoutput['categories'] contains the hook output for categories,
+        // $hookoutput['dynamicdata'] contains the hook output for dynamicdata, and so on...
+
+        // you can use them individually in the template, or join everything together
+        $data['hooks'] = join('',$hookoutput);
+    } else {
+        // this will no longer be relevant
+        $data['hooks'] = $hookoutput;
+    }
+    ...
+}
+                    </pre><h2 id="rfc.section.4.5"><a href="#rfc.section.4.5">4.5</a> Calling Module Configuration Hooks (GUI/API)</h2><pre>
+Module code in xaradmin.php :
+
+function &lt;module&gt;_admin_modifyconfig($args)
+{
+    ...
+    $extrainfo = array();
+    $extrainfo['module'] = '&lt;module&gt;';
+    // adapt if you're dealing with several types of items in your module
+    $extrainfo['itemtype'] = 0;
+
+    $hookoutput = xarModCallHooks('module', 'modifyconfig', '&lt;module&gt;', $extrainfo);
+    if (empty($hookoutput)) {
+        $data['hooks'] = '';
+    } elseif (is_array($hookoutput)) {
+        // $hookoutput['categories'] contains the hook output for categories,
+        // $hookoutput['dynamicdata'] contains the hook output for dynamicdata, and so on...
+
+        // you can use them individually in the template, or join everything together
+        $data['hooks'] = join('',$hookoutput);
+    } else {
+        // this will no longer be relevant
+        $data['hooks'] = $hookoutput;
+    }
+    ...
+}
+
+function &lt;module&gt;_admin_updateconfig($args)
+{
+    ...
+    $extrainfo = array();
+    $extrainfo['module'] = '&lt;module&gt;';
+    // adapt if you're dealing with several types of items in your module
+    $extrainfo['itemtype'] = 0;
+
+    $result = xarModCallHooks('module', 'updateconfig', '&lt;module&gt;', $extrainfo);
+    ...
+}
+                    </pre><h2 id="rfc.section.4.6"><a href="#rfc.section.4.6">4.6</a> Providing Special-Purpose Hooks : Search, UserMenu, WaitingContent, ...</h2><p id="rfc.section.4.6.p.1"><sup class="editingmark"><span>30</span> </sup>In this case, you'll need to create a hook function and register it at initialisation - see next section</p><h2 id="rfc.section.4.7"><a href="#rfc.section.4.7">4.7</a> Other hook-related functions</h2><p id="rfc.section.4.7.p.1"><sup class="editingmark"><span>31</span> </sup>You can check if a particular hook module is enabled for your module by using the xarModIsHooked() function : <pre>
+   ...
+   if (xarModIsHooked('&lt;hookmodule&gt;')) {
+   }
+   ...
+                    </pre> If you want to use this in places where your module may not be the current "main module", e.g. in blocks or API functions, you should specify the caller module as an extra parameter : <pre>
+   ...
+   if (xarModIsHooked('&lt;hookmodule&gt;', '&lt;yourmodule&gt;')) {
+   }
+   ...
+                    </pre> And if you want to check if a hook is enabled for a particular item type in your module, you should specify the item type as the third argument : <pre>
+   ...
+   if (xarModIsHooked('&lt;hookmodule&gt;', '&lt;yourmodule&gt;', $thistype)) {
+   }
+   ...
+                    </pre> </p><p id="rfc.section.4.7.p.2"><sup class="editingmark"><span>32</span> </sup>You can enable hooks to your module via code, e.g. at initialisation, by using one of the API functions provided by the 'modules' module : <pre>
+   ...
+    xarModAPIFunc('modules', 'admin', 'enablehooks',
+                  array('callerModName' =&gt; '&lt;yourmodule&gt;', 'hookModName' =&gt; '&lt;hookmodule&gt;'));
+   ...
+                    </pre> </p><p id="rfc.section.4.7.p.3"><sup class="editingmark"><span>33</span> </sup>To disable hooks via code, you can use the corresponding function as well : <pre>
+   ...
+    xarModAPIFunc('modules', 'admin', 'disablehooks',
+                  array('callerModName' =&gt; '&lt;yourmodule&gt;', 'hookModName' =&gt; '&lt;hookmodule&gt;'));
+   ...
+                    </pre> To specify a particular item type in one of those two functions, you can use the extra parameter 'callerItemType' here.</p><hr class="noprint"><h1 id="rfc.section.5" class="np"><a href="#rfc.section.5">5.</a> Providing hook functions in your module</h1><p id="rfc.section.5.p.1"><sup class="editingmark"><span>34</span> </sup>Decide what functionality you want to offer first, then see what type(s) of hooks you need to provide for that...</p><p id="rfc.section.5.p.2"><sup class="editingmark"><span>35</span> </sup>Please note that your hook function may be called by modules other than the current "main module", so you should check for any optional $extrainfo['module'] parameter if your hook module stores information regarding particular modules or module items. Some modules calling your hook functions might also be handling several item types, which they will pass as an optional $extrainfo['itemtype'] parameter. So your module should take into account that item type as well, if relevant.</p><h2 id="rfc.section.5.1"><a href="#rfc.section.5.1">5.1</a> Writing an API hook function</h2><pre>
+Module code in xaruserapi.php or xaradminapi.php :
+
+/**
+ * The hook function you want to provide, e.g. for 'item' 'transform' 'API'
+ *
+ * @param $args['objectid'] ID of the object
+ * @param $args['extrainfo'] extra information
+ * @returns array
+ * @return extrainfo the updated extrainfo array
+ */
+function &lt;module&gt;_&lt;type&gt;api_&lt;hookfunc&gt;($args)
+{
+    ...
+}
+                 </pre><p id="rfc.section.5.1.p.1"><sup class="editingmark"><span>36</span> </sup>Note: in some cases, people may want to call update hooks even when they're only updating part of a module item (e.g. the status of several articles, or the password of a user). In that case, your hook module should not update any hooked values because they won't be available :</p><pre>
+    if (xarVarIsCached('Hooks.all','noupdate')) {
+        // return without updating any values
+        return $args['extrainfo'];
+    }
+                    </pre><h2 id="rfc.section.5.2"><a href="#rfc.section.5.2">5.2</a> Writing a GUI hook function</h2><pre>
+Module code in xaruser.php or xaradmin.php :
+
+/**
+ * The hook function you want to provide, e.g. for 'item' 'display' 'GUI'
+ *
+ * @param $args['objectid'] ID of the object
+ * @param $args['extrainfo'] extra information
+ * @returns string
+ * @return the HTML output for this hook function
+ */
+function &lt;module&gt;_&lt;type&gt;_&lt;hookfunc&gt;($args)
+{
+    ...
+}
+                 </pre><h2 id="rfc.section.5.3"><a href="#rfc.section.5.3">5.3</a> Registering hook functions</h2><pre>
+Module code in xarinit.php :
+
+function &lt;module&gt;_init()
+{
+    ...
+    xarModRegisterHook(// the type of hook you want to register
+                       'item', 'display', 'GUI',
+                       // the hook function to be called
+                       '&lt;module&gt;', '&lt;type&gt;', '&lt;hookfunc&gt;');
+    ...
+}
+
+function &lt;module&gt;_delete()
+{
+    ...
+    xarModUnregisterHook(// the type of hook you want to unregister
+                         'item', 'display', 'GUI',
+                         // the hook function to be called
+                         '&lt;module&gt;', '&lt;type&gt;', '&lt;hookfunc&gt;');
+    ...
+}
+                 </pre><h2 id="rfc.section.5.4"><a href="#rfc.section.5.4">5.4</a> Creating a Search hook function (GUI)</h2><p id="rfc.section.5.4.p.1"><sup class="editingmark"><span>37</span> </sup>A search hook function is only going to be invoked by the search module. Next to the standard $args['objectid'] and $args['extrainfo'] arguments, which are not going to contain anything interesting here, your search hook function will be able to retrieve the current search query via the input variable 'q'.</p><pre>
+Module code in xaruser.php :
+
+/**
+ * The hook function you want to provide for 'item' 'search' 'GUI'
+ *
+ * @param $args['objectid'] ID of the object
+ * @param $args['extrainfo'] extra information
+ * @returns string
+ * @return the HTML output for this hook function
+ */
+function &lt;module&gt;_user_search($args)
+{
+    list($q,
+         $author,
+         $...) = xarVarCleanFromInput('q',
+                                      'author',
+                                      '...');
+    if (empty($q)) {
+        // return part of a search form, with input fields relevant to your module
+        ...
+    } else {
+        // return the results for your module
+        ...
+    }
+}
+                     </pre><p id="rfc.section.5.4.p.2"><sup class="editingmark"><span>38</span> </sup>You can add other input fields of your own in the GUI output, but make sure they don't create a conflict with input fields from other modules. Note that the same function will be invoked by the search module to show (part of) the search form, but also to show (part of) the result page.</p><h2 id="rfc.section.5.5"><a href="#rfc.section.5.5">5.5</a> Creating a User Menu hook function (GUI)</h2><p id="rfc.section.5.5.p.1"><sup class="editingmark"><span>39</span> </sup>A user menu hook function is only going to be invoked by the roles module, to generate some user menu in the "Your Account" page. You can use this e.g. to allow users to change their preferences for your module from within the "Your Account" page.</p><pre>
+Module code in xaruser.php :
+
+/**
+ * The hook function you want to provide for 'item' 'usermenu' 'GUI'
+ *
+ * @param $args['objectid'] ID of the object
+ * @param $args['extrainfo'] extra information
+ * @returns string
+ * @return the HTML output for this hook function
+ */
+function &lt;module&gt;_user_usermenu($args)
+{
+    list($update,
+         $bold,
+         $itemsperpage,
+         $...) = xarVarCleanFromInput('update',
+                                      'bold',
+                                      'itemsperpage',
+                                      '...');
+    if (!empty($update)) {
+        // update the user preferences
+        if (isset($bold)) {
+            xarModSetUserVar('&lt;module&gt;', 'bold', 1);
+        } else {
+            xarModSetUserVar('&lt;module&gt;', 'bold', 0);
+        }
+        ...
+    } else {
+        // get the current user preferences
+        $bold = xarModGetUserVar('&lt;module&gt;', 'bold');
+        ...
+    }
+    // show an input form where the user can change his preferences for your module
+    // Tip : include a hidden field called 'update' in the form, so that you know
+    //       when to update the user preferences, and when to simply show them
+    ...
+}
+                     </pre><p id="rfc.section.5.5.p.2"><sup class="editingmark"><span>40</span> </sup>Note that the same function will be invoked by the roles module to show the current preferences of the user, and also to update them.</p><h2 id="rfc.section.5.6"><a href="#rfc.section.5.6">5.6</a> Creating a Module Remove hook function (API)</h2><p id="rfc.section.5.6.p.1"><sup class="editingmark"><span>41</span> </sup>If your hook module keeps track of some information for module items of different modules, you may want to do some clean-up in your own table(s) when some hooked module gets deleted by the site administrator. In this case, you can define a 'module' 'remove' 'API' function that will be automatically invoked by Xaraya.</p><pre>
+Module code in xaradminapi.php :
+
+/**
+ * The hook function you want to provide for 'module' 'remove' 'API'
+ *
+ * @param $args['objectid'] ID of the object
+ * @param $args['extrainfo'] extra information
+ * @returns array
+ * @return extrainfo the updated extrainfo array
+ */
+function &lt;module&gt;_adminapi_removehook($args)
+{
+    extract($args);
+    ...
+    // in this case, $objectid will contain the name of the module that is being removed
+    $modid = xarModGetIDFromName($objectid);
+    // do some clean-up in your table(s) for that module
+    ...
+}
+                 </pre><hr class="noprint"><h1 id="rfc.section.6" class="np"><a href="#rfc.section.6">6.</a> Hints on using different item types in your modules</h1><p id="rfc.section.6.p.1"><sup class="editingmark"><span>42</span> </sup>Many of the more complex modules deal with different types of items. For instance : articles, calendar, cast, contact, events, issueareapub, nascar, shopping, todolist, workflow, xarbb or xproject.</p><p id="rfc.section.6.p.2"><sup class="editingmark"><span>43</span> </sup>Unfortunately, they often don't make use of the notion of item types, which means that they (and your future module users) can't really benefit from Xaraya's hook system. Wouldn't it be nice if you could enable categories just for one item type, or extend your item types in distinct ways via dynamicdata, or enable transformations for some item types but not for others, etc. ? :-)</p><p id="rfc.section.6.p.3"><sup class="editingmark"><span>44</span> </sup>Here's a little overview on how to adapt your modules to use item types, so that you can make full use of the Xaraya hook system.</p><h2 id="rfc.section.6.1"><a href="#rfc.section.6.1">6.1</a> Identify your item types</h2><p id="rfc.section.6.1.p.1"><sup class="editingmark"><span>45</span> </sup>This is generally pretty easy - just see how many different module tables that you have in your module. Each of those is probably a good candidate for becoming a separate item type.</p><p id="rfc.section.6.1.p.2"><sup class="editingmark"><span>46</span> </sup>Or if you have lots of similar functions like create_this, create_that, etc., that's another indicator for spotting item types.</p><h2 id="rfc.section.6.2"><a href="#rfc.section.6.2">6.2</a> Make them known to Xaraya</h2><p id="rfc.section.6.2.p.1"><sup class="editingmark"><span>47</span> </sup>All you need for that is to provide a user API function getitemtypes(), in modules/&lt;mymodule&gt;/xaruserapi/getitemtypes.php or in your global modules/&lt;mymodule&gt;/xaruserapi.php file.</p><p id="rfc.section.6.2.p.2"><sup class="editingmark"><span>48</span> </sup>This way, the hook system will know your module handles different item types, and it will present them as separate checkboxes to the site admin in the hooks configuration screens.</p><p id="rfc.section.6.2.p.3"><sup class="editingmark"><span>49</span> </sup>Your getitemtypes() function should return an array of <pre>
+$itemtypes[$itemtype] = array('label' =&gt; 'some label to display',
+                              'title' =&gt; 'some link title to use',
+                              'url' =&gt; &lt;url to view them (if relevant)&gt;);
+                 </pre> </p><p id="rfc.section.6.2.p.4"><sup class="editingmark"><span>50</span> </sup>In some cases, this array will be static (e.g. one per module table), or in others this may be built up dynamically - like for articles pubtypes or dynamicdata objects for instance.</p><h2 id="rfc.section.6.3"><a href="#rfc.section.6.3">6.3</a> Call the right hooks with the right arguments</h2><p id="rfc.section.6.3.p.1"><sup class="editingmark"><span>51</span> </sup>Many modules still don't specify the calling module or item type in their hook calls, or don't even call hooks at all. This makes it impossible for Xaraya to figure out which hooks it should actually call, so you'll want to go through your code and adapt the xarModCallHooks() calls if necessary.</p><p id="rfc.section.6.3.p.2"><sup class="editingmark"><span>52</span> </sup>This RFC explains the different hook calls and what parameters they expect. In most cases, adaptation is pretty straight-forward : just create an array with the item information, the module and the itemtype, and pass that as $extrainfo argument instead of (whatever).</p><h2 id="rfc.section.6.4"><a href="#rfc.section.6.4">6.4</a> Sit back and relax :-)</h2><p id="rfc.section.6.p.4"><sup class="editingmark"><span>53</span> </sup>========================== extra credit ==========================</p><p id="rfc.section.6.p.5"><sup class="editingmark"><span>54</span> </sup>There are a few other things you can do to make life easier for your module users later on :</p><h2 id="rfc.section.6.5"><a href="#rfc.section.6.5">6.5</a> Provide links to your items in top hits, top ratings, categories etc.</h2><p id="rfc.section.6.5.p.1"><sup class="editingmark"><span>55</span> </sup>For this, you'll need to have a user API function getitemlinks(), that accepts the itemtype and an array of itemids as input, and returns an array of <pre>
+$itemlinks[$itemid] =  array('label' =&gt; 'some text/title to display',
+                             'title' =&gt; 'some link title to use',
+                             'url' =&gt; &lt;url to display it (if relevant)&gt;);
+                 </pre> </p><h2 id="rfc.section.6.6"><a href="#rfc.section.6.6">6.6</a> Working with categories</h2><p id="rfc.section.6.6.p.1"><sup class="editingmark"><span>56</span> </sup>Now that the categories module supports different item types per module, you can re-use it more easily to let your users navigate through your items by category.</p><p id="rfc.section.6.6.p.2"><sup class="editingmark"><span>57</span> </sup>The easiest approach would be to define a dynamic object for each of your item types, and to let DD handle the selection for you. For that, all you need to do is fetch the 'catid' variable from the input, and pass it along to your DD function call or BL tag, together with the item type that you're dealing with. You'll find some different ways to do that in the dyn_example module.</p><p id="rfc.section.6.6.p.3"><sup class="editingmark"><span>58</span> </sup>Slightly more difficult is when you're doing your own database queries etc. In that case, you can retrieve the relevant pieces of SQL from the categories module, and include them in your queries. For instance : <pre>
+if (xarModIsHooked('categories','mymodule',$thistype)) {
+    // Get the LEFT JOIN ... ON ...  and WHERE parts from categories
+    $categoriesdef = xarModAPIFunc('categories','user','leftjoin',
+                                   array('modid' =&gt; 
+                                          xarModGetIDFromName('mymodule'),
+                                         'itemtype' =&gt; $type,
+                                         'catid' =&gt; $catid));
+    $query = "SELECT xar_this, xar_that
+              FROM ( $mytable
+              LEFT JOIN $categoriesdef[table]
+              ON $categoriesdef[field] = xar_myitemid )
+              $categoriesdef[more]
+              WHERE xar_whatever = 'something'
+              AND $categoriesdef[where]";
+} else {
+    $query = "SELECT xar_this, xar_that
+              FROM $mytable
+              WHERE xar_whatever = 'something'";
+}
+                 </pre> </p><p id="rfc.section.6.6.p.4"><sup class="editingmark"><span>59</span> </sup>And retrieving the categories for some items can be done with : <pre>
+$cids = xarModAPIFunc('categories','user','getlinks',
+                      array('iids' =&gt; array($item1, $item2, ...),
+                            'itemtype' =&gt; $mytype,
+                            'modid' =&gt; xarModGetIDFromName('mymodule'),
+                            'reverse' =&gt; 1));
+                 </pre> </p><p id="rfc.section.6.6.p.5"><sup class="editingmark"><span>60</span> </sup>Now all you need to do is add some categories navigation tag in your templates, and people will be able to browse through your items too : <pre>
+&lt;xar:if condition="xarModIsHooked('categories','mymodule',$thistype)"&gt;
+  &lt;xar:categories-navigation layout="trails" showchildren="1" 
+  module="mymodule" itemtype="$thistype" catid="$catid" /&gt;
+&lt;/xar:if&gt;
+                 </pre> </p><p id="rfc.section.6.6.p.6"><sup class="editingmark"><span>61</span> </sup>Note: all of that is done automagically by the dynamicdata module if you let it handle the selection and display :-)</p><p id="rfc.section.6.p.6"><sup class="editingmark"><span>62</span> </sup>That's about all I can think of regarding item types, and how you can benefit from Xaraya's hook system by using them...</p><hr class="noprint"><h1 id="rfc.section.7" class="np"><a href="#rfc.section.7">7.</a> Notes on the roles module</h1><p id="rfc.section.7.p.1"><sup class="editingmark"><span>63</span> </sup>The roles module uses hooks among other things in the delete, purge and recall API calls.</p><p id="rfc.section.7.p.2"><sup class="editingmark"><span>64</span> </sup> <em>Delete:</em> A deleted role is still present but not visible, and can be recalled to become visible again. The roles module ignores deleted roles in all of its operations.</p><p id="rfc.section.7.p.3"><sup class="editingmark"><span>65</span> </sup> <em>Recall:</em> A recalled role is one that was previously deleted (and therefore ignored), but is put back into circulation again..</p><p id="rfc.section.7.p.4"><sup class="editingmark"><span>66</span> </sup> <em>Purge:</em> A purged role is for all practical purposes completely gone from Xaraya. References to it are maintained for data integrity purposes, but it cannot be accessed or recalled.</p><p id="rfc.section.7.p.5"><sup class="editingmark"><span>67</span> </sup>The API calls that perform delete, recall and purge in the roles module each have a hook call that lets other modules know that the action has taken place. Since other modules or external applications may or may not have equivalent concepts, the hook calls are variants of conventional "delete" and "create" hook calls. Each call has an additional bit of information that specifies it. For example the hook call in the recall API function is:</p><pre>
+// Let any hooks know that we have recalled this user.
+$item['module'] = 'roles';
+$item['itemid'] = $item['uid'];
+$item['method'] = 'recall';
+xarModCallHooks('item', 'create', $uid, $item);
+    </pre><p id="rfc.section.7.p.6"><sup class="editingmark"><span>68</span> </sup>It is up to modules to analyze these calls and take appropriate action based on their own state.</p><hr class="noprint"><h1 id="rfc.section.8" class="np"><a href="#rfc.section.8">8.</a> When (not) to use hooks</h1><p id="rfc.section.8.p.1"><sup class="editingmark"><span>69</span> </sup>Comparison with API calls and the event system...</p><hr class="noprint"><h1 id="rfc.section.9" class="np"><a href="#rfc.section.9">9.</a> Implementation Details</h1><p id="rfc.section.9.p.1"><sup class="editingmark"><span>70</span> </sup>Current stuff in the core and modules module...</p><hr class="noprint"><h1 id="rfc.section.10" class="np"><a href="#rfc.section.10">10.</a> Future Evolution</h1><p id="rfc.section.10.p.1"><sup class="editingmark"><span>71</span> </sup>One major drawback of the current hook types is that most of the hooked functionality can only be used when you're dealing with individual module items, not when you're dealing with several items at once. So you can't easily select module items based on some hooked information, or show some hooked information when viewing a list of items.</p><p id="rfc.section.10.p.2"><sup class="editingmark"><span>72</span> </sup>In order to provide the same kind of functionality when dealing with more than one module item, we can't simply add some GUI output in a list - we need some way to integrate the data retrieval from those "loosely coupled" hook modules with the data retrieval for the module items themselves, or work on the API and/or BL level to achieve the same thing.</p><p id="rfc.section.10.p.3"><sup class="editingmark"><span>73</span> </sup>A first approach to address this issue -used by the articles module at the moment (March 2003)- consisted of making the module "aware" of several commonly used hooks, and to include the data retrieval and GUI integration for those hooks in the module code. This solves the immediate problem of integrating certain hooks when dealing with lists of articles, and still allows you to enable or disable those hooks via administration, but it goes against the idea of "loose coupling" and requires extensive code in the module itself.</p><p id="rfc.section.10.p.4"><sup class="editingmark"><span>74</span> </sup>A more generic approach -for use by any module- is being investigated on the data access level. Whether this will be limited to some kind of "SQL hooks", or will cover the whole issue of data access to module items together with their "related" information is still being explored at the moment. Either way, some changes are to be expected in the hook calls in the future.</p><hr class="noprint"><h1 id="rfc.section.11" class="np"><a href="#rfc.section.11">11.</a> Revision history</h1><p id="rfc.section.11.p.1"><sup class="editingmark"><span>75</span> </sup>2003-10-24: Add Hints on using different item types in your modules</p><p id="rfc.section.11.p.2"><sup class="editingmark"><span>76</span> </sup>2003-06-28: Add comments on how to call hooks on behalf of a particular module, and how to specify the item type (if any)</p><p id="rfc.section.11.p.3"><sup class="editingmark"><span>77</span> </sup>2003-03-27: Start filling in some sections</p><p id="rfc.section.11.p.4"><sup class="editingmark"><span>78</span> </sup>2003-02-27: Created</p><hr class="noprint"><h1 id="rfc.authors" class="np">Author's Address</h1><address class="vcard"><span class="vcardline"><span class="fn">Marcel van der Boom</span><span class="n" style="display: none"><span class="family-name">van der Boom</span><span class="given-name">Marcel</span></span></span><span class="org vcardline">Xaraya Development Group</span><span class="vcardline">EMail: <a href="mailto:marcel@hsdev.com"><span class="email">marcel@hsdev.com</span></a></span><span class="vcardline">URI: <a href="http://www.xaraya.com" class="url">http://www.xaraya.com</a></span></address><hr class="noprint"><h1 class="np"><a name="rfc.ipr" href="#rfc.ipr">Intellectual Property Statement</a></h1><p>The DDF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the DDF's procedures with respect to rights in standards-track and standards-related documentation can be found in RFC-0.</p><p>The DDF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights which may cover technology that may be required to practice this standard. Please address the information to the DDF Board of Directors.</p><h1>Acknowledgement</h1><p>Funding for the RFC Editor function is provided by the DDF</p></body></html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Comments API</title><link rel="stylesheet" href="rfc2629.css" title="Xaraya styled RFC" type="text/css"><link rel="Contents" href="#rfc.toc"><link rel="Author" href="#rfc.authors"><link rel="Copyright" href="#rfc.copyright"><link rel="Chapter" title="1 Introduction" href="#rfc.section.1"><link rel="Chapter" title="2 List of requirements for the Comments API" href="#rfc.section.2"><link rel="Chapter" title="3 Solution proposals - database tables" href="#rfc.section.3"><link rel="Chapter" title="4 Solution proposals - functions" href="#rfc.section.4"><link rel="Chapter" title="5 Relationship of the API to other areas" href="#rfc.section.5"><link rel="Chapter" title="6 Code that will need to be rewritten" href="#rfc.section.6"><link rel="Chapter" title="7 Tools that need to be written from scratch" href="#rfc.section.7"><link rel="Chapter" title="8 Current Issues" href="#rfc.section.8"><link rel="Chapter" title="9 Retractions" href="#rfc.section.9"><link rel="Chapter" title="10 Changelog" href="#rfc.section.10"><link rel="Chapter" href="#rfc.section.11" title="11 References"><link rel="Alternate" title="Authorative ASCII version" href="http://www.ietf.org/rfc/rfc0002.txt"><meta name="generator" content="http://greenbytes.de/tech/webdav/rfc2629.xslt, Revision 1.234, 2006/01/01 18:50:18, XSLT vendor: libxslt http://xmlsoft.org/XSLT/"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.Creator" content="Corliss, C."><meta name="DC.Identifier" content="urn:ietf:rfc:0002"><meta name="DC.Date.Issued" scheme="ISO8601" content="2002-01"><meta name="DC.Description.Abstract" content="This RFC contains a proposal for the implementation of a comments API."></head><body><table summary="header information" class="header" border="0" cellpadding="1" cellspacing="1"><tr><td class="header-l">Xaraya </td><td class="header-r">C. Corliss </td></tr><tr><td class="header-l">Request for Comments: 0002 </td><td class="header-r">Xaraya Development Group </td></tr><tr><td class="header-l">Category: Informational </td><td class="header-r">January 2002 </td></tr></table><p class="title">
+    RFC-0002: Comments API</p><h1><a name="rfc.status" href="#rfc.status">Status of this Memo</a></h1><p>This memo provides information for the Xaraya community. It does not specify an Xaraya standard of any kind. Distribution of this memo is unlimited.</p><h1><a name="rfc.copyrightnotice" href="#rfc.copyrightnotice">Copyright Notice</a></h1><p>Copyright © The Digital Development Foundation (2002). All Rights Reserved.</p><h1 id="rfc.abstract"><a href="#rfc.abstract">Abstract</a></h1> <p>This RFC contains a proposal for the implementation of a comments API.</p> <hr class="noprint"><h1 class="np" id="rfc.toc"><a href="#rfc.toc">Table of Contents</a></h1><ul class="toc"><li class="tocline0">1.   <a href="#rfc.section.1">Introduction</a></li><li class="tocline0">2.   <a href="#rfc.section.2">List of requirements for the Comments API</a></li><li class="tocline0">3.   <a href="#rfc.section.3">Solution proposals - database tables</a><ul class="toc"><li class="tocline1">3.1   <a href="#rfc.section.3.1">Table Comment</a></li></ul></li><li class="tocline0">4.   <a href="#rfc.section.4">Solution proposals - functions</a><ul class="toc"><li class="tocline1">4.1   <a href="#rfc.section.4.1">Backend Code</a></li><li class="tocline1">4.2   <a href="#rfc.section.4.2">Rendering Code</a></li></ul></li><li class="tocline0">5.   <a href="#rfc.section.5">Relationship of the API to other areas</a></li><li class="tocline0">6.   <a href="#rfc.section.6">Code that will need to be rewritten</a></li><li class="tocline0">7.   <a href="#rfc.section.7">Tools that need to be written from scratch</a></li><li class="tocline0">8.   <a href="#rfc.section.8">Current Issues</a></li><li class="tocline0">9.   <a href="#rfc.section.9">Retractions</a></li><li class="tocline0">10.   <a href="#rfc.section.10">Changelog</a></li><li class="tocline0">11.   <a href="#rfc.references">References</a></li><li class="tocline0"><a href="#rfc.authors">Author's Address</a></li><li class="tocline0"><a href="#rfc.ipr">Intellectual Property and Copyright Statements</a></li></ul><hr class="noprint"><h1 id="rfc.section.1" class="np"><a href="#rfc.section.1">1.</a> Introduction</h1><p id="rfc.section.1.p.1">All ?xxx numbers refer to the basic documents in section 7. We read through the articles on http://www.postnuke.com, its forum threads, feature requests on sourceforge and the developers mailing list. The following RFC is a first summary and contains some solution proposals either compiled from the basic documents or from general definitions concerning comments systems / forums.</p><hr class="noprint"><h1 id="rfc.section.2" class="np"><a href="#rfc.section.2">2.</a> List of requirements for the Comments API</h1><p id="rfc.section.2.p.1">The main objective of this API is to provide a small, yet flexible codebase for adding comment functionality to modules. This API will not replace a full-blown forum, but will rather aim to implement core functionality. A forum could conceivably make use of this API to extend on it and provide advanced functionality. It might be feasible to make parts of this API pluggable to allow for the addition of more rendering types for instance.<a href="#refs.8"><cite title="http://sourceforge.net/tracker/index.php?func=detail&amp;aid=484304&amp;group_id=27927&amp;atid=392231">[7]</cite></a> Following is a list of requirements broadly grouped into categories. </p><ol><li>Backend</li><li>Keep the codebase small to make maintenance easier</li><li>Separate display and core functionality code</li><li>The API should be completely transparent for the modules, and vice versa. There should be no dependencies between a module and the API.</li><li>Provide gateway functions to <dl><dd style="margin-top: .5em">Email</dd><dd style="margin-top: .5em">NNTP</dd></dl> Authors of posts can opt to receive replies to their posts via email. Maybe allow others to subscribe to a thread. Note that this is closely related to a generic Notification API. See section 5 for more information</li><li>Make comments url-addressable <a href="#refs.5"><cite title="http://sourceforge.net/tracker/index.php?func=detail&amp;aid=485710&amp;group_id=27927&amp;atid=392231">[4]</cite></a>. This allows to refer to individual comments with hyperlinks.</li><li>Provide several search &amp; summary functions, like the date of the last comment for a given discussion <a href="#refs.11"><cite title="http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=442947">[10]</cite></a>.</li><li>Moderation</li><li>Rely on permissons system for moderation access <a href="#refs.2"><cite title="http://groups.yahoo.com/group/pndev/message/5845">[1]</cite></a></li><li>Implement a bot posting prevention system <a href="#refs.4"><cite title="http://groups.yahoo.com/group/pndev/message/5465">[3]</cite></a>, <a href="#refs.15"><cite title="http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=477934">[14]</cite></a></li><li>Allow the deletion of subcomments. <a href="#refs.6"><cite title="http://sourceforge.net/tracker/index.php?func=detail&amp;aid=456931&amp;group_id=27927&amp;atid=392231">[5]</cite></a> This raises a lot of questions what should happen to child comments if a parent comment is deleted.</li><li>Rendering</li><li>Provide pluggable rendering modules, maybe from other forums <a href="#refs.3"><cite title="http://groups.yahoo.com/group/pndev/message/5791">[2]</cite></a> The comments API will ship with a few basic rendering modules such as threaded and flat views.</li><li>Implement pagination so that long lists of comments do not overwhelm the layout.</li></ol><hr class="noprint"><h1 id="rfc.section.3" class="np"><a href="#rfc.section.3">3.</a> Solution proposals - database tables</h1><p id="rfc.section.3.p.1">This is just one proposal for a table structure, the one chosen by the XOOPS project can be found in [21].</p><h2 id="rfc.section.3.1"><a href="#rfc.section.3.1">3.1</a> Table Comment</h2><p id="rfc.section.3.1.p.1"> <pre>
+// as the comment repository
+commentid        unique long integer value
+modname          holds a reference to the module (see section 5g)
+hookid           references an item in the module, semantics are
+                 defined by the module.
+author           foreign key to the users table
+title            the title of the comment
+comment          the comment, maximum size to be determined
+comdate          the date of the comment as UTC timestamp
+hostname         records the hostname of the poster
+lineage          the family tree upto and including the current 
+                 comment
+      </pre> </p><hr class="noprint"><h1 id="rfc.section.4" class="np"><a href="#rfc.section.4">4.</a> Solution proposals - functions</h1><p id="rfc.section.4.p.1">This is just one proposal for an implementation, the one chosen by the XOOPS project can be found in [20].</p><h2 id="rfc.section.4.1"><a href="#rfc.section.4.1">4.1</a> Backend Code</h2><p id="rfc.section.4.1.p.1">The Backend API gives the developer a means in which s/he can seamlessly interact with the database. All database interaction is completely handled by the following routines. List of Functions: </p><dl><dd style="margin-top: .5em">xarComments_Get(modname, hookid, CommentId=0, depth=-1, sort='ASC')</dd><dd style="margin-top: .5em">xarComments_Add(modname, hookid, ParentId, author, title, comment, hostname)</dd><dd style="margin-top: .5em">xarComments_Delete(CommentId, delkids=true)</dd><dd style="margin-top: .5em">xarComments_Modify(CommentId, title, comment)</dd><dd style="margin-top: .5em">xarComment_Search(searchstring [,module] [,hook]);</dd><dd style="margin-top: .5em">xarComment_Stats([module, [hook]]);</dd><dd style="margin-top: .5em">xarComments_MoveThread(AttachToId, CommentId, IncludeParent=true);</dd></dl><p id="rfc.section.4.1.p.2">Details of Functions:</p><p id="rfc.section.4.1.p.3">In these functions you will notice the parameter 'hook' -- this parameter is the itemid of the module in question (ie., the 'hook' into the module).</p><p id="rfc.section.4.1.p.4">Common Function Parameters:</p><p id="rfc.section.4.1.p.5"> <pre>
+$module:  string (or integer), module name or possibly
+          the registered id of the module.
+$hook:    integer, itemid of the module. (ie., for
+          News module it would be the storyid)
+      </pre> </p><p id="rfc.section.4.1.p.6">Common Return:</p><p id="rfc.section.4.1.p.7">The initial proposal is to have a named array for the comments, the structure of the array is shown below:</p><p id="rfc.section.4.1.p.8"> <pre>
+commentarray(
+"CommentId" =&gt; 423,
+"author" =&gt; "Joey Butta",       // name of the author
+"title" =&gt; "Booga Booga",       // title of the comment
+"date" =&gt; "(timestamp)",        // date the comment was made
+"comment" =&gt; "Nothing to say.", // the comment itself.
+"depth" =&gt; "3",                 // level depth in the parent/child 
+                                   // tree
+"hostname" =&gt; "192.168.1.9",    // hostname or ip of the author
+"lineage" =&gt; "23:64:234:322:328:423", //"family tree" for the comment
+"haskids" =&gt; false
+);
+      </pre> </p><p id="rfc.section.4.1.p.9">Function Descriptions:</p><p id="rfc.section.4.1.p.10"> <pre>
+        FUNCTION: xarCommentGet
+        RETURN: commentarray OR array of commentarrays
+        PARAMETERS:
+            $module:     see above;
+            $hook:       see above;
+                        $sort:       string ("ASC" or "DESC")
+            $commentid:  integer (0 or greater)
+            $depth:         integer (-1, 0 or &gt;0)
+      </pre> </p><p id="rfc.section.4.1.p.11">Acquires comments based on the module/hook and the comment id. The depth parameter allows us to only acquire comments to (n) levels deep. A value of 0 would acquire the sole comment specified by the comment id and -1 would acquire all comments down to the deepest level. If both the commentid and the level are ommitted from the function call (ie., xarCommentGet('News','1') ), all comments for the given module/hook are retrieved. To retrieve a single comment the call would be: xarCommentGet('News',1,5,0) 1 being the storyid, 5 being the commentid, and 0 telling the function to only return that one comment. If sort is specified, the top most parents are sorted by date in the direction specified, otherwise they are sorted in ascending order by date.</p><p id="rfc.section.4.1.p.12"> <pre>
+        FUNCTION: xarCommentGetKids
+        RETURN: commentarray OR array of commentarrays
+        PARAMETERS:
+            $module:     see above;
+            $hook:     see above;
+            $parent:     integer (1 or greater)
+            $level:     integer (0 or greater)
+      </pre> </p><p id="rfc.section.4.1.p.13">Acquires a list of comments based on a particular thread. This is similiar to the current ?DisplayKids(...) function. The level parameter keeps track of how many levels deep in the the parent/child tree we are. This function is intended to be nested and will be utilized in the function xarCommentGet(...) as a means of acquiring comments down to a particular depth. If there are no children for the particular comment, an empty array is returned.</p><p id="rfc.section.4.1.p.14"> <pre>
+        FUNCTION: xarCommentAdd
+        RETURN: bool (True or False)
+        PARAMETERS:
+            $module: see above;
+            $hook:       see above;
+            $commentarray: named array
+      </pre> </p><p id="rfc.section.4.1.p.15">Adds a Comment to the database based on the module/hook and returns a true or false on success. The commentarray contains the actual comment.</p><p id="rfc.section.4.1.p.16"> <pre>
+        FUNCTION: xarCommentDel
+        RETURN: bool (True or False)
+        PARAMETERS:
+            $module: see above;
+            $hook:     see above;
+            $commentid:     integer (0 or greater)
+        </pre> </p><p id="rfc.section.4.1.p.17">Deletes comment(s) from the database. If the comment has children and boolchildren is false, all first level children's parent ids are reset to the grandparent's id or zero if the parent is a toplevel comment. Note: this does not affect the relationship between the first level children and any children they might have. Otherwise, if boolchildren is set to true, the comment and =all= it's children are deleted from the database.</p><p id="rfc.section.4.1.p.18"> <pre>
+        FUNCTION: xarCommentModify
+        RETURN: bool (True or False)
+        PARAMETERS:
+            $module: see above;
+            $hook:       see above;
+            $commentid:       integer (0 or greater)
+            $commentarray: named array
+      </pre> </p><p id="rfc.section.4.1.p.19">Modifies a comment in the database based on the module/hook/commentid. The commentarray contains the actual comment.</p><p id="rfc.section.4.1.p.20"> <pre>
+        FUNCTION: xarCommentSearch
+        RETURN: commentarray OR array of commentarrays
+        PARAMETERS:
+            $module: see above;
+            $hook:       see above;
+            $searchstring: string
+      </pre> </p><p id="rfc.section.4.1.p.21">Returns a comment or array of comments based on the search string. If the module/hook is given, it searches only the specific module/hook for the searchstring. If the module is given and not the hook, it searchs for all comments matching the searchstring for the given module only, likewise if the hook is given without the module. If both the module/hook are not given, it returns ALL comments. Note The comment array structure returned by this function is slightly different as it would include the module/hook as key elements.</p><p id="rfc.section.4.1.p.22"> <pre>
+        FUNCTION: xarCommentNext
+        RETURN: commentarray
+        PARAMETERS:
+                    $commentarray: named array
+      </pre> </p><p id="rfc.section.4.1.p.23">Returns the next comment in the comments array - this function and it's counterpart, xarCommentPrev(...) are helper functions similar in concept to adodb's ?MoveNext() function. Each time this function is called, the array pointer is moved ahead one comment traversing all branches (ie., children) of the tree one at a time until the end is reached (ie., the last comment).</p><p id="rfc.section.4.1.p.24"> <pre>      
+        FUNCTION: xarCommentNext
+        RETURN: commentarray
+        PARAMETERS:
+            $commentarray: named array
+      </pre> </p><p id="rfc.section.4.1.p.25">returns the previous comment in the comments array.</p><p id="rfc.section.4.1.p.26"> <pre>
+        FUNCTION: xarCommentStats
+        RETURN: statsarray
+        PARAMETERS:
+            $module: see above;
+            $hook:     see above;
+      </pre> </p><p id="rfc.section.4.1.p.27">Returns an array with last comment, date of last comment, # of comments etc</p><h2 id="rfc.section.4.2"><a href="#rfc.section.4.2">4.2</a> Rendering Code</h2><p id="rfc.section.4.2.p.1">Rendering will be done through the use of a class factory. This allows for the implemenation of different renderers without changing the API. Each renderer has the exact same methods.</p><p id="rfc.section.4.2.p.2">List of Functions</p><p id="rfc.section.4.2.p.3"> <pre>
+      xarCommentRenderFactory($type) &lt;-- Constructor
+      Class Renderer
+      Renderer() &lt;-- Constructor
+      xarCommentDraw($commentarray, $optionsarray)
+      xarCommentDrawInput()
+        xarCommentDrawEdit($commentid)
+      </pre> </p><p id="rfc.section.4.2.p.4">Details of Functions</p><p id="rfc.section.4.2.p.5">Common Function Parameters</p><p id="rfc.section.4.2.p.6"> <pre>
+$commentarray   This array holds the comments to be drawn. See
+                above for its structure.
+$optionsarray   This array holds the renderer-specific options
+                in key-&gt;value form.
+      </pre> </p><p id="rfc.section.4.2.p.7">Common Return</p><p id="rfc.section.4.2.p.8">All functions in the rendering code return XHTML in a variable.</p><p id="rfc.section.4.2.p.9">Function Descriptions</p><p id="rfc.section.4.2.p.10"> <pre>
+        FUNCTION: xarCommentRenderFactory
+        RETURN: renderer class
+        PARAMETERS:
+            $type: the name of the renderer to use.
+      </pre> </p><p id="rfc.section.4.2.p.11">returns the chosen renderer class.</p><p id="rfc.section.4.2.p.12"> <pre>
+        FUNCTION: xarCommentDraw
+        RETURN: XHTML
+        PARAMETERS:
+            $commentarray: named array.
+                        $optionsarray: named array.
+      </pre> </p><p id="rfc.section.4.2.p.13">returns the comments specfied rendered in XHTML.</p><p id="rfc.section.4.2.p.14"> <pre>
+        FUNCTION: xarCommentDrawInput
+        RETURN: XHTML
+        PARAMETERS:
+      </pre> </p><p id="rfc.section.4.2.p.15">returns the comment input form rendered in XHTML.</p><p id="rfc.section.4.2.p.16"> <pre>
+        FUNCTION: xarCommentDrawInput
+        RETURN: XHTML
+        PARAMETERS:
+            $commentid: id of the comment to edit.
+      </pre> </p><p id="rfc.section.4.2.p.17">returns the comment edit form for the specified comment rendered in XHTML</p><hr class="noprint"><h1 id="rfc.section.5" class="np"><a href="#rfc.section.5">5.</a> Relationship of the API to other areas</h1><p id="rfc.section.5.p.1">Textsanitizer</p><p id="rfc.section.5.p.2">The comments should go through a foul language filter before being posted. That filter should not be part of the comments system though. Also, support for various text encoding systems (HTML, bbcode, wikicode) will be provided by the Textsanitizer.</p><p id="rfc.section.5.p.3">Permissions</p><p id="rfc.section.5.p.4">The Comments API will make extensive use of the Permissions system to implement access control and the display of elements <a href="#refs.7"><cite title="http://sourceforge.net/tracker/index.php?func=detail&amp;aid=477620&amp;group_id=27927&amp;atid=392231">[6]</cite></a>. The option to turn comments on or off for a given module <a href="#refs.10"><cite title="http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=442294">[9]</cite></a> will also be handled by the Permissions system. It remains to be seen whether extensive use of the Permissions system will lead to an overload within that system.</p><p id="rfc.section.5.p.5">Categories</p><p id="rfc.section.5.p.6">It might be beneficial to attach metadata to comments via the Categories system.</p><p id="rfc.section.5.p.7">Users</p><p id="rfc.section.5.p.8">What should happen with orphaned content? <a href="#refs.12"><cite title="http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=445490">[11]</cite></a></p><p id="rfc.section.5.p.9">Hooks to external editors</p><p id="rfc.section.5.p.10">Spell checkers <a href="#refs.14"><cite title="http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=460677">[13]</cite></a> and WYSIWYG editors will be hooked in via the standard methods.</p><p id="rfc.section.5.p.11">Notification systems</p><p id="rfc.section.5.p.12">Several aspects of the Comments API would benefit from plugging into a Notification system. This would regularly update subscribed parties on the status of comments.</p><p id="rfc.section.5.p.13">Module system</p><p id="rfc.section.5.p.14">The Comments API needs a reliable way to refer to modules. Currently this issue remains unresolved. <a href="#refs.17"><cite title="http://groups.yahoo.com/group/pndev/message/8363">[15]</cite></a> </p><hr class="noprint"><h1 id="rfc.section.6" class="np"><a href="#rfc.section.6">6.</a> Code that will need to be rewritten</h1><p id="rfc.section.6.p.1"> <pre>
+      /modules/Downloads
+      /modules/News
+      /modules/NS-Comments
+      /modules/Polls
+      /modules/Reviews
+      /modules/Search
+      /modules/Sections
+      /modules/Top_List
+      /modules/Topics
+      /modules/Web_Links
+      and some blocks
+    </pre> </p><hr class="noprint"><h1 id="rfc.section.7" class="np"><a href="#rfc.section.7">7.</a> Tools that need to be written from scratch</h1><p id="rfc.section.7.p.1">A helper function to determine the real IP address of a user. This function can make use of the Forwarded-for header. <a href="#refs.18"><cite title="http://www.cgsa.net/php/identifierShow.php">[16]</cite></a></p><hr class="noprint"><h1 id="rfc.section.8" class="np"><a href="#rfc.section.8">8.</a> Current Issues</h1><p id="rfc.section.8.p.1">Current proposal for retrieving comments from the database is very expensive Possible fix: encode the parent/child hierarchy in the key. <a href="#refs.19"><cite title="http://groups.yahoo.com/group/PN-Data/message/28">[17]</cite></a> </p><hr class="noprint"><h1 id="rfc.section.9" class="np"><a href="#rfc.section.9">9.</a> Retractions</h1><p id="rfc.section.9.p.1">We list features that were considered but rejected for this API below. </p><ol><li>Let anonymous users specify a name <a href="#refs.13"><cite title="http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=455164">[12]</cite></a> The reasoning was that we do not want to establish a secondary way of registering with Postnuke, an account light of sorts. Experience with live sites has shown that appending the name to a post works well.</li><li>Implement core functionality for a moderation system. There are lots of different ways to implement moderation systems: Karma (ala slashdot.org), Network of Trust (ala advogato.org) <a href="#refs.9"><cite title="http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=440629">[8]</cite></a>. Provide a simple field to record the score of a comment regardless of the means by which this score was calculated. ?Not implemented due to upcoming Rating System RFC/API</li></ol><hr class="noprint"><h1 id="rfc.section.10" class="np"><a href="#rfc.section.10">10.</a> Changelog</h1><p id="rfc.section.10.p.1"> <pre>
+4.1 (January 7, 2002) modified by Carl P. Corliss (aka Rabbitt)
+  Added 'haskids' field to db table scheme
+  Added function xarCommentSearch to Section 4a 
+  (Function List and Description)
+  Modified function xarCommentGet -- added parameter 'sort'
+4.0 (January 6, 2002) modified by Gregor J. Rothfuss
+  Section 4b extended.
+  Formatting cleanups.
+3.5 (January 6, 2002) modified by Carl P. Corliss (aka Rabbitt)
+  Sections 4a, 4b &amp; 9 added.
+  #2 of Section 10:Retractions moved from Section 5:Moderation.
+  'rating' removed from comment table layout.
+3.0 (January 4, 2002) modified by Gregor J. Rothfuss
+  Section 8 added.
+2.0 (January 4, 2002) modified by Gregor J. Rothfuss
+  Database schema added.
+  Section 5g added.
+1.0 (January 3, 2002)
+  Initial Version
+    </pre> </p><h1 class="np" id="rfc.references"><a name="rfc.references"></a><a href="#rfc.section.11">11.</a> References</h1><table summary="References" border="0" cellpadding="2">   <tr><td class="topnowrap"><b><a name="refs.2">[1]</a></b></td><td class="top">Jim McDonald, “ http://groups.yahoo.com/group/pndev/message/5845”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.3">[2]</a></b></td><td class="top"> chv, hzink, “ http://groups.yahoo.com/group/pndev/message/5791”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.4">[3]</a></b></td><td class="top">electric monk, “http://groups.yahoo.com/group/pndev/message/5465”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.5">[4]</a></b></td><td class="top">goosepro, “http://sourceforge.net/tracker/index.php?func=detail&amp;aid=485710&amp;group_id=27927&amp;atid=392231”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.6">[5]</a></b></td><td class="top">unknown, “http://sourceforge.net/tracker/index.php?func=detail&amp;aid=456931&amp;group_id=27927&amp;atid=392231”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.7">[6]</a></b></td><td class="top">unknown, “ http://sourceforge.net/tracker/index.php?func=detail&amp;aid=477620&amp;group_id=27927&amp;atid=392231”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.8">[7]</a></b></td><td class="top">unknown, “http://sourceforge.net/tracker/index.php?func=detail&amp;aid=484304&amp;group_id=27927&amp;atid=392231”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.9">[8]</a></b></td><td class="top">unknown, “http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=440629”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.10">[9]</a></b></td><td class="top">unknown, “ http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=442294”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.11">[10]</a></b></td><td class="top">unknown, “http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=442947”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.12">[11]</a></b></td><td class="top">unknown, “ http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=445490”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.13">[12]</a></b></td><td class="top">unknown, “http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=455164”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.14">[13]</a></b></td><td class="top">unknown, “ http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=460677”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.15">[14]</a></b></td><td class="top">unknown, “ http://sourceforge.net/tracker/?group_id=27927&amp;atid=392231&amp;func=detail&amp;aid=477934”, unknown.</td></tr>    <tr><td class="topnowrap"><b><a name="refs.17">[15]</a></b></td><td class="top">unknown, “http://groups.yahoo.com/group/pndev/message/8363”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.18">[16]</a></b></td><td class="top">unknown, “ http://www.cgsa.net/php/identifierShow.php”, unknown.</td></tr>  <tr><td class="topnowrap"><b><a name="refs.19">[17]</a></b></td><td class="top">unknown, “http://groups.yahoo.com/group/PN-Data/message/28”, unknown.</td></tr> </table><hr class="noprint"><h1 id="rfc.authors" class="np">Author's Address</h1><address class="vcard"><span class="vcardline"><span class="fn">Carl P. Corliss</span><span class="n" style="display: none"><span class="family-name">Corliss</span><span class="given-name">Carl P.</span></span></span><span class="org vcardline">Xaraya Development Group</span><span class="vcardline">EMail: <a href="mailto:rabbitt@xaraya.com"><span class="email">rabbitt@xaraya.com</span></a></span><span class="vcardline">URI: <a href="http://www.xaraya.com" class="url">http://www.xaraya.com</a></span></address><hr class="noprint"><h1 class="np"><a name="rfc.ipr" href="#rfc.ipr">Intellectual Property Statement</a></h1><p>The DDF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the DDF's procedures with respect to rights in standards-track and standards-related documentation can be found in RFC-0.</p><p>The DDF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights which may cover technology that may be required to practice this standard. Please address the information to the DDF Board of Directors.</p><h1>Acknowledgement</h1><p>Funding for the RFC Editor function is provided by the DDF</p></body></html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Structured Queries in Xaraya</title><link rel="stylesheet" href="rfc2629.css" title="Xaraya styled RFC" type="text/css"><link rel="Contents" href="#rfc.toc"><link rel="Author" href="#rfc.authors"><link rel="Copyright" href="#rfc.copyright"><link rel="Chapter" title="1 Introduction" href="#rfc.section.1"><link rel="Chapter" title="2 Objectives and Limitations" href="#rfc.section.2"><link rel="Chapter" title="3 Description" href="#rfc.section.3"><link rel="Chapter" title="4 The xarQuery API" href="#rfc.section.4"><link rel="Appendix" title="A Example appendix" href="#rfc.section.A"><link rel="Alternate" title="Authorative ASCII version" href="http://www.ietf.org/rfc/rfc0053.txt"><meta name="generator" content="http://greenbytes.de/tech/webdav/rfc2629.xslt, Revision 1.234, 2006/01/01 18:50:18, XSLT vendor: libxslt http://xmlsoft.org/XSLT/"><meta name="keywords" content="SQL, database, query, abstraction"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.Creator" content="Lutolf, M.L."><meta name="DC.Identifier" content="urn:ietf:rfc:0053"><meta name="DC.Date.Issued" scheme="ISO8601" content="2004-09"><meta name="DC.Description.Abstract" content="This RFC describes an implementation of structured queries through query abstraction, based on the ideas presented in rfc35."></head><body><table summary="header information" class="header" border="0" cellpadding="1" cellspacing="1"><tr><td class="header-l">Xaraya </td><td class="header-r">M.L. Lutolf </td></tr><tr><td class="header-l">Request for Comments: 0053 </td><td class="header-r">Xaraya Development Group </td></tr><tr><td class="header-l">Category: Standards Track </td><td class="header-r">September 2004 </td></tr></table><p class="title">
+    RFC-0053: Structured Queries in Xaraya</p><h1><a name="rfc.status" href="#rfc.status">Status of this Memo</a></h1><p>This document specifies an Xaraya standards track protocol for the Xaraya community, and requests discussion and suggestions for improvements. Please refer to the current edition of the “Xaraya Official Standards” (STD 1) for the standardization state and status of this protocol. Distribution of this memo is unlimited.</p><h1><a name="rfc.copyrightnotice" href="#rfc.copyrightnotice">Copyright Notice</a></h1><p>Copyright © The Digital Development Foundation (2004). All Rights Reserved.</p><h1 id="rfc.abstract"><a href="#rfc.abstract">Abstract</a></h1> <p><sup class="editingmark"><span>1</span> </sup>This RFC describes an implementation of structured queries through query abstraction, based on the ideas presented in <a href="http://www.xaraya.com/documentation/rfcs/rfc0035.html">rfc35</a>.</p> <hr class="noprint"><h1 class="np" id="rfc.toc"><a href="#rfc.toc">Table of Contents</a></h1><ul class="toc"><li class="tocline0">1.   <a href="#rfc.section.1">Introduction</a></li><li class="tocline0">2.   <a href="#rfc.section.2">Objectives and Limitations</a></li><li class="tocline0">3.   <a href="#rfc.section.3">Description</a></li><li class="tocline0">4.   <a href="#rfc.section.4">The xarQuery API</a><ul class="toc"><li class="tocline1">4.1   <a href="#rfc.section.4.1">Query Creation</a><ul class="toc"><li class="tocline1">4.1.1   <a href="#xarQuery">xarQuery([type[,table[,array([field1],[field2]..)]]])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.1.2   <a href="#open">open([connection])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.1.3   <a href="#close">close([connection])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.1.4   <a href="#openconnection">openconnection([connection])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li></ul></li><li class="tocline1">4.2   <a href="#rfc.section.4.2">Tables and Fields</a><ul class="toc"><li class="tocline1">4.2.1   <a href="#addfield">addfield(name[,value]) or addfield(fieldarray)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.2.2   <a href="#addfields">addfields(array([field1],[field2]..))</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.2.3   <a href="#addtable">addtable(name[,alias]) or addtable(tablearray)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.2.4   <a href="#addtables">addtables(array([table1],[table2]..))</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.2.5   <a href="#getfield">getfield(fieldname)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.2.6   <a href="#removefield">removefield(fieldname)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.2.7   <a href="#join">join(fieldname1,fieldname2)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.2.8   <a href="#settable">settable(name[,alias]) or settable(tablearray)</a></li></ul></li><li class="tocline1">4.3   <a href="#rfc.section.4.3">Conditions</a><ul class="toc"><li class="tocline1">4.3.1   <a href="#eq">eq(fieldname,value)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.3.2   <a href="#ge">ge(fieldname,value)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.3.3   <a href="#gt">gt(fieldname,value)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.3.4   <a href="#in">in(fieldname,valuearray)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.3.5   <a href="#le">le(fieldname,value)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.3.6   <a href="#like">like(fieldname,value)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.3.7   <a href="#lt">lt(fieldname,value)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.3.8   <a href="#ne">ne(fieldname,value)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li></ul></li><li class="tocline1">4.4   <a href="#rfc.section.4.4">Execution and output</a><ul class="toc"><li class="tocline1">4.4.1   <a href="#output">output()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.4.2   <a href="#qecho">qecho()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.4.3   <a href="#row">row([rowno])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.4.4   <a href="#run">run([statement][,flag])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.4.5   <a href="#tostring">tostring()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li></ul></li><li class="tocline1">4.5   <a href="#rfc.section.4.5">Miscellaneous</a><ul class="toc"><li class="tocline1">4.5.1   <a href="#addorder">addorder(fieldname[,direction])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.2   <a href="#clearconditions">clearconditions()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.3   <a href="#clearfield">clearfields(fieldname)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.4   <a href="#clearfields">clearfields()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.5   <a href="#getrows">getrows()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.6   <a href="#getrowstodo">getrowstodo()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.7   <a href="#getstartat">getstartat()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.8   <a href="#gettype">gettype()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.9   <a href="#nolimits">nolimits()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.10   <a href="#setorder">setorder(fieldname[,direction])</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.11   <a href="#setrowstodo">setrowstodo(rowno)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.12   <a href="#setstartat">setstartat(rowno)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.13   <a href="#settype">settype(type)</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li><li class="tocline1">4.5.14   <a href="#uselimits">uselimits()</a><ul class="toc"><li class="tocline2"><li class="tocline2"></ul></li></ul></li><li class="tocline1">4.6   <a href="#rfc.section.4.6">Examples</a></li></ul></li><li class="tocline0"><a href="#rfc.authors">Author's Address</a></li><li class="tocline0">A.   <a href="#rfc.section.A">Example appendix</a></li><li class="tocline0"><a href="#rfc.ipr">Intellectual Property and Copyright Statements</a></li></ul><hr class="noprint"><h1 id="rfc.section.1" class="np"><a href="#rfc.section.1">1.</a> Introduction</h1><p id="rfc.section.1.p.1"><sup class="editingmark"><span>2</span> </sup>Structured queries are a way of making the Query Abastraction has been made necessary to give us the hability to generate efficient SQL queries which are portable across all our Database Pool. It will provide us a way to create queries without any preocupations about the underlying storage system.</p><p id="rfc.section.1.p.2"><sup class="editingmark"><span>3</span> </sup>Typical life cycle of a query: <pre>
+    Assembly Phase:
+    
+        - define the type of query (SELECT, INSERT, etc.)
+        - define the tables
+        - define the fields involved
+        - define conditions and filters
+        - how is the data ordered and presented (for SELECTS)
+        
+    ------------------------------------------------------------------------
+    
+    Execution Phase:
+    
+        - run the query               communicate with the database
+        
+    ------------------------------------------------------------------------
+
+    Output Phase:
+    
+        - collect the output
+        - rework as necessary (add field names, do security checks, etc.)
+        - send to output templates or
+        - send to another application for further processing
+        </pre> </p><p id="rfc.section.1.p.3"><sup class="editingmark"><span>4</span> </sup>[N.B.: Xaraya uses adodb to communicate with the underlying database(s). The structured query does this at one specific point (class method), making it relatively simple to adjust should the database layer change.]</p><p id="rfc.section.1.p.4"><sup class="editingmark"><span>5</span> </sup>Structured queries are essentially a convenience mechanism, which allows Xaraya to work with database queries in a more flexible and dynamic way in a number of areas: <p id="rfc.section.1.p.1"><sup class="editingmark"><span>6</span> </sup> <em>Defaults</em>  </p><ul><li>Standard database connections are automatically handled as required.</li><li>If field alias names are used, these are automatically returned in the output.</li><li>If no fields of a table are explicitly requested, all the fields of the table are returned in the output with the field names as defined in the database table.</li><li>For queries using LIMIT, the total number of records without the LIMIT clause can be recalled in the output.</li><li>Binding variables are automatically used in queries for greater performance under some databases.</li><li>Enhancements to query manipulation, inasmuch as they don't come adodb itself, can be made through a single point, rather than having to go through the entire codebase and change each single query.</li></ul>  <p id="rfc.section.1.p.2"><sup class="editingmark"><span>13</span> </sup> <em>Dynamic Queries</em>  </p><ul><li>Records to be retrieved and starting point can be easily specified for queries that show only a subset of records on a single page (pager mechanism).</li><li>Using simple if-statements fields and conditions can be easily added or removed. This is useful in pages that create reports based on a numer of alternative criteria. The members list page in the roles module is one example of this.</li><li>Query types can be changed on the fly. As an example, using structured queries in object creation in the roles module, you can start with a SELECT query to check if the object already exists, then turn the same query into an INSERT or UPDATE depending on the result.</li></ul>  <p id="rfc.section.1.p.3"><sup class="editingmark"><span>17</span> </sup> <em>Storage and Retrieval</em>  </p><ul><li>Structured queries can be easily passed from one page to the next, and modified on the fly. One example is the messaging page in the roles module, which can be passed a query (of a set of users) from the users view page, but will then modify that query according to new user input.</li><li>Queries can be serialized and stored for later retrieval, for instance in a session variable. This makes it possible for a user to maintain certain "current items" as he/she moves through a site. In a report-heavy module such as an accounting package, a user can define his/her own custom reports that can be easily modified on the fly.</li></ul>  <p id="rfc.section.1.p.4"><sup class="editingmark"><span>20</span> </sup> <em>Query Algebra</em>  </p><ul><li>Having structured queries that can be passed as variables and manipulated through a well defined API opens the door to combining such queries in various ways. A "query algebra" can be defined on the basis of set operations (intersection, union, difference etc.). .</li><li>One simple application of this would be to represent INSERTS, UPDATES and DELETES through a union result of combining several structured queries. Disparate tables can then be updated by applying the result query in one command.</li><li>Another possible application is the creation of generalized DD-like structures that allow for adding extra data properties, say in the roles tree, that depend on the instance in question and are not the same for all roles.</li></ul> </p><hr class="noprint"><h1 id="rfc.section.2" class="np"><a href="#rfc.section.2">2.</a> Objectives and Limitations</h1><p id="rfc.section.2.p.1"><sup class="editingmark"><span>24</span> </sup>The objective in implementing structured queries is to make query manipulation more flexible and dynamic, while not making the API to do so more complicated than what is currently used, i.e. concatenated strings.</p><p id="rfc.section.2.p.2"><sup class="editingmark"><span>25</span> </sup>This means we are not interested in creating a complete query manipulation language per se. The implementation currently does not support CREATE clauses for instzance, although it can be extended to do so</p><hr class="noprint"><h1 id="rfc.section.3" class="np"><a href="#rfc.section.3">3.</a> Description</h1><p id="rfc.section.3.p.1"><sup class="editingmark"><span>26</span> </sup>Structured queries are implemented using the <em>xarQuery</em> class. The implementation chosen purposely works with only this single class, which represents a structured query object. All manipulation of the query is performed using this class's methods and properties.</p><p id="rfc.section.3.p.2"><sup class="editingmark"><span>27</span> </sup>A simple example of a structured query: <pre>
+    Assembly Phase:
+    
+        $q = new xarQuery([type],[table],[fields]);     Set the query up
+        
+        $q-&gt;addtable(...);                              Add more tables
+        
+        $q-&gt;addfield(...);                              Add more fields
+        
+        $q-&gt;eq(...);                                    Add an EQ clause
+        
+    ------------------------------------------------------------------------
+    
+    Execution Phase:
+    
+        $q-&gt;run();                                      Run the query
+        
+           or 
+        
+        if (!$q-&gt;run()) return;                         Run and return an exception of failed
+        
+    ------------------------------------------------------------------------
+
+    Output Phase:
+    
+        $data['rows'] = $q-&gt;output();                   Send the output to a template
+        
+           or
+        
+        $myobject = new Object($q-&gt;output());           Use the output to create an object
+
+           or
+           
+        foreach ($q-&gt;output() as $key =&gt; $value) {      Use the output in a loop
+            ....
+        }
+        
+        </pre> </p><ul><li>The first line of any structured query must be new xarQuery() in order for a query to be created.</li><li>By convention the query object is called $q ($q1, $q2..if there are more), but any name that PHP will accept as an object name is possible.</li><li>Other than the first line, the lines in the assemply phase do not need to be in any particular order.</li><li>The $q-&gt;run(); line creates the final query statement and sends it to the database. The query object then receives the results of the query. In the case of SELECTS this is the recordset returned from the database.</li><li>The expression $q-&gt;output(); creates an associative 2-dimensional array of the records found, where in each row the key of an element is the field name and the value is the contents of the field. An empty result is reurned as an empty array..</li></ul><hr class="noprint"><h1 id="rfc.section.4" class="np"><a href="#rfc.section.4">4.</a> The xarQuery API</h1><p id="rfc.section.4.p.1"><sup class="editingmark"><span>33</span> </sup>Example: Recalling a user's data from the database. The data of the user with the uname $this-&gt;uname is returned as an array.</p><pre>
+        $q = new xarQuery('SELECT',$this-&gt;rolestable);
+        $q-&gt;eq('xar_uname',$this-&gt;uname);
+        if (!$q-&gt;run()) return;
+        $foo = $q-&gt;output();      
+      </pre><p id="rfc.section.4.p.2"><sup class="editingmark"><span>34</span> </sup>The syntax of the class call is</p><pre>
+        $q = new xarQuery('SELECT'|'INSERT'|'UPDATE'|'DELETE',
+                          {array of query tables},
+                          {array of fields}
+        );
+      </pre><p id="rfc.section.4.p.3"><sup class="editingmark"><span>35</span> </sup>The class methods (to be completed):</p><h2 id="rfc.section.4.1"><a href="#rfc.section.4.1">4.1</a> Query Creation</h2><h3 id="rfc.section.4.1.1"><a href="#rfc.section.4.1.1">4.1.1</a> <a name="xarQuery" href="#xarQuery">xarQuery([type[,table[,array([field1],[field2]..)]]])</a></h3><p id="rfc.section.4.1.1.p.1"><sup class="editingmark"><span>36</span> </sup>With the constructor method xarQuery() we can create a new structured query object that subsequently be elaborated on by the objects methods.</p><p id="rfc.section.4.1.1.p.2"><sup class="editingmark"><span>37</span> </sup>In general the constructor will include only the type parameter, which defines the type of query created (SELECT, UPDATE etc.). The table and fields parameters are used as a shorthand for simple SELECT queries.</p><h4 id="rfc.section.4.1.1.1"><a href="#rfc.section.4.1.1.1">4.1.1.1</a> Parameters</h4><p id="rfc.section.4.1.1.1.p.1"><sup class="editingmark"><span>38</span> </sup> </p><dl><dd style="margin-top: .5em"><em>type</em>  <p id="rfc.section.4.1.1.1.p.1"><sup class="editingmark"><span>40</span> </sup>String whose value can be SELECT, UPDATE, INSERT or DELETE. The default is SELECT.</p> </dd><dd style="margin-top: .5em"><em>table</em>  <p id="rfc.section.4.1.1.1.p.1"><sup class="editingmark"><span>42</span> </sup>String representing a database table name.</p> </dd><dd style="margin-top: .5em"><em>array([field1],[field2]..)</em>  <p id="rfc.section.4.1.1.1.p.1"><sup class="editingmark"><span>44</span> </sup>An array of database fields as strings or arrays. If [fieldx] is a string, it must correspond to a database field that is uniquely identified, such as "mytable.foo1".</p>  <p id="rfc.section.4.1.1.1.p.2"><sup class="editingmark"><span>45</span> </sup>If [fieldx] is an array, it can have the form described in the <a href="#addfields">addfields()</a> method.</p>  <p id="rfc.section.4.1.1.1.p.3"><sup class="editingmark"><span>46</span> </sup>Note that in the case of a single database field, this parameter can also be a string representing the field's name.</p> </dd></dl><h4 id="rfc.section.4.1.1.2"><a href="#rfc.section.4.1.1.2">4.1.1.2</a> Syntax examples</h4><p id="rfc.section.4.1.1.2.p.1"><sup class="editingmark"><span>47</span> </sup> <pre>
+$q = new xarQuery();                      // creates an empty query object
+
+$q = new xarQuery('INSERT');              // creates a query object of type INSERT
+
+$q = new xarQuery('SELECT','xar_roles');  // creates a query object on the roles table
+
+$q = new xarQuery('SELECT','xar_roles','xar_name');  
+                                          // adds a single field to the constructor
+
+$q = new xarQuery('SELECT','xar_roles',array('xar_uid','xar_name'));  
+                                          // adds a two fields to the constructor
+        </pre> </p><p id="rfc.section.4.1.1.2.p.2"><sup class="editingmark"><span>48</span> </sup>A longer way of writing the last example would be: <pre>
+$q = new xarQuery('SELECT');
+$q-&gt;addtable('xar_roles');
+$q-&gt;addfield('xar_uid');
+$q-&gt;addfield('xar_name');
+        </pre> </p><h3 id="rfc.section.4.1.2"><a href="#rfc.section.4.1.2">4.1.2</a> <a name="open" href="#open">open([connection])</a></h3><p id="rfc.section.4.1.2.p.1"><sup class="editingmark"><span>49</span> </sup>The open() method opens a database connection. In adodb it is equivalent to <pre>
+$this-&gt;dbconn = xarDBGetConn();
+        </pre> </p><p id="rfc.section.4.1.2.p.2"><sup class="editingmark"><span>50</span> </sup>The database connection is created in the <a href="#xarQuery">xarQuery()</a> constructor method. This method is used after unserializing a stored query and before running it.</p><h4 id="rfc.section.4.1.2.1"><a href="#rfc.section.4.1.2.1">4.1.2.1</a> Parameters</h4><p id="rfc.section.4.1.2.1.p.1"><sup class="editingmark"><span>51</span> </sup> </p><dl><dd style="margin-top: .5em"><em>connection</em> (to be implemented) <p id="rfc.section.4.1.2.1.p.1"><sup class="editingmark"><span>53</span> </sup>The connection to be opened. If the connection already exists it is opened. If it does not exist it is created.</p> </dd></dl><h4 id="rfc.section.4.1.2.2"><a href="#rfc.section.4.1.2.2">4.1.2.2</a> Syntax examples</h4><p id="rfc.section.4.1.2.2.p.1"><sup class="editingmark"><span>54</span> </sup> <pre>
+$q = unserialize(xarSessionGetVar('foo'));
+$q-&gt;open();                 
+$q-&gt;run();              
+        </pre> </p><h3 id="rfc.section.4.1.3"><a href="#rfc.section.4.1.3">4.1.3</a> <a name="close" href="#close">close([connection])</a></h3><p id="rfc.section.4.1.3.p.1"><sup class="editingmark"><span>55</span> </sup>The close() method closes a database connection.</p><h4 id="rfc.section.4.1.3.1"><a href="#rfc.section.4.1.3.1">4.1.3.1</a> Parameters</h4><p id="rfc.section.4.1.3.1.p.1"><sup class="editingmark"><span>56</span> </sup> </p><dl><dd style="margin-top: .5em"><em>connection</em> (to be implemented) <p id="rfc.section.4.1.3.1.p.1"><sup class="editingmark"><span>58</span> </sup>The connection to be closed</p> </dd></dl><h4 id="rfc.section.4.1.3.2"><a href="#rfc.section.4.1.3.2">4.1.3.2</a> Syntax examples</h4><p id="rfc.section.4.1.3.2.p.1"><sup class="editingmark"><span>59</span> </sup> <pre>
+$q-&gt;close();                 
+        </pre> </p><h3 id="rfc.section.4.1.4"><a href="#rfc.section.4.1.4">4.1.4</a> <a name="openconnection" href="#openconnection">openconnection([connection])</a></h3><p id="rfc.section.4.1.4.p.1"><sup class="editingmark"><span>60</span> </sup>The openconnection() method closes a database connection.</p><h4 id="rfc.section.4.1.4.1"><a href="#rfc.section.4.1.4.1">4.1.4.1</a> Parameters</h4><p id="rfc.section.4.1.4.1.p.1"><sup class="editingmark"><span>61</span> </sup> </p><dl><dd style="margin-top: .5em"><em>connection</em> (to be implemented) <p id="rfc.section.4.1.4.1.p.1"><sup class="editingmark"><span>63</span> </sup>The connection to be closed</p> </dd></dl><h4 id="rfc.section.4.1.4.2"><a href="#rfc.section.4.1.4.2">4.1.4.2</a> Syntax examples</h4><p id="rfc.section.4.1.4.2.p.1"><sup class="editingmark"><span>64</span> </sup> <pre>
+$q-&gt;close();                 
+        </pre> </p><h2 id="rfc.section.4.2"><a href="#rfc.section.4.2">4.2</a> Tables and Fields</h2><h3 id="rfc.section.4.2.1"><a href="#rfc.section.4.2.1">4.2.1</a> <a name="addfield" href="#addfield">addfield(name[,value]) or addfield(fieldarray)</a></h3><p id="rfc.section.4.2.1.p.1"><sup class="editingmark"><span>65</span> </sup>The addfield() method adds a single field to the current query. This method is used as a shorthand for adding fields to a SELECT query. For SELECT queries it is also possible to use the <a href="#addfields">addfields()</a> method.</p><h4 id="rfc.section.4.2.1.1"><a href="#rfc.section.4.2.1.1">4.2.1.1</a> Parameters</h4><p id="rfc.section.4.2.1.1.p.1"><sup class="editingmark"><span>66</span> </sup> </p><dl><dd style="margin-top: .5em"><em>name</em>  <p id="rfc.section.4.2.1.1.p.1"><sup class="editingmark"><span>68</span> </sup>A string representing the name of a database field to be added to the query. The parameter can have the form "foo AS bar", where bar is the <em>alias</em> of the field foo. If the alias is given it will be used when generating output with the <a href="#output">output()</a> method. Only SELECT queries use the alias.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.2.1.1.p.1"><sup class="editingmark"><span>70</span> </sup>The value to be assigned to the field. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type. The value is used for UPDATE and INSERT queries. Queries of the type SELECT or DELETE ignore it</p> </dd><dd style="margin-top: .5em"><em>fieldarray</em>  <p id="rfc.section.4.2.1.1.p.1"><sup class="editingmark"><span>72</span> </sup>An array representing the database field to be added to the query. It has the general form:</p>  <pre>
+array('name'=&gt;'mytable.foo1'[,'value'=&gt;'bar'[,'alias'=&gt;'foobar']])
+        </pre>  <p id="rfc.section.4.2.1.1.p.2"><sup class="editingmark"><span>73</span> </sup>As noted above, the value is only used by INSERTS and UPDATES, while the alias is only used by SELECTS.</p> </dd></dl><h4 id="rfc.section.4.2.1.2"><a href="#rfc.section.4.2.1.2">4.2.1.2</a> Syntax examples</h4><p id="rfc.section.4.2.1.2.p.1"><sup class="editingmark"><span>74</span> </sup> <pre>
+$q = new xarQuery('INSERT','xar_roles');
+$q-&gt;addfield('xar_name','Sharon Stone');  
+$q-&gt;addfield('xar_uname','moviestar');  
+$q-&gt;qecho();
+
+displays
+
+INSERT INTO xar_roles (xar_name, xar_uname) VALUES ('Sharon Stone', 'moviestar')
+        </pre>  <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;addfield('xar_uname');  
+$q-&gt;eq('xar_name','Sharon Stone');  
+$q-&gt;run();
+
+$row = $q-&gt;row();
+echo $row['uname'];
+
+displays
+
+moviestar
+        </pre> </p><h3 id="rfc.section.4.2.2"><a href="#rfc.section.4.2.2">4.2.2</a> <a name="addfields" href="#addfields">addfields(array([field1],[field2]..))</a></h3><p id="rfc.section.4.2.2.p.1"><sup class="editingmark"><span>75</span> </sup>The addfields() method adds an array of fields to the current query. This method is used as a shorthand for adding fields to a SELECT query. For other query types it is better to use the <a href="#addfield">addfield()</a> method.</p><h4 id="rfc.section.4.2.2.1"><a href="#rfc.section.4.2.2.1">4.2.2.1</a> Parameters</h4><p id="rfc.section.4.2.2.1.p.1"><sup class="editingmark"><span>76</span> </sup> </p><dl><dd style="margin-top: .5em"><em>array([field1],[field2]..)</em>  <p id="rfc.section.4.2.2.1.p.1"><sup class="editingmark"><span>78</span> </sup>An array of database fields as strings or arrays. If [fieldx] is a string, it must correspond to a database field that is uniquely identified, such as "mytable.foo1".</p>  <p id="rfc.section.4.2.2.1.p.2"><sup class="editingmark"><span>79</span> </sup>If [fieldx] is an array, it can have the form</p>  <pre>
+array('name'=&gt;'mytable.foo1'[,'value'=&gt;'bar'[,'alias'=&gt;'foobar']])
+        </pre>  <p id="rfc.section.4.2.2.1.p.3"><sup class="editingmark"><span>80</span> </sup>See the <a href="#addfield">addfield()</a> method for details.</p> </dd></dl><h4 id="rfc.section.4.2.2.2"><a href="#rfc.section.4.2.2.2">4.2.2.2</a> Syntax examples</h4><p id="rfc.section.4.2.2.2.p.1"><sup class="editingmark"><span>81</span> </sup> <pre>
+$q = new xarQuery('SELECT','mytable');
+$q-&gt;addfields(array('foo1','foo2','foo3'));  
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.2.3"><a href="#rfc.section.4.2.3">4.2.3</a> <a name="addtable" href="#addtable">addtable(name[,alias]) or addtable(tablearray)</a></h3><p id="rfc.section.4.2.3.p.1"><sup class="editingmark"><span>82</span> </sup>The addtable() method adds a single table to the current query. This method is used as a shorthand for adding tables to a SELECT query. For a shorthand notation to add tables to a SELECT query, you can also use the <a href="#addtables">addtables()</a> method.</p><h4 id="rfc.section.4.2.3.1"><a href="#rfc.section.4.2.3.1">4.2.3.1</a> Parameters</h4><p id="rfc.section.4.2.3.1.p.1"><sup class="editingmark"><span>83</span> </sup> </p><dl><dd style="margin-top: .5em"><em>name</em>  <p id="rfc.section.4.2.3.1.p.1"><sup class="editingmark"><span>85</span> </sup>A string representing the name of a database table. The name can have the form "foo bar" where bar is the <em>alias</em> of foo. Aliases are used to help differentiate between fields of the same name in different tables.</p> </dd><dd style="margin-top: .5em"><em>alias</em>  <p id="rfc.section.4.2.3.1.p.1"><sup class="editingmark"><span>87</span> </sup>A string representing the alias of a database table.</p> </dd><dd style="margin-top: .5em"><em>tablearray</em>  <p id="rfc.section.4.2.3.1.p.1"><sup class="editingmark"><span>89</span> </sup>An array representing the name of a database table. The array has the form:</p>  <pre>
+array('name'=&gt;'mytable'[,'alias'=&gt;'tablealias'])
+        </pre> The name and alias correspond to the form "foo bar" given in the previous point.</dd></dl><h4 id="rfc.section.4.2.3.2"><a href="#rfc.section.4.2.3.2">4.2.3.2</a> Syntax examples</h4><p id="rfc.section.4.2.3.2.p.1"><sup class="editingmark"><span>90</span> </sup>The following example selects the uids of all the groups the user Sharon Stone is a member of. Note the alternate syntaxes in the two addtable() methods. <pre>
+$q = new xarQuery('SELECT',);
+$q-&gt;addfield('r.xar_parentid');
+$q-&gt;addtable('xar_roles','r');
+$q-&gt;addtable('xar_rolemembers rm');
+$q-&gt;join('r.xar_uid','rm.xar_uid');
+$q-&gt;eq('xar_name','Sharon Stone');  
+$q-&gt;qecho();
+
+displays
+
+SELECT r.xar_parentid FROM xar_roles r, xar_rolemembers rm 
+WHERE r.xar_uid = rm.xar_uid AND xar_name = 'Sharon Stone'
+        </pre> </p><h3 id="rfc.section.4.2.4"><a href="#rfc.section.4.2.4">4.2.4</a> <a name="addtables" href="#addtables">addtables(array([table1],[table2]..))</a></h3><p id="rfc.section.4.2.4.p.1"><sup class="editingmark"><span>91</span> </sup>The addtables() method adds an array of tables to the current query. This method is used as a shorthand for adding tables to a SELECT query. For other query types, and also for more complicated SELECTs, it is better to use the <a href="#addtable">addtable()</a> method.</p><h4 id="rfc.section.4.2.4.1"><a href="#rfc.section.4.2.4.1">4.2.4.1</a> Parameters</h4><p id="rfc.section.4.2.4.1.p.1"><sup class="editingmark"><span>92</span> </sup> </p><dl><dd style="margin-top: .5em"><em>array([table1],[table2]..)</em>  <p id="rfc.section.4.2.4.1.p.1"><sup class="editingmark"><span>94</span> </sup>An array of database tables as strings or an array. If [tablex] is a string, it must correspond to a database table.</p>  <p id="rfc.section.4.2.4.1.p.2"><sup class="editingmark"><span>95</span> </sup>If [tablex] is an array, it can have the form</p>  <pre>
+array('name'=&gt;'mytable'[,'alias'=&gt;'tablealias'])
+        </pre>  <p id="rfc.section.4.2.4.1.p.3"><sup class="editingmark"><span>96</span> </sup>See the <a href="#addtable">addtable()</a> method for details.</p> </dd></dl><h4 id="rfc.section.4.2.4.2"><a href="#rfc.section.4.2.4.2">4.2.4.2</a> Syntax examples</h4><p id="rfc.section.4.2.4.2.p.1"><sup class="editingmark"><span>97</span> </sup> <pre>
+...
+$q-&gt;addtables(array('table1','table2','table3'));  
+...
+        </pre> </p><h3 id="rfc.section.4.2.5"><a href="#rfc.section.4.2.5">4.2.5</a> <a name="getfield" href="#getfield">getfield(fieldname)</a></h3><p id="rfc.section.4.2.5.p.1"><sup class="editingmark"><span>98</span> </sup>The getfield() method returns a field in a query or NULL if the field does not exist.</p><h4 id="rfc.section.4.2.5.1"><a href="#rfc.section.4.2.5.1">4.2.5.1</a> Parameters</h4><p id="rfc.section.4.2.5.1.p.1"><sup class="editingmark"><span>99</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.2.5.1.p.1"><sup class="editingmark"><span>101</span> </sup>A string representing the name or alias of a field in the query.</p> </dd></dl><h4 id="rfc.section.4.2.5.2"><a href="#rfc.section.4.2.5.2">4.2.5.2</a> Syntax examples</h4><p id="rfc.section.4.2.5.2.p.1"><sup class="editingmark"><span>102</span> </sup> <pre>
+...
+$q-&gt;getfield('foo');  
+...
+        </pre> </p><h3 id="rfc.section.4.2.6"><a href="#rfc.section.4.2.6">4.2.6</a> <a name="removefield" href="#removefield">removefield(fieldname)</a></h3><p id="rfc.section.4.2.6.p.1"><sup class="editingmark"><span>103</span> </sup>The removefield() method removes a field from a query or does nothing if the field does not exist.</p><h4 id="rfc.section.4.2.6.1"><a href="#rfc.section.4.2.6.1">4.2.6.1</a> Parameters</h4><p id="rfc.section.4.2.6.1.p.1"><sup class="editingmark"><span>104</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.2.6.1.p.1"><sup class="editingmark"><span>106</span> </sup>A string representing the name or alias of a field in the query.</p> </dd></dl><h4 id="rfc.section.4.2.6.2"><a href="#rfc.section.4.2.6.2">4.2.6.2</a> Syntax examples</h4><p id="rfc.section.4.2.6.2.p.1"><sup class="editingmark"><span>107</span> </sup> <pre>
+...
+$q-&gt;removefield('foo');  
+...
+        </pre> </p><h3 id="rfc.section.4.2.7"><a href="#rfc.section.4.2.7">4.2.7</a> <a name="join" href="#join">join(fieldname1,fieldname2)</a></h3><p id="rfc.section.4.2.7.p.1"><sup class="editingmark"><span>108</span> </sup>The join() method removes a field from a query or does nothing if the field does not exist.</p><h4 id="rfc.section.4.2.7.1"><a href="#rfc.section.4.2.7.1">4.2.7.1</a> Parameters</h4><p id="rfc.section.4.2.7.1.p.1"><sup class="editingmark"><span>109</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname1, fieldname2</em>  <p id="rfc.section.4.2.7.1.p.1"><sup class="editingmark"><span>111</span> </sup>Strings representing the name or alias of fields in two tables in the query that will be joined.</p> </dd></dl><h4 id="rfc.section.4.2.7.2"><a href="#rfc.section.4.2.7.2">4.2.7.2</a> Syntax examples</h4><p id="rfc.section.4.2.7.2.p.1"><sup class="editingmark"><span>112</span> </sup>The following example selects the uids of all the groups the user Sharon Stone is a member of: <pre>
+$q = new xarQuery('SELECT',);
+$q-&gt;addfield('r.xar_parentid');
+$q-&gt;addtable('xar_roles','r');
+$q-&gt;addtable('xar_rolemembers rm');
+$q-&gt;join('r.xar_uid','rm.xar_uid');
+$q-&gt;eq('xar_name','Sharon Stone');  
+$q-&gt;qecho();
+
+displays
+
+SELECT r.xar_parentid FROM xar_roles r, xar_rolemembers rm 
+WHERE r.xar_uid = rm.xar_uid AND xar_name = 'Sharon Stone'
+        </pre> </p><h3 id="rfc.section.4.2.8"><a href="#rfc.section.4.2.8">4.2.8</a> <a name="settable" href="#settable">settable(name[,alias]) or settable(tablearray)</a></h3><p id="rfc.section.4.2.8.p.1"><sup class="editingmark"><span>113</span> </sup>The settable() method is a convenience method that clears all the query's current tables and adds a single table. It is an application of the cleartables() method followed by the addtable() method. See the <a href="#addtable">addtable()</a> method for details on the syntax.</p><h2 id="rfc.section.4.3"><a href="#rfc.section.4.3">4.3</a> Conditions</h2><h3 id="rfc.section.4.3.1"><a href="#rfc.section.4.3.1">4.3.1</a> <a name="eq" href="#eq">eq(fieldname,value)</a></h3><p id="rfc.section.4.3.1.p.1"><sup class="editingmark"><span>114</span> </sup>The eq() method adds an EQUALS condition to a query.</p><h4 id="rfc.section.4.3.1.1"><a href="#rfc.section.4.3.1.1">4.3.1.1</a> Parameters</h4><p id="rfc.section.4.3.1.1.p.1"><sup class="editingmark"><span>115</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.1.1.p.1"><sup class="editingmark"><span>117</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.3.1.1.p.1"><sup class="editingmark"><span>119</span> </sup>The value to be assigned to the field as a condition. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p> </dd></dl><h4 id="rfc.section.4.3.1.2"><a href="#rfc.section.4.3.1.2">4.3.1.2</a> Syntax examples</h4><p id="rfc.section.4.3.1.2.p.1"><sup class="editingmark"><span>120</span> </sup>The following example returns a record from the roles table corresponding to the current user. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_uid', xarSessionGetVar('uid'));
+$q-&gt;run();
+        </pre> </p><p id="rfc.section.4.3.1.2.p.2"><sup class="editingmark"><span>121</span> </sup>The following example returns all records from the roles table that represent groups. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_type', 1);
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.3.2"><a href="#rfc.section.4.3.2">4.3.2</a> <a name="ge" href="#ge">ge(fieldname,value)</a></h3><p id="rfc.section.4.3.2.p.1"><sup class="editingmark"><span>122</span> </sup>The ge() method adds a GREATER THAN condition to a query.</p><h4 id="rfc.section.4.3.2.1"><a href="#rfc.section.4.3.2.1">4.3.2.1</a> Parameters</h4><p id="rfc.section.4.3.2.1.p.1"><sup class="editingmark"><span>123</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.2.1.p.1"><sup class="editingmark"><span>125</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.3.2.1.p.1"><sup class="editingmark"><span>127</span> </sup>The value to be assigned to the field as a condition. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p> </dd></dl><h4 id="rfc.section.4.3.2.2"><a href="#rfc.section.4.3.2.2">4.3.2.2</a> Syntax examples</h4><p id="rfc.section.4.3.2.2.p.1"><sup class="editingmark"><span>128</span> </sup>The following example returns all records from the privileges table that represent READ access or higher. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;ge('xar_level', 200);
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.3.3"><a href="#rfc.section.4.3.3">4.3.3</a> <a name="gt" href="#gt">gt(fieldname,value)</a></h3><p id="rfc.section.4.3.3.p.1"><sup class="editingmark"><span>129</span> </sup>The gt() method adds a GREATER THAN condition to a query.</p><h4 id="rfc.section.4.3.3.1"><a href="#rfc.section.4.3.3.1">4.3.3.1</a> Parameters</h4><p id="rfc.section.4.3.3.1.p.1"><sup class="editingmark"><span>130</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.3.1.p.1"><sup class="editingmark"><span>132</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.3.3.1.p.1"><sup class="editingmark"><span>134</span> </sup>The value to be assigned to the field as a condition. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p> </dd></dl><h4 id="rfc.section.4.3.3.2"><a href="#rfc.section.4.3.3.2">4.3.3.2</a> Syntax examples</h4><p id="rfc.section.4.3.3.2.p.1"><sup class="editingmark"><span>135</span> </sup>The following example returns all records from the privileges table that represent READ access or higher. Same result as the example in <a href="#ge">ge()</a>. <pre>
+$q = new xarQuery('SELECT','xar_privileges');
+$q-&gt;gt('xar_level', 100);
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.3.4"><a href="#rfc.section.4.3.4">4.3.4</a> <a name="in" href="#in">in(fieldname,valuearray)</a></h3><p id="rfc.section.4.3.4.p.1"><sup class="editingmark"><span>136</span> </sup>The in() method adds an IN condition to a query.</p><h4 id="rfc.section.4.3.4.1"><a href="#rfc.section.4.3.4.1">4.3.4.1</a> Parameters</h4><p id="rfc.section.4.3.4.1.p.1"><sup class="editingmark"><span>137</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.4.1.p.1"><sup class="editingmark"><span>139</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>valuearray</em>  <p id="rfc.section.4.3.4.1.p.1"><sup class="editingmark"><span>141</span> </sup>An array of values to be compared to the field as a condition. The values must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p> </dd></dl><h4 id="rfc.section.4.3.4.2"><a href="#rfc.section.4.3.4.2">4.3.4.2</a> Syntax examples</h4><p id="rfc.section.4.3.4.2.p.1"><sup class="editingmark"><span>142</span> </sup>The following example returns the records from the roles table corresponding to users that are not validated or pending approval: <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_type', 0);
+$q-&gt;in('xar_state', array(ROLES_STATE_NOTVALIDATED,ROLES_STATE_PENDING));
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.3.5"><a href="#rfc.section.4.3.5">4.3.5</a> <a name="le" href="#le">le(fieldname,value)</a></h3><p id="rfc.section.4.3.5.p.1"><sup class="editingmark"><span>143</span> </sup>The le() method adds a LESS THAN OR EQUAL condition to a query.</p><h4 id="rfc.section.4.3.5.1"><a href="#rfc.section.4.3.5.1">4.3.5.1</a> Parameters</h4><p id="rfc.section.4.3.5.1.p.1"><sup class="editingmark"><span>144</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.5.1.p.1"><sup class="editingmark"><span>146</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.3.5.1.p.1"><sup class="editingmark"><span>148</span> </sup>The value to be assigned to the field as a condition. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p> </dd></dl><h4 id="rfc.section.4.3.5.2"><a href="#rfc.section.4.3.5.2">4.3.5.2</a> Syntax examples</h4><p id="rfc.section.4.3.5.2.p.1"><sup class="editingmark"><span>149</span> </sup>The following example returns all records from the roles table that represent users that are deleted, inactive or not validated. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;le('xar_state', ROLES_STATE_NOTVALIDATED);
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.3.6"><a href="#rfc.section.4.3.6">4.3.6</a> <a name="like" href="#like">like(fieldname,value)</a></h3><p id="rfc.section.4.3.6.p.1"><sup class="editingmark"><span>150</span> </sup>The like() method adds a LIKE condition to a query. This condition is used to create simple conditions based on comparisons for string fields.</p><h4 id="rfc.section.4.3.6.1"><a href="#rfc.section.4.3.6.1">4.3.6.1</a> Parameters</h4><p id="rfc.section.4.3.6.1.p.1"><sup class="editingmark"><span>151</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.6.1.p.1"><sup class="editingmark"><span>153</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.3.6.1.p.1"><sup class="editingmark"><span>155</span> </sup>The value to be assigned to the field as a condition. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p>  <p id="rfc.section.4.3.6.1.p.2"><sup class="editingmark"><span>156</span> </sup>Adding the % character to the value turns it into a wild card, as shown in the example below.</p> </dd></dl><h4 id="rfc.section.4.3.6.2"><a href="#rfc.section.4.3.6.2">4.3.6.2</a> Syntax examples</h4><p id="rfc.section.4.3.6.2.p.1"><sup class="editingmark"><span>157</span> </sup>The following example returns all records from the roles table that represent roles whose name begin with "John". <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;like('xar_name', 'John%');
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.3.7"><a href="#rfc.section.4.3.7">4.3.7</a> <a name="lt" href="#lt">lt(fieldname,value)</a></h3><p id="rfc.section.4.3.7.p.1"><sup class="editingmark"><span>158</span> </sup>The lt() method adds a LESS THAN condition to a query.</p><h4 id="rfc.section.4.3.7.1"><a href="#rfc.section.4.3.7.1">4.3.7.1</a> Parameters</h4><p id="rfc.section.4.3.7.1.p.1"><sup class="editingmark"><span>159</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.7.1.p.1"><sup class="editingmark"><span>161</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.3.7.1.p.1"><sup class="editingmark"><span>163</span> </sup>The value to be assigned to the field as a condition. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p> </dd></dl><h4 id="rfc.section.4.3.7.2"><a href="#rfc.section.4.3.7.2">4.3.7.2</a> Syntax examples</h4><p id="rfc.section.4.3.7.2.p.1"><sup class="editingmark"><span>164</span> </sup>The following example returns all records from the roles table with a uid less than 5. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;lt('xar_xaruid', 5);
+$q-&gt;run();
+        </pre> </p><h3 id="rfc.section.4.3.8"><a href="#rfc.section.4.3.8">4.3.8</a> <a name="ne" href="#ne">ne(fieldname,value)</a></h3><p id="rfc.section.4.3.8.p.1"><sup class="editingmark"><span>165</span> </sup>The ne() method adds an NOT EQUALS condition to a query.</p><h4 id="rfc.section.4.3.8.1"><a href="#rfc.section.4.3.8.1">4.3.8.1</a> Parameters</h4><p id="rfc.section.4.3.8.1.p.1"><sup class="editingmark"><span>166</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.3.8.1.p.1"><sup class="editingmark"><span>168</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>value</em>  <p id="rfc.section.4.3.8.1.p.1"><sup class="editingmark"><span>170</span> </sup>The value to be assigned to the field as a condition. The value must correspond to the field type in the database, or to a type that PHP can convert to the field type.</p> </dd></dl><h4 id="rfc.section.4.3.8.2"><a href="#rfc.section.4.3.8.2">4.3.8.2</a> Syntax examples</h4><p id="rfc.section.4.3.8.2.p.1"><sup class="editingmark"><span>171</span> </sup>The following example returns the records from the roles table corresponding to groups. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;ne('xar_type', 0);
+$q-&gt;run();
+        </pre> </p><p id="rfc.section.4.3.p.1"><sup class="editingmark"><span>172</span> </sup> </p><ul><li> <em>regex(fieldname,value):</em> add a REGEX condition to the query.</li><li> <em>qand(condition1,condition2):</em> link two conditions with an AND.</li><li> <em>qor(condition1,condition2):</em> link two conditions with an OR.</li><li> <em>regex(fieldname,value):</em> add a REGEX condition to the query.</li><li> <em>getcondition($mycondition):</em> return a condition from the statement.</li><li> <em>removecondition($mycondition):</em> remove a condition from the statement.</li></ul><h2 id="rfc.section.4.4"><a href="#rfc.section.4.4">4.4</a> Execution and output</h2><h3 id="rfc.section.4.4.1"><a href="#rfc.section.4.4.1">4.4.1</a> <a name="output" href="#output">output()</a></h3><p id="rfc.section.4.4.1.p.1"><sup class="editingmark"><span>179</span> </sup>The output() method returns the output of a query as a 2 dimensional array where the keys of row elements corespond to the field names in the database. If the fields were defined with aliases, the aliases are used as the keys for the row elements.</p><p id="rfc.section.4.4.1.p.2"><sup class="editingmark"><span>180</span> </sup>The output() method works with SELECT statements. If the query finds no records the output method will return an empty array. To retrieve a single output row use the <a href="#row">row()</a> method.</p><h4 id="rfc.section.4.4.1.1"><a href="#rfc.section.4.4.1.1">4.4.1.1</a> Parameters</h4><p id="rfc.section.4.4.1.1.p.1"><sup class="editingmark"><span>181</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.4.1.2"><a href="#rfc.section.4.4.1.2">4.4.1.2</a> Syntax examples</h4><p id="rfc.section.4.4.1.2.p.1"><sup class="editingmark"><span>183</span> </sup>The following example selects and displays some data from the roles module. <pre>
+$q = new xarQuery('SELECT','xar_roles','xar_name');
+$q-&gt;lt('xar_uid',4);
+$q-&gt;run();
+echo var_dump($q-&gt;output());
+        
+displays:
+
+array(3) {
+  [0]=&gt;array(1) {["xar_name"]=&gt;string(9) "Everybody"}
+  [1]=&gt;array(1) {["xar_name"]=&gt;string(9) "Anonymous"}
+  [2]=&gt;array(1) {["xar_name"]=&gt;string(5) "Admin"}
+}        
+        </pre> </p><h3 id="rfc.section.4.4.2"><a href="#rfc.section.4.4.2">4.4.2</a> <a name="qecho" href="#qecho">qecho()</a></h3><p id="rfc.section.4.4.2.p.1"><sup class="editingmark"><span>184</span> </sup>The qecho() method echos a query statement to the screen. This method is used for debugging queries. Note that the output of this method will vary according to whether the query has actually been run, as illustrated below.</p><h4 id="rfc.section.4.4.2.1"><a href="#rfc.section.4.4.2.1">4.4.2.1</a> Parameters</h4><p id="rfc.section.4.4.2.1.p.1"><sup class="editingmark"><span>185</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.4.2.2"><a href="#rfc.section.4.4.2.2">4.4.2.2</a> Syntax examples</h4><p id="rfc.section.4.4.2.2.p.1"><sup class="editingmark"><span>187</span> </sup>The following example displays a SELECT statement that queries the xar_roles table. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_name','Anonymous');
+$q-&gt;qecho();
+        
+displays:
+
+SELECT * FROM xar_roles WHERE xar_name = 'Anonymous'
+        </pre> </p><p id="rfc.section.4.4.2.2.p.2"><sup class="editingmark"><span>188</span> </sup>The same example displays lists the fields by name once the query has actually been run. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_name','Anonymous');
+$q-&gt;run();
+$q-&gt;qecho();
+        
+displays:
+
+SELECT xar_uid, xar_name, xar_type, xar_users, xar_uname, xar_email, xar_pass, 
+xar_date_reg, xar_valcode, xar_state, xar_auth_module FROM xar_roles WHERE xar_name = 'Anonymous'
+        </pre> </p><p id="rfc.section.4.4.2.2.p.3"><sup class="editingmark"><span>189</span> </sup>The following example displays an UPDATE statement that updates the xar_roles table. <pre>
+$q = new xarQuery('UPDATE','xar_roles');
+$q-&gt;addfield('xar_state',ROLES_STATE_ACTIVE);
+$q-&gt;eq('xar_name','Sharon Stone');
+$q-&gt;qecho();
+        
+displays:
+
+UPDATE xar_roles SET xar_state = 3 WHERE xar_name = 'Sharon Stone'
+        </pre> </p><h3 id="rfc.section.4.4.3"><a href="#rfc.section.4.4.3">4.4.3</a> <a name="row" href="#row">row([rowno])</a></h3><p id="rfc.section.4.4.3.p.1"><sup class="editingmark"><span>190</span> </sup>The row() method returns a single output row of a query as a 1 dimensional array where the keys of row elements corespond to the field names in the database. If the fields were defined with aliases, the aliases are used as the keys for the row elements.</p><p id="rfc.section.4.4.3.p.2"><sup class="editingmark"><span>191</span> </sup>The row() method works with SELECT statements. If the query finds no records the output method will return an empty array. To retrieve more than one output row at a time use the <a href="#output">output()</a> method.</p><h4 id="rfc.section.4.4.3.1"><a href="#rfc.section.4.4.3.1">4.4.3.1</a> Parameters</h4><p id="rfc.section.4.4.3.1.p.1"><sup class="editingmark"><span>192</span> </sup> </p><dl><dd style="margin-top: .5em"><em>rowno</em>  <p id="rfc.section.4.4.3.1.p.1"><sup class="editingmark"><span>194</span> </sup>An integer that refers to the row number of the output record to be retrieved. The default value is rowno = 0, or the first row in the output recordset.</p>  <p id="rfc.section.4.4.3.1.p.2"><sup class="editingmark"><span>195</span> </sup>Note that since the sequence of query output may be database dependent and the query itself may include sorting directives, in general nothing can be said about the sequence in which the output arrives. It is the responsibility of the programmer to ensure the rowno parameter is a valid number.</p> </dd></dl><h4 id="rfc.section.4.4.3.2"><a href="#rfc.section.4.4.3.2">4.4.3.2</a> Syntax examples</h4><p id="rfc.section.4.4.3.2.p.1"><sup class="editingmark"><span>196</span> </sup>The following example selects and displays some data of the Anonymous user in the roles data. <pre>
+$q = new xarQuery('SELECT','xar_roles',array('xar_uid','xar_name'));
+$q-&gt;eq('xar_name','Anonymous');
+$q-&gt;run();
+echo var_dump($q-&gt;row());
+        
+displays:
+
+array(2) { 
+  ["xar_uid"]=&gt;  string(1) "2" 
+  ["xar_name"]=&gt;  string(9) "Anonymous" 
+}
+        </pre> </p><h3 id="rfc.section.4.4.4"><a href="#rfc.section.4.4.4">4.4.4</a> <a name="run" href="#run">run([statement][,flag])</a></h3><p id="rfc.section.4.4.4.p.1"><sup class="editingmark"><span>197</span> </sup>The run() method assembles and executes a a query. If a string with a statement is given it is directly executed. If $flag is 1 then the method output() contains the resultset. If $flag is 0 then the public variable $result contains the adodb resultset.</p><h4 id="rfc.section.4.4.4.1"><a href="#rfc.section.4.4.4.1">4.4.4.1</a> Parameters</h4><p id="rfc.section.4.4.4.1.p.1"><sup class="editingmark"><span>198</span> </sup> </p><dl><dd style="margin-top: .5em"><em>statement</em>  <p id="rfc.section.4.4.4.1.p.1"><sup class="editingmark"><span>200</span> </sup>String representing a valid SQL statement. If this parameter is not empty, the run method executes it. This is equivalent to</p>  <pre>
+$this-&gt;dbconn-&gt;Execute($statement);
+        </pre> In this case the query output can be retrieved as $q-&gt;result. No output is available to the <a href="#output">output()</a> method.</dd><dd style="margin-top: .5em"><em>flag</em>  <p id="rfc.section.4.4.4.1.p.1"><sup class="editingmark"><span>202</span> </sup>If this parameter is set to true or 1, the query output is available via the <a href="#output">output()</a> method.</p>  <p id="rfc.section.4.4.4.1.p.2"><sup class="editingmark"><span>203</span> </sup>If this parameter is set to false or 0, the query output can be gotten from the public variable $q-&gt;result.</p>  <p id="rfc.section.4.4.4.1.p.3"><sup class="editingmark"><span>204</span> </sup>The default value for this parameter is <em>true</em>.</p> </dd></dl><h4 id="rfc.section.4.4.4.2"><a href="#rfc.section.4.4.4.2">4.4.4.2</a> Syntax examples</h4><p id="rfc.section.4.4.4.2.p.1"><sup class="editingmark"><span>205</span> </sup>The following example inserts a record into the xar_rolemembers table by executing a simple SQL statement. The code below it is equivalent. <pre>
+$q = new xarQuery();
+$q-&gt;run("INSERT INTO xar_rolemembers (xar_uid, xar_parentid) VALUES (301, 300)");
+
+$q = new xarQuery('INSERT','xar_rolemembers');
+$q-&gt;addfield('xar_parentid',300);
+$q-&gt;addfield('xar_uid',301);
+$q-&gt;run();
+        </pre> </p><p id="rfc.section.4.4.4.2.p.2"><sup class="editingmark"><span>206</span> </sup>The following example gets the record of the current user in the xar_roles table by executing a simple SQL statement. The code below it is equivalent. <pre>
+$q = new xarQuery();
+$q-&gt;run("SELECT * FROM xar_roles WHERE xar_uid = " . xarSessionGetVar('uid'));
+
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_uid',xarSessionGetVar('uid'));
+$q-&gt;run();
+        </pre> Note that in the second case xarQuery by default assumes all fields are to be included in the SELECT statement. Furthermore, although the SELECT executed is the same in both cases, running the raw statement means the output will be available as $q-&gt;result, whereas in the second case it will be available through the <a href="#output">output()</a> method.</p><h3 id="rfc.section.4.4.5"><a href="#rfc.section.4.4.5">4.4.5</a> <a name="tostring" href="#tostring">tostring()</a></h3><p id="rfc.section.4.4.5.p.1"><sup class="editingmark"><span>207</span> </sup>The tostring() method returns a query statement.</p><h4 id="rfc.section.4.4.5.1"><a href="#rfc.section.4.4.5.1">4.4.5.1</a> Parameters</h4><p id="rfc.section.4.4.5.1.p.1"><sup class="editingmark"><span>208</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.4.5.2"><a href="#rfc.section.4.4.5.2">4.4.5.2</a> Syntax examples</h4><p id="rfc.section.4.4.5.2.p.1"><sup class="editingmark"><span>210</span> </sup>The following example returns a SELECT statement that queries the xar_roles table. <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_name','Anonymous');
+$q-&gt;tostring();
+        
+returns:
+
+SELECT * FROM xar_roles WHERE xar_name = 'Anonymous'
+        </pre> </p><h2 id="rfc.section.4.5"><a href="#rfc.section.4.5">4.5</a> Miscellaneous</h2><h3 id="rfc.section.4.5.1"><a href="#rfc.section.4.5.1">4.5.1</a> <a name="addorder" href="#addorder">addorder(fieldname[,direction])</a></h3><p id="rfc.section.4.5.1.p.1"><sup class="editingmark"><span>211</span> </sup>The addorder() method adds a ORDER clause to a query. If more than one addorder() is applied, the multiple sorts are applied in the order they are enocuntered. If no prior sort exists, addorder behaves like the <a href="#setorder">setorder()</a> method.</p><h4 id="rfc.section.4.5.1.1"><a href="#rfc.section.4.5.1.1">4.5.1.1</a> Parameters</h4><p id="rfc.section.4.5.1.1.p.1"><sup class="editingmark"><span>212</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.5.1.1.p.1"><sup class="editingmark"><span>214</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>direction</em>  <p id="rfc.section.4.5.1.1.p.1"><sup class="editingmark"><span>216</span> </sup>String representing the direction of the sort. Allowed values are ASC (ascending) and DESC (descending). The default value is ASC.</p> </dd></dl><h4 id="rfc.section.4.5.1.2"><a href="#rfc.section.4.5.1.2">4.5.1.2</a> Syntax examples</h4><p id="rfc.section.4.5.1.2.p.1"><sup class="editingmark"><span>217</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_security_levels','xar_leveltext');
+$q-&gt;setrowstodo(3);
+$q-&gt;addorder('xar_leveltext','DESC');
+$q-&gt;run();
+echo var_dump($q-&gt;output());
+        
+displays:
+
+array(3) { 
+    [0]=&gt;  array(1) { ["xar_leveltext"]=&gt;  string(11) "ACCESS_READ" } 
+    [1]=&gt;  array(1) { ["xar_leveltext"]=&gt;  string(15) "ACCESS_OVERVIEW" } 
+    [2]=&gt;  array(1) { ["xar_leveltext"]=&gt;  string(11) "ACCESS_NONE" } 
+}         
+        </pre> </p><h3 id="rfc.section.4.5.2"><a href="#rfc.section.4.5.2">4.5.2</a> <a name="clearconditions" href="#clearconditions">clearconditions()</a></h3><p id="rfc.section.4.5.2.p.1"><sup class="editingmark"><span>218</span> </sup>The clearconditions() method removes all the conditions from a query.</p><h4 id="rfc.section.4.5.2.1"><a href="#rfc.section.4.5.2.1">4.5.2.1</a> Parameters</h4><p id="rfc.section.4.5.2.1.p.1"><sup class="editingmark"><span>219</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.2.2"><a href="#rfc.section.4.5.2.2">4.5.2.2</a> Syntax examples</h4><p id="rfc.section.4.5.2.2.p.1"><sup class="editingmark"><span>221</span> </sup> <pre>
+...
+$q-&gt;clearconditions();
+...
+        </pre> </p><h3 id="rfc.section.4.5.3"><a href="#rfc.section.4.5.3">4.5.3</a> <a name="clearfield" href="#clearfield">clearfields(fieldname)</a></h3><p id="rfc.section.4.5.3.p.1"><sup class="editingmark"><span>222</span> </sup>The clearfield() method removes a single field from a query.</p><h4 id="rfc.section.4.5.3.1"><a href="#rfc.section.4.5.3.1">4.5.3.1</a> Parameters</h4><p id="rfc.section.4.5.3.1.p.1"><sup class="editingmark"><span>223</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.5.3.1.p.1"><sup class="editingmark"><span>225</span> </sup>String representing the name or alias of a field.</p> </dd></dl><h4 id="rfc.section.4.5.3.2"><a href="#rfc.section.4.5.3.2">4.5.3.2</a> Syntax examples</h4><p id="rfc.section.4.5.3.2.p.1"><sup class="editingmark"><span>226</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;addfield('xar_uid');
+$q-&gt;addfield('xar_name');
+$q-&gt;eq('xar_name','Anonymous');
+$q-&gt;qecho();
+
+displays
+
+SELECT xar_uid, xar_name FROM xar_roles WHERE xar_name = 'Anonymous'
+
+$q-&gt;clearfield('xar_name');
+$q-&gt;qecho();
+
+displays
+
+SELECT xar_uid FROM xar_roles WHERE xar_name = 'Anonymous'
+        </pre> </p><h3 id="rfc.section.4.5.4"><a href="#rfc.section.4.5.4">4.5.4</a> <a name="clearfields" href="#clearfields">clearfields()</a></h3><p id="rfc.section.4.5.4.p.1"><sup class="editingmark"><span>227</span> </sup>The clearfields() method removes all the fields from a query.</p><h4 id="rfc.section.4.5.4.1"><a href="#rfc.section.4.5.4.1">4.5.4.1</a> Parameters</h4><p id="rfc.section.4.5.4.1.p.1"><sup class="editingmark"><span>228</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.4.2"><a href="#rfc.section.4.5.4.2">4.5.4.2</a> Syntax examples</h4><p id="rfc.section.4.5.4.2.p.1"><sup class="editingmark"><span>230</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;addfield('xar_uid');
+$q-&gt;addfield('xar_name');
+$q-&gt;eq('xar_name','Anonymous');
+$q-&gt;qecho();
+
+displays
+
+SELECT xar_uid, xar_name FROM xar_roles WHERE xar_name = 'Anonymous'
+
+$q-&gt;clearfields();
+$q-&gt;qecho();
+
+displays
+
+SELECT * FROM xar_roles WHERE xar_name = 'Anonymous'
+        </pre> Note in the last example the fact that if all fields are cleared the query will default to *, i.e. <em>all</em> fields will be chosen.</p><h3 id="rfc.section.4.5.5"><a href="#rfc.section.4.5.5">4.5.5</a> <a name="getrows" href="#getrows">getrows()</a></h3><p id="rfc.section.4.5.5.p.1"><sup class="editingmark"><span>231</span> </sup>The getrows() method returns the total number of rows that a query of type SELECT will return, regardless of whether a LIMIT clause has been defined. (see the <a href="#setrowstodo">setrowstodo()</a> method.)</p><h4 id="rfc.section.4.5.5.1"><a href="#rfc.section.4.5.5.1">4.5.5.1</a> Parameters</h4><p id="rfc.section.4.5.5.1.p.1"><sup class="editingmark"><span>232</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.5.2"><a href="#rfc.section.4.5.5.2">4.5.5.2</a> Syntax examples</h4><p id="rfc.section.4.5.5.2.p.1"><sup class="editingmark"><span>234</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_security_levels');
+$q-&gt;run();
+$q-&gt;getrows();
+        
+returns:
+
+10
+        </pre> </p><h3 id="rfc.section.4.5.6"><a href="#rfc.section.4.5.6">4.5.6</a> <a name="getrowstodo" href="#getrowstodo">getrowstodo()</a></h3><p id="rfc.section.4.5.6.p.1"><sup class="editingmark"><span>235</span> </sup>The getrows() method returns the number of rows that a query of type SELECT will return. This method only returns a non zero result if a LIMIT clause has been defined for the query. See also the <a href="#setrowstodo">setrowstodo()</a> method.</p><h4 id="rfc.section.4.5.6.1"><a href="#rfc.section.4.5.6.1">4.5.6.1</a> Parameters</h4><p id="rfc.section.4.5.6.1.p.1"><sup class="editingmark"><span>236</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.6.2"><a href="#rfc.section.4.5.6.2">4.5.6.2</a> Syntax examples</h4><p id="rfc.section.4.5.6.2.p.1"><sup class="editingmark"><span>238</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_security_levels');
+$q-&gt;setstartat(3);
+$q-&gt;setrowstodo(5);
+$q-&gt;run();
+$total1 = count($q-&gt;output());
+$total2 = $q-&gt;getrowstodo();
+        
+returns:
+
+$total1 = 5;     (records 3 to 8)
+$total2 = 5;    
+        </pre> </p><h3 id="rfc.section.4.5.7"><a href="#rfc.section.4.5.7">4.5.7</a> <a name="getstartat" href="#getstartat">getstartat()</a></h3><p id="rfc.section.4.5.7.p.1"><sup class="editingmark"><span>239</span> </sup>The getstartat() method returns the row number query output begins at. This applies to SELECT statements with LIMIT clauses. A typical example is the input for a pager that tells it which rows are being displayed on a page. See also the <a href="#setstartat">setstartat()</a> method.</p><h4 id="rfc.section.4.5.7.1"><a href="#rfc.section.4.5.7.1">4.5.7.1</a> Parameters</h4><p id="rfc.section.4.5.7.1.p.1"><sup class="editingmark"><span>240</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.7.2"><a href="#rfc.section.4.5.7.2">4.5.7.2</a> Syntax examples</h4><p id="rfc.section.4.5.7.2.p.1"><sup class="editingmark"><span>242</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;setstartat(100);
+$q-&gt;setrowstodo(20);
+echo $q-&gt;getstartat();
+        
+displays:
+
+100
+        </pre> </p><h3 id="rfc.section.4.5.8"><a href="#rfc.section.4.5.8">4.5.8</a> <a name="gettype" href="#gettype">gettype()</a></h3><p id="rfc.section.4.5.8.p.1"><sup class="editingmark"><span>243</span> </sup>The gettype() method returns the type of the query, e.g. SELECT, UPDATE etc. See also the <a href="#settype">settype()</a> method.</p><h4 id="rfc.section.4.5.8.1"><a href="#rfc.section.4.5.8.1">4.5.8.1</a> Parameters</h4><p id="rfc.section.4.5.8.1.p.1"><sup class="editingmark"><span>244</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.8.2"><a href="#rfc.section.4.5.8.2">4.5.8.2</a> Syntax examples</h4><p id="rfc.section.4.5.8.2.p.1"><sup class="editingmark"><span>246</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;eq('xar_name','Anonymous');
+echo $q-&gt;gettype();
+        
+displays:
+
+SELECT
+        </pre> </p><h3 id="rfc.section.4.5.9"><a href="#rfc.section.4.5.9">4.5.9</a> <a name="nolimits" href="#nolimits">nolimits()</a></h3><p id="rfc.section.4.5.9.p.1"><sup class="editingmark"><span>247</span> </sup>The nolimits() method disables the LIMIT clause in a SELECT statement, if such a clause is defined. The SELECT statement will return <em>all</em> the records found. By default limits are in effect unless disabled by this method. See also the <a href="#uselimits">uselimits()</a> method.</p><h4 id="rfc.section.4.5.9.1"><a href="#rfc.section.4.5.9.1">4.5.9.1</a> Parameters</h4><p id="rfc.section.4.5.9.1.p.1"><sup class="editingmark"><span>248</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.9.2"><a href="#rfc.section.4.5.9.2">4.5.9.2</a> Syntax examples</h4><p id="rfc.section.4.5.9.2.p.1"><sup class="editingmark"><span>250</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_security_levels');
+$q-&gt;setstartat(3);
+$q-&gt;setrowstodo(5);
+$q-&gt;run();
+$total1 = count($q-&gt;output());
+$q-&gt;nolimits();
+$q-&gt;run();
+$total2 = count($q-&gt;output());
+        
+returns:
+
+$total1 = 5;     (records 3 to 8)
+$total2 = 10;    (all the records)
+        </pre> </p><h3 id="rfc.section.4.5.10"><a href="#rfc.section.4.5.10">4.5.10</a> <a name="setorder" href="#setorder">setorder(fieldname[,direction])</a></h3><p id="rfc.section.4.5.10.p.1"><sup class="editingmark"><span>251</span> </sup>The setorder() method sets the ORDER clause to a query. If such a clause already exists it is replaced. See also the <a href="#addorder">addorder()</a> method.</p><h4 id="rfc.section.4.5.10.1"><a href="#rfc.section.4.5.10.1">4.5.10.1</a> Parameters</h4><p id="rfc.section.4.5.10.1.p.1"><sup class="editingmark"><span>252</span> </sup> </p><dl><dd style="margin-top: .5em"><em>fieldname</em>  <p id="rfc.section.4.5.10.1.p.1"><sup class="editingmark"><span>254</span> </sup>String representing the name or alias of a field.</p> </dd><dd style="margin-top: .5em"><em>direction</em>  <p id="rfc.section.4.5.10.1.p.1"><sup class="editingmark"><span>256</span> </sup>String representing the direction of the sort. Allowed values are ASC (ascending) and DESC (descending). The default value is ASC.</p> </dd></dl><h4 id="rfc.section.4.5.10.2"><a href="#rfc.section.4.5.10.2">4.5.10.2</a> Syntax examples</h4><p id="rfc.section.4.5.10.2.p.1"><sup class="editingmark"><span>257</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_security_levels','xar_leveltext');
+$q-&gt;setrowstodo(3);
+$q-&gt;setorder('xar_leveltext','DESC');
+$q-&gt;run();
+echo var_dump($q-&gt;output());
+        
+displays:
+
+array(3) { 
+    [0]=&gt;  array(1) { ["xar_leveltext"]=&gt;  string(11) "ACCESS_READ" } 
+    [1]=&gt;  array(1) { ["xar_leveltext"]=&gt;  string(15) "ACCESS_OVERVIEW" } 
+    [2]=&gt;  array(1) { ["xar_leveltext"]=&gt;  string(11) "ACCESS_NONE" } 
+}         
+        </pre> </p><h3 id="rfc.section.4.5.11"><a href="#rfc.section.4.5.11">4.5.11</a> <a name="setrowstodo" href="#setrowstodo">setrowstodo(rowno)</a></h3><p id="rfc.section.4.5.11.p.1"><sup class="editingmark"><span>258</span> </sup>The setrowstodo() method sets the number of rows that a query of type SELECT will return. This method, together with the <a href="#setstartat">setstartat()</a> method, defines a LIMIT clause for the query. See also the <a href="#getrowstodo">getrowstodo()</a> method.</p><h4 id="rfc.section.4.5.11.1"><a href="#rfc.section.4.5.11.1">4.5.11.1</a> Parameters</h4><p id="rfc.section.4.5.11.1.p.1"><sup class="editingmark"><span>259</span> </sup> </p><dl><dd style="margin-top: .5em"><em>rowno</em>  <p id="rfc.section.4.5.11.1.p.1"><sup class="editingmark"><span>261</span> </sup>A number that defines how many rows the query will return. If the total number of rows the query selects is smaller than rowno, then the method has no effect.</p> </dd></dl><h4 id="rfc.section.4.5.11.2"><a href="#rfc.section.4.5.11.2">4.5.11.2</a> Syntax examples</h4><p id="rfc.section.4.5.11.2.p.1"><sup class="editingmark"><span>262</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_security_levels');
+$q-&gt;setstartat(3);
+$q-&gt;setrowstodo(5);
+$q-&gt;run();
+$total1 = count($q-&gt;output());
+        
+returns:
+
+$total1 = 5;     (records 3 to 8)
+        </pre> </p><h3 id="rfc.section.4.5.12"><a href="#rfc.section.4.5.12">4.5.12</a> <a name="setstartat" href="#setstartat">setstartat(rowno)</a></h3><p id="rfc.section.4.5.12.p.1"><sup class="editingmark"><span>263</span> </sup>The getstartat() method sets the row number query output begins at. This applies to SELECT statements with LIMIT clauses. A typical example is the input for a pager that tells it which rows are being displayed on a page. See also the <a href="#getstartat">getstartat()</a> method.</p><h4 id="rfc.section.4.5.12.1"><a href="#rfc.section.4.5.12.1">4.5.12.1</a> Parameters</h4><p id="rfc.section.4.5.12.1.p.1"><sup class="editingmark"><span>264</span> </sup> </p><dl><dd style="margin-top: .5em"><em>rowno</em>  <p id="rfc.section.4.5.12.1.p.1"><sup class="editingmark"><span>266</span> </sup>Number representing the row query input starts at. The first row is 1. It is the programmer's responsibility to ensure the rowno parameter has a reasonable value.</p> </dd></dl><h4 id="rfc.section.4.5.12.2"><a href="#rfc.section.4.5.12.2">4.5.12.2</a> Syntax examples</h4><p id="rfc.section.4.5.12.2.p.1"><sup class="editingmark"><span>267</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_roles');
+$q-&gt;setstartat(100);
+$q-&gt;setrowstodo(20);
+echo $q-&gt;getstartat();
+        
+displays:
+
+100
+        </pre> </p><h3 id="rfc.section.4.5.13"><a href="#rfc.section.4.5.13">4.5.13</a> <a name="settype" href="#settype">settype(type)</a></h3><p id="rfc.section.4.5.13.p.1"><sup class="editingmark"><span>268</span> </sup>The gettype() method sets the type of the query, e.g. SELECT, UPDATE etc. See also the <a href="#gettype">gettype()</a> method.</p><h4 id="rfc.section.4.5.13.1"><a href="#rfc.section.4.5.13.1">4.5.13.1</a> Parameters</h4><p id="rfc.section.4.5.13.1.p.1"><sup class="editingmark"><span>269</span> </sup> </p><dl><dd style="margin-top: .5em"><em>type</em>  <p id="rfc.section.4.5.13.1.p.1"><sup class="editingmark"><span>271</span> </sup>String whose value can be SELECT, UPDATE, INSERT or DELETE.</p> </dd></dl><h4 id="rfc.section.4.5.13.2"><a href="#rfc.section.4.5.13.2">4.5.13.2</a> Syntax examples</h4><p id="rfc.section.4.5.13.2.p.1"><sup class="editingmark"><span>272</span> </sup> <pre>
+$q = new xarQuery();
+$q-&gt;settype('SELECT');
+$q-&gt;addtable('xar_roles');
+$q-&gt;eq('xar_name','Anonymous');
+$q-&gt;qecho();
+        
+displays:
+
+SELECT * FROM xar_roles WHERE xar_name = 'Anonymous'
+        </pre> </p><h3 id="rfc.section.4.5.14"><a href="#rfc.section.4.5.14">4.5.14</a> <a name="uselimits" href="#uselimits">uselimits()</a></h3><p id="rfc.section.4.5.14.p.1"><sup class="editingmark"><span>273</span> </sup>The uselimits() method enables the LIMIT clause in a SELECT statement, if such a clause is defined. The SELECT statement will return the records defined by the <a href="#setstartat">setstartat()</a> and <a href="#setrowstodo">setrowstodo()</a> methods. By default limits are in effect if defined unless disabled by the <a href="#nolimits">nolimits()</a> method.</p><h4 id="rfc.section.4.5.14.1"><a href="#rfc.section.4.5.14.1">4.5.14.1</a> Parameters</h4><p id="rfc.section.4.5.14.1.p.1"><sup class="editingmark"><span>274</span> </sup> </p><dl><dd style="margin-top: .5em"><em>none</em> </dd></dl><h4 id="rfc.section.4.5.14.2"><a href="#rfc.section.4.5.14.2">4.5.14.2</a> Syntax examples</h4><p id="rfc.section.4.5.14.2.p.1"><sup class="editingmark"><span>276</span> </sup> <pre>
+$q = new xarQuery('SELECT','xar_security_levels');
+$q-&gt;setstartat(3);
+$q-&gt;setrowstodo(5);
+$q-&gt;nolimits();
+$q-&gt;run();
+$total1 = count($q-&gt;output());
+$q-&gt;uselimits();
+$q-&gt;run();
+$total2 = count($q-&gt;output());
+        
+returns:
+
+$total1 = 10;    (all the records)
+$total2 = 5;     (records 3 to 8)
+        </pre> </p><h2 id="rfc.section.4.6"><a href="#rfc.section.4.6">4.6</a> Examples</h2><p id="rfc.section.4.6.p.1"><sup class="editingmark"><span>277</span> </sup> <em>Note: This chapter is out of date and will be rewritten!!</em> </p><p id="rfc.section.4.6.p.2"><sup class="editingmark"><span>278</span> </sup>The following are equivalent:</p><pre>
+        $dbconn = xarDBGetConn();
+        $query = "SELECT * FROM $this-&gt;rolestable WHERE xar_name = '$this-&gt;name'";
+        if(!$dbconn-&gt;Execute($query)) return;
+        
+        AND
+        
+        $q = new xarQuery('SELECT',$this-&gt;rolestable);
+        $q-&gt;eq('xar_name',$this-&gt;name);
+        if (!$q-&gt;run()) return;
+        
+        AND
+        
+        $q = new xarQuery();
+        if (!$q-&gt;run("SELECT * FROM $this-&gt;rolestable WHERE xar_name = '$this-&gt;name'")) return;        
+        </pre><p id="rfc.section.4.6.p.3"><sup class="editingmark"><span>279</span> </sup>The following are equivalent:</p><pre>
+        if (!$q-&gt;run($query)) return;
+        return q-&gt;output();
+        
+        AND
+        
+        $result = $dbconn-&gt;Execute($query);
+        if (!$result) return;
+        $invoices = array();
+        while(!$result-&gt;EOF) {
+            list($this-&gt;id) = $result-&gt;fields;
+            $invoices[] = $this-&gt;id;
+            $result-&gt;MoveNext();
+        }
+        return $invoices;
+        </pre><p id="rfc.section.4.6.p.4"><sup class="editingmark"><span>280</span> </sup>Note that in the last code snippet some knowledge about the contents of $result is assumed.</p><p id="rfc.section.4.6.p.5"><sup class="editingmark"><span>281</span> </sup>Check if a role already exists:</p><pre>
+        Old code:
+         
+        $this-&gt;dbconn = xarDBGetConn();
+        // Confirm that this group or user does not already exist
+        if ($this-&gt;type == 1) {
+            $query = "SELECT COUNT(*) FROM $this-&gt;rolestable
+                  WHERE xar_name = '$this-&gt;name'";
+        } else {
+            $query = "SELECT COUNT(*) FROM $this-&gt;rolestable
+                  WHERE xar_uname = '$this-&gt;uname'";
+        }
+
+        $result = $this-&gt;dbconn-&gt;Execute($query);
+        if (!$result) return;
+
+        list($count) = $result-&gt;fields;
+
+        if ($count == 1) {//error message}
+        
+        
+        New code: Note only the WHERE clause changes depending on the role type
+         
+        // Confirm that this group or user does not already exist
+        $q = new xarQuery('SELECT',$this-&gt;rolestable);
+        if ($this-&gt;type == 1) {
+            $q-&gt;eq('xar_name',$this-&gt;name);
+        } else {
+            $q-&gt;eq('xar_uname',$this-&gt;uname);
+        }
+
+        if (!$q-&gt;run()) return;
+
+        if ($q-&gt;getrows() == 1) {//error message}
+        </pre><p id="rfc.section.4.6.p.6"><sup class="editingmark"><span>282</span> </sup>Adding a group or user to the roles table</p><p id="rfc.section.4.6.p.7"><sup class="editingmark"><span>283</span> </sup>Old code: Note the query code is repeated twice depending on whether the role to be added ia a user or a group.</p><pre>
+$this-&gt;dbconn = xarDBGetConn();
+$nextId = $this-&gt;dbconn-&gt;genID($this-&gt;rolestable);
+$createdate = mktime();
+
+if ($this-&gt;type == 1) {
+    $query = "INSERT INTO $this-&gt;rolestable
+                (xar_uid, xar_name, xar_type, xar_uname, xar_valcode, xar_date_reg)
+              VALUES (?, ?, ?, ?, ?, ?)";
+    $bindvars = array(
+        $nextId, 
+        $this-&gt;name, 
+        $this-&gt;type, 
+        $this-&gt;uname, 
+        $this-&gt;val_code,
+        $createdate,
+    );
+} else {
+    $query = "INSERT INTO $this-&gt;rolestable
+                (xar_uid, xar_name, xar_type, xar_uname, xar_email, xar_pass,
+                xar_date_reg, xar_state, xar_valcode, xar_auth_module)
+              VALUES (?,?,?,?,?,?,?,?,?,?)";
+    $bindvars = array(
+        $nextId,
+        $this-&gt;name,
+        $this-&gt;type,
+        $this-&gt;uname,
+        $this-&gt;email,
+        md5($this-&gt;pass),
+        $createdate,
+        $this-&gt;state,
+        $this-&gt;val_code,
+        $this-&gt;auth_module,
+    );
+}
+// Execute the query, bail if an exception was thrown
+if (!$this-&gt;dbconn-&gt;Execute($query, $bindvars)) return;
+      </pre><p id="rfc.section.4.6.p.8"><sup class="editingmark"><span>284</span> </sup>New code: Note the query is assembled incrementally. The structured query handles the binding variables (? in the old code) internally.</p><pre>         
+$nextId = $this-&gt;dbconn-&gt;genID($this-&gt;rolestable);
+
+$q = new xarQuery('INSERT',$this-&gt;rolestable);
+$q-&gt;addfield(xar_uid,$nextId);
+$q-&gt;addfield(xar_name,$this-&gt;name);
+$q-&gt;addfield(xar_uname,$this-&gt;uname);
+$q-&gt;addfield(xar_date_reg,mktime());
+$q-&gt;addfield(xar_valcode,$this-&gt;val_code);
+if ($this-&gt;type == 1) {
+    $q-&gt;addfield(xar_type,1);
+} else {
+    $q-&gt;addfield(xar_type,0);
+    $q-&gt;addfield(xar_email,$this-&gt;email);
+    $q-&gt;addfield(xar_pass,md5($this-&gt;pass));
+    $q-&gt;addfield(xar_state,$this-&gt;state);
+    $q-&gt;addfield(xar_auth_module,$this-&gt;auth_module);
+}
+// Execute the query, bail if an exception was thrown
+if (!$q-&gt;run()) return;
+        </pre><hr class="noprint"><h1 id="rfc.authors" class="np">Author's Address</h1><address class="vcard"><span class="vcardline"><span class="fn">Marc Lutolf</span><span class="n" style="display: none"><span class="family-name">Lutolf</span><span class="given-name">Marc</span></span></span><span class="org vcardline">Xaraya Development Group</span><span class="vcardline">EMail: <a href="mailto:marcinmilan@xaraya.com"><span class="email">marcinmilan@xaraya.com</span></a></span><span class="vcardline">URI: <a href="http://www.xaraya.com" class="url">http://www.xaraya.com</a></span></address><hr class="noprint"><h1 id="rfc.section.A" class="np"><a href="#rfc.section.A">A.</a> Example appendix</h1><p id="rfc.section.A.p.1"><sup class="editingmark"><span>285</span> </sup>Any section which is present after the references will become an appendix</p><hr class="noprint"><h1 class="np"><a name="rfc.ipr" href="#rfc.ipr">Intellectual Property Statement</a></h1><p>The DDF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the DDF's procedures with respect to rights in standards-track and standards-related documentation can be found in RFC-0.</p><p>The DDF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights which may cover technology that may be required to practice this standard. Please address the information to the DDF Board of Directors.</p><h1>Acknowledgement</h1><p>Funding for the RFC Editor function is provided by the DDF</p></body></html>

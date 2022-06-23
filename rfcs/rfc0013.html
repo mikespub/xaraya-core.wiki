@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Module Classification System</title><link rel="stylesheet" href="rfc2629.css" title="Xaraya styled RFC" type="text/css"><link rel="Contents" href="#rfc.toc"><link rel="Author" href="#rfc.authors"><link rel="Copyright" href="#rfc.copyright"><link rel="Chapter" title="1 Introduction" href="#rfc.section.1"><link rel="Chapter" title="2 How to identify a module? " href="#rfc.section.2"><link rel="Chapter" title="3 Module Classes" href="#rfc.section.3"><link rel="Chapter" title="4 Module Categories" href="#rfc.section.4"><link rel="Chapter" title="5 Module Classification IDs" href="#rfc.section.5"><link rel="Chapter" title="6 Module Unique ID" href="#rfc.section.6"><link rel="Appendix" title="A Module dependencies" href="#rfc.section.A"><link rel="Appendix" title="B Required PHP extensions" href="#rfc.section.B"><link rel="Alternate" title="Authorative ASCII version" href="http://www.ietf.org/rfc/rfc0013.txt"><meta name="generator" content="http://greenbytes.de/tech/webdav/rfc2629.xslt, Revision 1.234, 2006/01/01 18:50:18, XSLT vendor: libxslt http://xmlsoft.org/XSLT/"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.Creator" content="Varganov, A"><meta name="DC.Identifier" content="urn:ietf:rfc:0013"><meta name="DC.Date.Issued" scheme="ISO8601" content="2002-01"><meta name="DC.Description.Abstract" content="The contents of this RFC contain the literal content of the old plain text version of RFC-0013 When time is a less scarcer good, someone might convert the plain text into structured XML so we can benefit from it."></head><body><table summary="header information" class="header" border="0" cellpadding="1" cellspacing="1"><tr><td class="header-l">Xaraya </td><td class="header-r">A Varganov </td></tr><tr><td class="header-l">Request for Comments: 0013 </td><td class="header-r">Xaraya Development Group </td></tr><tr><td class="header-l">Category: Informational </td><td class="header-r">January 2002 </td></tr></table><p class="title">
+    RFC-0013: Module Classification System</p><h1><a name="rfc.status" href="#rfc.status">Status of this Memo</a></h1><p>This memo provides information for the Xaraya community. It does not specify an Xaraya standard of any kind. Distribution of this memo is unlimited.</p><h1><a name="rfc.copyrightnotice" href="#rfc.copyrightnotice">Copyright Notice</a></h1><p>Copyright © The Digital Development Foundation (2002). All Rights Reserved.</p><h1 id="rfc.abstract"><a href="#rfc.abstract">Abstract</a></h1> <p>The contents of this RFC contain the literal content of the old plain text version of RFC-0013</p>  <p>When time is a less scarcer good, someone might convert the plain text into structured XML so we can benefit from it.</p> <hr class="noprint"><h1 class="np" id="rfc.toc"><a href="#rfc.toc">Table of Contents</a></h1><ul class="toc"><li class="tocline0">1.   <a href="#rfc.section.1">Introduction</a></li><li class="tocline0">2.   <a href="#rfc.section.2">How to identify a module? </a></li><li class="tocline0">3.   <a href="#rfc.section.3">Module Classes</a></li><li class="tocline0">4.   <a href="#rfc.section.4">Module Categories</a></li><li class="tocline0">5.   <a href="#rfc.section.5">Module Classification IDs</a></li><li class="tocline0">6.   <a href="#rfc.section.6">Module Unique ID</a></li><li class="tocline0"><a href="#rfc.authors">Author's Address</a></li><li class="tocline0">A.   <a href="#rfc.section.A">Module dependencies</a></li><li class="tocline0">B.   <a href="#rfc.section.B">Required PHP extensions</a></li><li class="tocline0"><a href="#rfc.ipr">Intellectual Property and Copyright Statements</a></li></ul><hr class="noprint"><h1 id="rfc.section.1" class="np"><a href="#rfc.section.1">1.</a> Introduction</h1><p id="rfc.section.1.p.1">The Xaraya modules are there to extend the functionality of this content management system (we assume that you are already familiar with the Xaraya Module Developers Guide by Jim McDonald - link).</p><p id="rfc.section.1.p.2">Traditionally, the modules have been added to /modules directory and activated/deactivated via the admin interface. However, they didn't have any particular weight, class or identity, which could have helped to quickly and unmistakably determine (both programmatically and visually) the module's purpose, role and hierarchy within the xaraya system.</p><p id="rfc.section.1.p.3">The aim of this document is to set module classification standards for ALL xaraya modules, including old style (pre pn 0.7), new style and future versions.</p><hr class="noprint"><h1 id="rfc.section.2" class="np"><a href="#rfc.section.2">2.</a> How to identify a module? </h1><p id="rfc.section.2.p.1">A module can be identified by way it interacts with the core and other modules. Additionally, we need to identify modules by their virtual categories within the xaraya administration system. In this document, we are going to use and combine both approaches to form a generic set of classes and categories for all the modules.</p><hr class="noprint"><h1 id="rfc.section.3" class="np"><a href="#rfc.section.3">3.</a> Module Classes</h1><p id="rfc.section.3.p.1">We suggest the following list of possible module classes: Format of presentation: long name | short identifier | description | notes</p><p id="rfc.section.3.p.2">Core Classes: these modules should stay with the core to provide basic functionality</p><p id="rfc.section.3.p.3"> </p><dl><dd style="margin-top: .5em">- core admin modules | 'Core Admin' | admin system functions</dd><dd style="margin-top: .5em">- core user modules | 'Core User' | user system functions</dd><dd style="margin-top: .5em">- complete core modules | 'Core Complete' | user and admin functions</dd><dd style="margin-top: .5em">- core utility modules | 'Core Utility' | cross-module functions</dd><dd style="margin-top: .5em">- other core modules | 'Core Miscellaneous' | functions other than above</dd></dl><p id="rfc.section.3.p.4">General Classes: these modules can be added and removed as necessary</p><p id="rfc.section.3.p.5"> </p><dl><dd style="margin-top: .5em">- general admin modules | 'Admin' | admin functions only</dd><dd style="margin-top: .5em">- general user modules | 'User' | user functions only</dd><dd style="margin-top: .5em">- general complete modules | 'Complete' | user and admin functions</dd><dd style="margin-top: .5em">- general utility modules | 'Utility' | cross-module functions</dd><dd style="margin-top: .5em">- general other modules | 'Miscellaneous' | functions other than above</dd></dl><p id="rfc.section.3.p.6">Misc Classes: all other modules which don't fit into the first two groups of classes</p><p id="rfc.section.3.p.7"> </p><dl><dd style="margin-top: .5em">- miscellaneous other modules | 'Miscellaneous' | all other modules</dd></dl><p id="rfc.section.3.p.8">Note: Each group of the above module classes can be modified, edited or removed, subject to approval by the xaraya-dev group.</p><hr class="noprint"><h1 id="rfc.section.4" class="np"><a href="#rfc.section.4">4.</a> Module Categories</h1><p id="rfc.section.4.p.1">Within each of the module classes, we suggest a detailed categorization in the form of 'category' system variable, which would determine the module's place and hierarchy at the Xaraya administration system level.</p><p id="rfc.section.4.p.2">Examples:</p><p id="rfc.section.4.p.3">Category: 'Global'</p><p id="rfc.section.4.p.4"> </p><dl><dd style="margin-top: .5em">- Settings</dd><dd style="margin-top: .5em">- Banners</dd><dd style="margin-top: .5em">- Languages</dd><dd style="margin-top: .5em">- Modules</dd><dd style="margin-top: .5em">- Blocks</dd></dl><p id="rfc.section.4.p.5">Category: 'Users &amp; Groups'</p><p id="rfc.section.4.p.6"> </p><dl><dd style="margin-top: .5em">- Permissions</dd><dd style="margin-top: .5em">- User Manager</dd><dd style="margin-top: .5em">- Groups</dd></dl><p id="rfc.section.4.p.7">Category: 'Content'</p><p id="rfc.section.4.p.8"> </p><dl><dd style="margin-top: .5em">- Add Story</dd><dd style="margin-top: .5em">- Admin Messages</dd><dd style="margin-top: .5em">- FAQ</dd><dd style="margin-top: .5em">- Polls</dd><dd style="margin-top: .5em">- Reviews</dd><dd style="margin-top: .5em">- Sections</dd><dd style="margin-top: .5em">- Topics</dd></dl><p id="rfc.section.4.p.9">Category: 'Miscellaneous'</p><p id="rfc.section.4.p.10">Note: If a module is not classified and categorized yet, it is auto-assigned the class 'Unclassified' and the category 'Unclassified'</p><p id="rfc.section.4.p.11">Note: Each group of the above categories can be modified, edited or removed, subject to approval by the xaraya-dev group.</p><hr class="noprint"><h1 id="rfc.section.5" class="np"><a href="#rfc.section.5">5.</a> Module Classification IDs</h1><p id="rfc.section.5.p.1">A module's IDs within this classification system is a combination of its class and category short identifiers accessible by all core and non-core functions.</p><p id="rfc.section.5.p.2">Example:</p><p id="rfc.section.5.p.3">Module 'Modules' of the class 'Core Admin' and category 'Global' would have its IDs encoded into xarversion.php (or Version.php) file as follows:</p><p id="rfc.section.5.p.4">$modversion['class'] = 'Core Admin';</p><p id="rfc.section.5.p.5">$modversion['category'] = 'Global';</p><hr class="noprint"><h1 id="rfc.section.6" class="np"><a href="#rfc.section.6">6.</a> Module Unique ID</h1><p id="rfc.section.6.p.1">It has also been suggested that each module should be registered with its unique ID. When designing the module registration system, we suggest that this module classification system is taken into consideration.</p><hr class="noprint"><h1 id="rfc.authors" class="np">Author's Address</h1><address class="vcard"><span class="vcardline"><span class="fn">Andy Varganov</span><span class="n" style="display: none"><span class="family-name">Varganov</span><span class="given-name">Andy</span></span></span><span class="org vcardline">Xaraya Development Group</span><span class="vcardline">EMail: <a href="mailto:andyv@msph.com"><span class="email">andyv@msph.com</span></a></span><span class="vcardline">URI: <a href="http://www.xaraya.com" class="url">http://www.xaraya.com</a></span></address><hr class="noprint"><h1 id="rfc.section.A" class="np"><a href="#rfc.section.A">A.</a> Module dependencies</h1><p id="rfc.section.A.p.1">In order to allow the modules system identify module dependencies and deal with them, every module must have the following definitions in it's xarversion.php file:</p><p id="rfc.section.A.p.2">if module is self-sufficient (only depends on the core and core mods): <pre>
+$modversion['dependency'] = array(); // empty array
+        </pre> </p><p id="rfc.section.A.p.3">if $modversion['dependency'] is not defined the system will assume that your module is not dependent on any other non-core modules</p><p id="rfc.section.A.p.4">NOTE: all definitions below contain extra variables; this is done for sole purpose of simplified formatting and to avoid complexity of writing multi-dimensional arrays. However it's up to the module developer how to format the definition, as long as the meaning remains the same.</p><p id="rfc.section.A.p.5">if dependent on a module (SINGLE), the short version definition: <pre>
+$mastermodules = array(333);
+$modversion['dependency'] = $mastermodules;
+        </pre> </p><p id="rfc.section.A.p.6">where 333 is the registered ID of the 'master' module upon which your module's life depends</p><p id="rfc.section.A.p.7">if dependent on a number of modules (SEVERAL), the short version definition: <pre>
+$mastermodules = array(333, 444, 555);
+$modversion['dependency'] = $mastermodules;
+        </pre> </p><p id="rfc.section.A.p.8">where 333, 444, 555 are the registered IDs of the 'master' modules upon which your module's life depends</p><p id="rfc.section.A.p.9">if dependent on a module (SINGLE), the expanded version definition: NOTE: we add this dimension to the definition so that we could facilitate users with extended warnings via the module system <pre>
+$conditions = array(    'minversion' =&gt; '1.25',
+                        'maxversion' =&gt; '2.1',
+                        'effect'     =&gt; 'max',
+                        'activate'   =&gt; 'before');
+
+$mastermodules = array(333 =&gt; $conditions);
+$modversion['dependency'] = $mastermodules;
+        </pre> </p><p id="rfc.section.A.p.10">where 333 is the registered ID of the 'master' module $conditions is an (optional) array of parameters which indicate degree of dependency of your module</p><p id="rfc.section.A.p.11"> <pre>
+  PARAMETERS (all optional):
+
+   'minversion' 
+   // minimum version number of the 'master' module
+   // with which your module is guaranteed to work (was tested)
+   // default is '' (empty string)
+
+   'maxversion' 
+   // maximum version number of the 'master' module
+   // with which your module is guaranteed to work (was tested)
+   // default is '' (empty string)
+
+   'effect' 
+   // values can be 'max', 'min' or 'much'
+   // default is 'max'
+
+   // 'max' == your module cannot work without the 'master'
+   // so the system will not allow user to activate your module
+   // if the 'master' is not present/activated
+
+   // 'min' == your module can be activated without 'master'
+   // but then it will work with limited functionality
+   // in other words the 'master' doesn't have much effect on yours
+   // so the system will present a 'mild suggestion' to a user
+   // with an 'option' to activate the 'master' module
+
+   // 'much' == your module can be activated without 'master'
+   // but you would prefer if user opt to activate 'master' as well
+   // in other words the 'master' has much effect on yours
+   // so the system will present a 'strong suggestion' to a user
+   // with an 'option' to activate the 'master' module
+
+   'activate' 
+   // values can be 'before', 'after' or 'anytime'
+   // order in which the 'master' should be activated
+   // in relation to your module
+   // default is 'before'
+
+    1c). if dependent on other modules (SEVERAL), the expanded definition:
+
+$mod_A = 333;
+$mod_B = 444;
+$mod_C = 555;
+
+$conditions_mod_A = array(  'minversion' =&gt; '1.25',
+                            'maxversion' =&gt; '2.1',
+                            'effect'     =&gt; 'max',
+                            'activate'   =&gt; 'before');
+
+$conditions_mod_B = array(  'minversion' =&gt; '1.0',
+                            'maxversion' =&gt; '2.0',
+                            'effect'     =&gt; 'min',
+                            'activate'   =&gt; 'after');
+
+$conditions_mod_C = array(  'minversion' =&gt; '0.1',
+                            'maxversion' =&gt; '0.2',
+                            'effect'     =&gt; 'much',
+                            'activate'   =&gt; 'anytime');
+
+$mastermodules = array( $mod_A =&gt; $conditions_mod_A,
+                        $mod_B =&gt; $conditions_mod_B,
+                        $mod_C =&gt; $conditions_mod_C);
+
+   // and finally define the total dependency scheme
+$modversion['dependency'] = $mastermodules;
+
+    2) the module system scans thru the above array at the initialization time
+    and ensures that ALL listed 'masters' loaded in defined order. It also puts
+    forward 'warnings' if the 'master' mod's parameters are outside the ones
+    stipulated in $modversion['dependency'] as above.
+
+    3) at the deactivation/uninstallation time the modules system checks for
+    presence of dependent 'children' mods and provides appropriate warnings if
+    any found
+
+    4) it is responsibility of the module developer to make sure that the
+    supplied information is correct. The module system itself does not (and
+    cannot) care which module depends on which another and how such dependency
+    occurs. Rather the module system simply processes the supplied information
+    and acts accordingly.
+        </pre> </p><hr class="noprint"><h1 id="rfc.section.B" class="np"><a href="#rfc.section.B">B.</a> Required PHP extensions</h1><p id="rfc.section.B.p.1">Some modules may require specific PHP extensions that aren't included in standard PHP installations. In order to allow the modules system to identify those extensions, a module with such requirements must have the following definition in its xarversion.php file:</p><p id="rfc.section.B.p.2">if the module requires a single extension: <pre>
+$modversion['extensions'] = array('ldap');
+        </pre> </p><p id="rfc.section.B.p.3">if the module requires several extensions: <pre>
+$modversion['extensions'] = array('ldap','xslt');
+        </pre> </p><p id="rfc.section.B.p.4">if $modversion['extensions'] is not defined the system will assume that your module does not require any specific PHP extensions</p><hr class="noprint"><h1 class="np"><a name="rfc.ipr" href="#rfc.ipr">Intellectual Property Statement</a></h1><p>The DDF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the DDF's procedures with respect to rights in standards-track and standards-related documentation can be found in RFC-0.</p><p>The DDF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights which may cover technology that may be required to practice this standard. Please address the information to the DDF Board of Directors.</p><h1>Acknowledgement</h1><p>Funding for the RFC Editor function is provided by the DDF</p></body></html>

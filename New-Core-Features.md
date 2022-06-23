@@ -127,7 +127,7 @@ The good news is that most of the clean-up work has been done now, at least for 
 
 ## Clean-up of non-core Xaraya modules
 
-Some of the more "recent" modules from <https://github.com/xaraya/modules> (i.e. those with any development activity in the past few years) have already gone through a clean-up and are available from <https://github.com/mikespub/xaraya-modules>. They haven't necessarily been tested with a recent Xaraya core though, so your mileage may vary - feel free to contribute any changes...
+Some of the more "recent" modules from <https://github.com/xaraya/modules> (i.e. those with any development activity in the past few years) have already gone through a clean-up. The cleaned-up modules have been moved to separate repositories in the new <https://github.com/xaraya-modules> *organization*, and submitted as individual packages of type 'xaraya-module' at <https://packagist.org/?type=xaraya-module>. They haven't necessarily been tested with a recent Xaraya core though, so your mileage may vary - feel free to contribute any changes...
 
 _What if_ we had a tool that could help us clean up old Xaraya modules?
 
@@ -159,7 +159,7 @@ Example: <https://owncloud.mikespub.net/bermuda/index.php?object=api_people&meth
 
 ## Use case: Star Wars API (SWAPI) with Xaraya
 
-See <https://github.com/mikespub/xaraya-modules/tree/master/apischemas>
+See <https://github.com/xaraya-modules/apischemas>
 
 Source: <https://github.com/Juriy/swapi> and <https://github.com/graphql/swapi-graphql>
 

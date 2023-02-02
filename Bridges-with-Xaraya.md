@@ -1,4 +1,4 @@
-# Bridges with Xaraya
+## Table of Contents
 
 This contains various bridges between Xaraya and other PHP packages or framework components:
 

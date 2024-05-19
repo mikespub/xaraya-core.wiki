@@ -9,6 +9,7 @@ This contains various bridges between Xaraya and other PHP packages or framework
 - [Middleware and Request Handler (PSR-15)](#middleware-and-request-handler-psr-15)
 - [Middleware and Routing Combined](#middleware-and-routing-combined)
 - [Non-blocking HTTP Server (ReactPHP)](#non-blocking-http-server-reactphp)
+- [Twig Template Engine](#twig-template-engine)
 
 ## Logging (PSR-3)
 
@@ -288,6 +289,33 @@ Usage:
 $ php developer/bin/react.php
 Listening on http://0.0.0.0:8080
 ...
+```
+
+## Twig Template Engine
+
+Xaraya has been using Blocklayout for templates since the early days. This bridge allows you to use Twig-based templates to generate output in Xaraya if needed, with a number of Xaraya-specific extensions.
+
+Requirement:
+```shell
+$ composer require xaraya/twig
+```
+
+Usage for site setup:
+
+The Twig bridge has been integrated into the template system, so all you need to do
+is tell Xaraya to use it :-)
+
+In `index.php`:
+```php
+    ...
+
+    // Get context of the request if available
+    $context = $request->getServerContext()?->getContext();
+    // Use Twig templates with Xaraya - install xaraya/twig package with composer first
+    /** un-comment the next line to activate Twig templates */
+    $context['twig'] = true;
+
+    ...
 ```
 
 Enjoy :-)

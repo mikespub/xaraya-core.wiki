@@ -4,7 +4,7 @@ This contains various bridges between Xaraya and other PHP packages or framework
 
 - [Logging (PSR-3)](#logging-psr-3)
 - [Event Dispatcher (Symfony)](#event-dispatcher-symfony)
-- [Routing Library (FastRoute)](#routing-library-fastroute)
+- [Routing Library (FastRoute or Symfony)](#routing-library-fastroute-or-symfony)
 - [HTTP Server Request (PSR-7)](#http-server-request-psr-7)
 - [Middleware and Request Handler (PSR-15)](#middleware-and-request-handler-psr-15)
 - [Middleware and Routing Combined](#middleware-and-routing-combined)
@@ -105,9 +105,9 @@ Requirement: some package providing PSR-14 [psr/event-dispatcher-implementation]
 $ composer require psr/event-dispatcher
 ```
 
-## Routing Library (FastRoute)
+## Routing Library (FastRoute or Symfony)
 
-Use a routing library like [nikic/FastRoute](https://github.com/nikic/FastRoute) as request mapper to Xaraya module GUI functions, data object UI methods, the REST API and GraphQL API.
+Use a routing library like [nikic/fast-route](https://github.com/nikic/FastRoute) or [symfony/routing](https://github.com/symfony/routing) as request mapper to Xaraya module GUI functions, data object UI methods, the REST API and GraphQL API.
 
 Requirement: (already required for Xaraya REST API)
 ```
@@ -117,31 +117,24 @@ $ composer require nikic/fastroute
 Usage:
 ```
 // use some routing bridge
-use Xaraya\Bridge\Routing\FastRouteBridge;
+use Xaraya\Bridge\Routing\RoutingBridge;
+use xarServer;
 
-// add route collection to your own dispatcher
-// $dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $r) {
-//     $r->addGroup('/mysite', function (FastRoute\RouteCollector $r) {
-//         FastRouteBridge::addRouteCollection($r);
-//     });
-// });
-// $routeInfo = $dispatcher->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['PATH_INFO'] ?? '/');
-// if ($routeInfo[0] == FastRoute\Dispatcher::FOUND) {
-//     $handler = $routeInfo[1];
-//     $vars = $routeInfo[2];
-//     // ... call $handler with $vars
-// }
+$path = xarServer::getVar('PATH_INFO') ?? '/';
+$method = xarServer::getVar('REQUEST_METHOD');
 
-// or get a route dispatcher to work with yourself, possibly in a group
-// $dispatcher = FastRouteBridge::getSimpleDispatcher('/mysite');
-// $routeInfo = $dispatcher->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['PATH_INFO'] ?? '/');
+// get a simple router to work with yourself, possibly in a group
+// $router = RoutingBridge::getSimpleRouter('/mysite');
+// [$handler, $params] = $router->match($path, $method);
+// ... adapt handler and call with params ...
 
-// or let the route dispatcher handle the request itself and return the result
-$result = FastRouteBridge::dispatchRequest($_SERVER['REQUEST_METHOD'], $_SERVER['PATH_INFO'] ?? '/', '/mysite');
-FastRouteBridge::output($result);
+// or let the routing bridge handle the request itself and return the result
+$bridge = new RoutingBridge();
+[$result, $context] = $bridge->dispatchRequest($method, $path, '/mysite');
+$bridge->output($result, $context);
 
 // or let it really do all the work here...
-// FastRouteBridge::run('/mysite');
+// $bridge->run('/mysite');
 ```
 
 ## HTTP Server Request (PSR-7)
